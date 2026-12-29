@@ -1,696 +1,927 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Star Techie Consulting | Global Staffing, VFX & Real Estate</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0b1120; color: #f8fafc; }
-    .tab-btn.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
-    .glass { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.22); }
-    .ticker-wrap { overflow: hidden; white-space: nowrap; }
-    .ticker { display: inline-block; animation: marquee 42s linear infinite; }
-    .ticker:hover { animation-play-state: paused; }
-    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .ticker-item { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 2px 14px; border-right: 1px solid rgba(148,163,184,0.25); }
-    .ticker-item:hover { color: #93c5fd; text-decoration: underline; }
-    .status-open { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
-    .status-paused { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
-    .status-closed { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Techie Consulting Services Inc (StarTCS) | Global IT Staffing, RTR, Visa & Internships</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 950: '#050C17', 900: '#0A1628', 800: '#112240', 700: '#1D3557' },
+                        brand: { 500: '#3B82F6', 600: '#2563EB', 700: '#1D4ED8' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        sig: ['Dancing Script', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background-color: #0A1628;
+            background-image:
+                radial-gradient(at 85% 15%, rgba(37, 99, 235, 0.28) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(6, 182, 212, 0.16) 0px, transparent 50%),
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        }
+        .dropzone-active { border-color: #2563EB !important; background-color: rgba(37, 99, 235, 0.08) !important; }
+        .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+        .ticker-track { display: flex; width: max-content; animation: marquee 56s linear infinite; }
+        .ticker-track-fast { display: flex; width: max-content; animation: marquee 42s linear infinite; }
+        .ticker-track-visa { display: flex; width: max-content; animation: marquee 62s linear infinite; }
+        .ticker-wrap:hover .ticker-track, .ticker-wrap:hover .ticker-track-fast, .ticker-wrap:hover .ticker-track-visa { animation-play-state: paused; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-print-area, #certificate-print-area *,
+            #rtr-print-area, #rtr-print-area * { visibility: visible; }
+            #certificate-print-area, #rtr-print-area { position: fixed; inset: 0; margin: 0; padding: 32px; background: white; border: 4px double #0A1628; }
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-600 selection:text-white min-h-screen flex flex-col">
 
-  <!-- TOP HEADER -->
-  <header class="sticky top-0 z-50 bg-slate-950/95 border-b border-slate-800 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-xl">ST</div>
-        <div>
-          <h1 class="text-lg font-bold leading-tight">Star Techie Consulting</h1>
-          <p class="text-xs text-slate-400">Frisco, TX, USA • kattamurali@startechiecs.org</p>
-        </div>
-      </div>
-
-      <nav class="flex flex-wrap items-center gap-1.5">
-        <button onclick="showTab('staffing')" id="btn-staffing" class="tab-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">IT Staffing & VFX</button>
-        <button onclick="showTab('jobs')" id="btn-jobs" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">Open Roles</button>
-        <button onclick="showTab('rtr')" id="btn-rtr" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">Instant RTR & Rate</button>
-        <button onclick="showTab('realestate')" id="btn-realestate" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">Real Estate (USA & India)</button>
-        <button onclick="showTab('owner')" id="btn-owner" class="tab-btn hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-amber-500/60 bg-amber-600/20 text-amber-200 hover:bg-amber-600/30 transition"><i class="fa-solid fa-crown mr-1"></i>Owner Console</button>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <span id="user-badge" class="hidden text-xs text-emerald-300 bg-emerald-950/70 border border-emerald-700 px-2.5 py-1 rounded-full"></span>
-        <button onclick="openAuthModal('candidate')" id="btn-auth" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 transition">
-          <i class="fa-solid fa-user-plus mr-1"></i>Sign Up / Login
-        </button>
-        <button onclick="openAuthModal('owner')" id="btn-owner-login" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition">
-          <i class="fa-solid fa-shield-halved mr-1"></i>Owner Login
-        </button>
-        <button onclick="logout()" id="btn-logout" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-700 hover:bg-rose-600 text-white transition">Logout</button>
-      </div>
-    </div>
-
-    <!-- INTERACTIVE GLOBAL MARKET & IT/AI/VISA TICKER (CLICKABLE POP-UPS) -->
-    <div class="bg-blue-950/80 border-t border-blue-900/60 py-1.5 text-xs text-blue-100 ticker-wrap">
-      <div class="ticker" id="market-ticker"></div>
-    </div>
-  </header>
-
-  <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
-
-    <!-- ==================== TAB 1: IT STAFFING, DELIVERY & VFX ==================== -->
-    <section id="tab-staffing" class="space-y-8">
-      <div class="glass rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row gap-8 items-center">
-        <div class="flex-1 space-y-4">
-          <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
-            Global Workforce & Delivery Partner • Frisco, TX, USA
-          </span>
-          <h2 class="text-3xl md:text-4xl font-bold leading-tight">IT Staffing, Delivery & Global Movie VFX Talent</h2>
-          <p class="text-slate-300 leading-relaxed">
-            Star Techie Consulting supplies vetted professionals worldwide within your exact budget—across 
-            <strong>IT Firms, Banking, Manufacturing, Automotive, Non-IT, Medical Support, Project & Delivery, Architects,</strong> 
-            and <strong>Movie-Based VFX Technicians</strong>.
-          </p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <button onclick="document.getElementById('quote-box').scrollIntoView({behavior:'smooth'})" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-sm transition">
-              Request Talent & Quote Budget
-            </button>
-            <button onclick="showTab('jobs')" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg font-semibold text-sm transition">
-              View Open Roles
-            </button>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3 w-full lg:w-[440px]">
-          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="IT Staffing" class="rounded-xl h-36 w-full object-cover border border-slate-700" />
-          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80" alt="VFX Studio" class="rounded-xl h-36 w-full object-cover border border-slate-700" />
-          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" alt="Manufacturing & Automotive" class="rounded-xl h-36 w-full object-cover border border-slate-700" />
-          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Architects & Delivery" class="rounded-xl h-36 w-full object-cover border border-slate-700" />
-        </div>
-      </div>
-
-      <!-- INDUSTRIES GRID -->
-      <div>
-        <h3 class="text-xl font-bold mb-4"><i class="fa-solid fa-layer-group text-blue-400 mr-2"></i>Industries & Delivery Coverage</h3>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="glass rounded-xl p-4"><i class="fa-solid fa-laptop-code text-blue-400 text-xl mb-2"></i><h4 class="font-semibold">IT Firms & Architects</h4><p class="text-xs text-slate-400 mt-1">Cloud, SAP, Oracle, AI/GPU, Full-Stack, Solution & Enterprise Architects.</p></div>
-          <div class="glass rounded-xl p-4"><i class="fa-solid fa-building-columns text-emerald-400 text-xl mb-2"></i><h4 class="font-semibold">Banking & Finance</h4><p class="text-xs text-slate-400 mt-1">Core Banking, Compliance, Risk Analysts, Operations & Financial Specialists.</p></div>
-          <div class="glass rounded-xl p-4"><i class="fa-solid fa-industry text-amber-400 text-xl mb-2"></i><h4 class="font-semibold">Manufacturing & Automotive</h4><p class="text-xs text-slate-400 mt-1">Embedded Engineers, Plant Operations, Supply Chain & Quality Leads.</p></div>
-          <div class="glass rounded-xl p-4"><i class="fa-solid fa-notes-medical text-rose-400 text-xl mb-2"></i><h4 class="font-semibold">Medical Support & Non-IT</h4><p class="text-xs text-slate-400 mt-1">Healthcare Coordination, Medical Support Staff, Admin & Project Delivery.</p></div>
-        </div>
-      </div>
-
-      <!-- GLOBAL VFX SECTION -->
-      <div class="glass rounded-2xl p-6 border-l-4 border-l-purple-500">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-2xl font-bold text-purple-300"><i class="fa-solid fa-film mr-2"></i>Global Movie & VFX Talent Supply</h3>
-            <p class="text-sm text-slate-300">We partner with producers, studios, and technical teams worldwide to supply vetted VFX specialists on demand.</p>
-          </div>
-          <span class="text-xs bg-purple-500/20 text-purple-200 px-3 py-1 rounded-full border border-purple-500/30 w-fit">Worldwide Coverage</span>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><h4 class="font-bold text-white mb-1">On-Set Graphic Designers</h4><p class="text-xs text-slate-400">Art Department specialists delivering screen graphics, signage, props, and live on-set visual assets.</p></div>
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><h4 class="font-bold text-white mb-1">Main-on-End Title & Motion</h4><p class="text-xs text-slate-400">Motion studios & designers for opening sequences, title cards, end-crawl graphics, and broadcast design.</p></div>
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><h4 class="font-bold text-white mb-1">VFX & 3D Houses</h4><p class="text-xs text-slate-400">Compositors, FX Artists, Houdini/Maya/Nuke leads, Modeling, Lighting, Rigging, Roto & Matchmove teams.</p></div>
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><h4 class="font-bold text-white mb-1">Key-Art & Marketing Agencies</h4><p class="text-xs text-slate-400">Theatrical poster artists, retouchers, campaign designers, and global entertainment marketing talent.</p></div>
-        </div>
-      </div>
-
-      <!-- CLIENT REQUIREMENT & BUDGET QUOTE FORM -->
-      <div id="quote-box" class="glass rounded-2xl p-6">
-        <h3 class="text-xl font-bold mb-1">Request Talent / Quote Your Budget</h3>
-        <p class="text-sm text-slate-400 mb-5">Anyone worldwide can submit their hiring requirement & budget. Instant email alert to <strong>kattamurali@startechiecs.org</strong>.</p>
-        <form onsubmit="submitFormWithAlert(event, 'Client Requirement & Budget Quote')" class="grid md:grid-cols-2 gap-4">
-          <input required name="Company_Or_Studio" placeholder="Company / Studio / Producer Name" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Contact_Email" type="email" placeholder="Your Work Email" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <select required name="Industry_Sector" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm">
-            <option value="">Select Sector...</option>
-            <option>IT Firms / Software</option>
-            <option>Banking & Finance</option>
-            <option>Manufacturing</option>
-            <option>Automotive</option>
-            <option>Non-IT / Operations</option>
-            <option>Medical Support</option>
-            <option>Project & Delivery</option>
-            <option>Architects</option>
-            <option>Movie VFX / Art Dept / Motion / 3D / Key-Art</option>
-          </select>
-          <input required name="Location_Country" placeholder="Location / Country (e.g., USA, India, Europe, Remote)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Role_Needed" placeholder="Role / Skill Needed" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Quoted_Budget" placeholder="Your Budget / Rate (e.g., $65/hr, €500/day, ₹18 LPA)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <textarea name="Requirement_Details" rows="3" placeholder="Share headcount, timeline, and key requirements..." class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm"></textarea>
-          <div class="md:col-span-2 flex flex-wrap items-center gap-4">
-            <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-paper-plane mr-2"></i>Submit Quote to kattamurali@startechiecs.org</button>
-            <span class="text-xs text-slate-300" id="status-Client Requirement & Budget Quote"></span>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 2: OPEN ROLES & APPLY ==================== -->
-    <section id="tab-jobs" class="hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-2xl font-bold">Open Roles & Instant Application</h2>
-          <p class="text-sm text-slate-400">Live status controlled by Star Techie Owner Console. Every application sends an email alert to <strong>kattamurali@startechiecs.org</strong>.</p>
-        </div>
-      </div>
-
-      <div id="jobs-list" class="grid md:grid-cols-2 gap-4"></div>
-
-      <!-- APPLICATION FORM -->
-      <div id="apply-box" class="glass rounded-2xl p-6">
-        <h3 class="text-xl font-bold mb-1">Apply for a Role</h3>
-        <p class="text-sm text-slate-400 mb-4">Selected Role: <span id="selected-role-label" class="text-blue-400 font-semibold">General / Select an Open role above</span></p>
-        <form onsubmit="submitFormWithAlert(event, 'Job Application Alert', true)" class="grid md:grid-cols-2 gap-4">
-          <input required id="apply-role-input" name="Applied_Role" placeholder="Job Title Applying For" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Candidate_Name" placeholder="Full Name" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Candidate_Email" type="email" placeholder="Email Address" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Phone_WhatsApp" placeholder="Phone / WhatsApp Number" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Current_Location" placeholder="Current City & Country" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Expected_Rate" placeholder="Expected Rate / CTC" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input name="Resume_Link" placeholder="Resume / Portfolio / LinkedIn URL" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <textarea name="Skills_Summary" rows="3" placeholder="Brief summary of experience, notice period, and key skills..." class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm"></textarea>
-          <div class="md:col-span-2 flex flex-wrap items-center gap-4">
-            <button type="submit" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-envelope-circle-check mr-2"></i>Submit Application & Send Email Alert</button>
-            <span class="text-xs text-slate-300" id="status-Job Application Alert"></span>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: INSTANT RTR & RATE CONFIRMATION ==================== -->
-    <section id="tab-rtr" class="hidden space-y-6">
-      <div class="glass rounded-2xl p-6 max-w-4xl mx-auto">
-        <div class="border-b border-slate-700 pb-4 mb-5 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-2xl font-bold">Instant RTR & Rate Confirmation</h2>
-            <p class="text-xs text-blue-300 mt-1">
-              Katta Murali Krishna — <strong>Talent Acquisition Partner & Global Hiring Head</strong><br />
-              Star Techie Consulting, Frisco, TX, USA • kattamurali@startechiecs.org
-            </p>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs border border-emerald-500/30">Exclusive Representation</span>
-        </div>
-
-        <form onsubmit="submitRTR(event)" class="space-y-5">
-          <div>
-            <h4 class="text-sm font-bold text-blue-300 mb-2"><i class="fa-solid fa-user mr-1"></i>Candidate & Role Details</h4>
-            <div class="grid md:grid-cols-2 gap-3">
-              <input required name="Candidate_Name" placeholder="Candidate Full Name" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-              <input required name="Candidate_Email" type="email" placeholder="Candidate Email" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-              <input required name="Position_Title" placeholder="Position / Role Title" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-              <input required name="Client_Location" placeholder="Client / Project Location" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-              <input required name="Agreed_Rate" placeholder="Agreed Rate (e.g., $60/hr C2C / €500/day)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-              <input required name="Work_Authorization" placeholder="Work Authorization / Visa Status" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-            </div>
-          </div>
-
-          <!-- EMPLOYER / VENDOR DETAILS SECTION -->
-          <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/80">
-            <h4 class="text-sm font-bold text-amber-300 mb-2"><i class="fa-solid fa-building mr-1"></i>Candidate Employer / Vendor Details (C2C / Direct)</h4>
-            <div class="grid md:grid-cols-2 gap-3">
-              <input required name="Employer_Company_Name" placeholder="Employer / Vendor Company Name (or Self/W2)" class="bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-              <input required name="Employer_Contact_Name" placeholder="Employer Contact Person / Signatory Name" class="bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-              <input required name="Employer_Email" type="email" placeholder="Employer / Vendor Official Email" class="bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-              <input required name="Employer_Phone" placeholder="Employer Phone Number" class="bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-            </div>
-          </div>
-
-          <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
-            <strong>Right to Represent (RTR) & Rate Confirmation Declaration:</strong><br />
-            I (and my authorized employer listed above) hereby grant <strong>Star Techie Consulting (Frisco, TX, USA)</strong>, represented by 
-            <strong>Katta Murali Krishna, Talent Acquisition Partner & Global Hiring Head</strong>, exclusive Right to Represent me for the above-mentioned position at the agreed rate. 
-            I confirm that my profile has not been submitted for this requisition by any other vendor or agency.
-          </div>
-
-          <div class="flex flex-wrap items-center gap-4">
-            <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-file-signature mr-2"></i>Confirm & Email RTR to kattamurali@startechiecs.org</button>
-            <span class="text-xs text-slate-300" id="status-RTR & Rate Confirmation"></span>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: REAL ESTATE (USA & INDIA) ==================== -->
-    <section id="tab-realestate" class="hidden space-y-8">
-      <!-- HIGH-VISIBILITY HERO -->
-      <div class="relative rounded-2xl overflow-hidden border-2 border-amber-500/40 shadow-2xl">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85" alt="Luxury Real Estate USA & India" class="w-full h-72 object-cover" />
-        <div class="absolute inset-0 flex flex-col justify-center p-6 md:p-10 bg-gradient-to-r from-slate-950/95 via-slate-950/70 to-transparent">
-          <span class="w-fit px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wide mb-2">
-            USA • Canada • India Real Estate & Bulk Land
-          </span>
-          <h2 class="text-3xl md:text-4xl font-extrabold text-white">Luxury Homes, Villas, Farming Yards & Development Projects</h2>
-          <p class="text-slate-100 text-sm md:text-base mt-2 max-w-2xl">
-            Represented by <strong>Rakesh (Registered Realtor – USA)</strong>. Available houses & plots visible to <strong>USA & Canada buyers</strong>, plus high-value <strong>Development Projects & Huge Land in India & USA</strong>.
-          </p>
-        </div>
-      </div>
-
-      <!-- RAKESH REALTOR SPOTLIGHT -->
-      <div class="bg-gradient-to-r from-amber-950/80 to-slate-900 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 border border-amber-500/50">
-        <div class="flex items-center gap-4">
-          <div class="w-16 h-16 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-2xl font-extrabold">R</div>
-          <div>
-            <h3 class="text-xl font-bold text-amber-300">Rakesh — Registered Realtor (USA)</h3>
-            <p class="text-sm text-slate-100">Individual Houses • Luxury Villas • Apartments • Farming Yards</p>
-            <p class="text-xs text-amber-200/80 mt-1">Open to USA & Canada Buyers • Direct Contact: <strong>kattamurali@startechiecs.org</strong></p>
-          </div>
-        </div>
-        <button onclick="document.getElementById('re-inquiry').scrollIntoView({behavior:'smooth'})" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg font-bold text-sm transition whitespace-nowrap">
-          Inquire / Book Site Visit
-        </button>
-      </div>
-
-      <!-- USA & CANADA PROPERTIES -->
-      <div>
-        <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-house-chimney text-amber-400 mr-2"></i>Featured USA & Canada Properties (Via Rakesh)</h3>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex flex-col shadow-lg">
-            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=85" alt="Individual House" class="h-48 w-full object-cover" />
-            <div class="p-4 flex-1 flex flex-col">
-              <span class="text-[11px] font-bold text-amber-400 uppercase">USA • Individual House</span>
-              <h4 class="font-bold text-base text-white mt-1">Single-Family Homes</h4>
-              <p class="text-xs text-slate-300 mt-1 flex-1">3–5 BHK modern independent homes in prime family neighborhoods ready for USA & Canada buyers.</p>
-            </div>
-          </div>
-          <div class="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex flex-col shadow-lg">
-            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=85" alt="Luxury Villa" class="h-48 w-full object-cover" />
-            <div class="p-4 flex-1 flex flex-col">
-              <span class="text-[11px] font-bold text-amber-400 uppercase">USA • Luxury Villa</span>
-              <h4 class="font-bold text-base text-white mt-1">Gated Community Villas</h4>
-              <p class="text-xs text-slate-300 mt-1 flex-1">Signature villas with private yards, pools, and strong long-term appreciation potential.</p>
-            </div>
-          </div>
-          <div class="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex flex-col shadow-lg">
-            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=85" alt="Apartments" class="h-48 w-full object-cover" />
-            <div class="p-4 flex-1 flex flex-col">
-              <span class="text-[11px] font-bold text-amber-400 uppercase">USA & Canada • Apartments</span>
-              <h4 class="font-bold text-base text-white mt-1">Premium Condos & Flats</h4>
-              <p class="text-xs text-slate-300 mt-1 flex-1">Turnkey investment apartments near tech hubs, universities, and transit corridors.</p>
-            </div>
-          </div>
-          <div class="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex flex-col shadow-lg">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=85" alt="Farming Yards" class="h-48 w-full object-cover" />
-            <div class="p-4 flex-1 flex flex-col">
-              <span class="text-[11px] font-bold text-emerald-400 uppercase">USA • Farming Yards</span>
-              <h4 class="font-bold text-base text-white mt-1">Farming Yards & Plots</h4>
-              <p class="text-xs text-slate-300 mt-1 flex-1">Expansive agricultural land, ranch tracts, and buildable plots for personal or commercial use.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- DEVELOPMENT PROJECTS: INDIA & USA -->
-      <div>
-        <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-city text-blue-400 mr-2"></i>Development Projects & Huge Land (India & USA)</h3>
-        <div class="grid md:grid-cols-2 gap-5">
-          <div class="bg-slate-900 border border-blue-500/40 rounded-2xl overflow-hidden shadow-lg">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="India & USA Development" class="h-52 w-full object-cover" />
-            <div class="p-5">
-              <h4 class="font-bold text-lg text-blue-300">India & USA Investment Projects</h4>
-              <p class="text-sm text-slate-200 mt-2">
-                Open for investors looking to participate in residential, commercial, and industrial development corridors across <strong>India & USA</strong>.
-              </p>
-            </div>
-          </div>
-          <div class="bg-slate-900 border border-amber-500/40 rounded-2xl overflow-hidden shadow-lg">
-            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=85" alt="Bulk Land Acquisition" class="h-52 w-full object-cover" />
-            <div class="p-5">
-              <h4 class="font-bold text-lg text-amber-300">Huge Land for Big Construction Companies</h4>
-              <p class="text-sm text-slate-200 mt-2">
-                Construction companies & enterprises seeking <strong>huge land parcels</strong> for future business expansion—reach out immediately with your <strong>plan, preferred location, and budget</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- INQUIRY FORM -->
-      <div id="re-inquiry" class="glass rounded-2xl p-6">
-        <h3 class="text-xl font-bold mb-1">Investor, Buyer & Bulk Land Acquisition Inquiry</h3>
-        <p class="text-sm text-slate-400 mb-5">Share your plan, location & budget—instant email alert goes to <strong>kattamurali@startechiecs.org</strong>.</p>
-        <form onsubmit="submitFormWithAlert(event, 'Real Estate & Land Inquiry')" class="grid md:grid-cols-2 gap-4">
-          <input required name="Name_Or_Company" placeholder="Full Name / Construction Company / Investor Group" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Email" type="email" placeholder="Your Email Address" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <select required name="Inquiry_Type" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm">
-            <option value="">Select Interest...</option>
-            <option>USA / Canada Buyer – Individual House / Villa / Apartment</option>
-            <option>USA Farming Yard / Acreage Plot (via Rakesh)</option>
-            <option>Invest in India / USA Development Project</option>
-            <option>Big Construction Company – Huge Land for Expansion</option>
-          </select>
-          <input required name="Preferred_Location" placeholder="Target Location (e.g., Texas USA, Canada, India)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required name="Budget_Range" placeholder="Estimated Budget (USD / CAD / INR)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input name="Phone_WhatsApp" placeholder="Phone / WhatsApp Number" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <textarea required name="Project_Plan" rows="3" placeholder="Share your project plan, land size required, or property preferences..." class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm"></textarea>
-          <div class="md:col-span-2 flex flex-wrap items-center gap-4">
-            <button type="submit" class="px-6 py-2.5 bg-amber-600 hover:bg-amber-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-paper-plane mr-2"></i>Send Plan & Budget to kattamurali@startechiecs.org</button>
-            <span class="text-xs text-slate-300" id="status-Real Estate & Land Inquiry"></span>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 5: OWNER CONSOLE (PROTECTED) ==================== -->
-    <section id="tab-owner" class="hidden space-y-6">
-      <div class="glass rounded-2xl p-6 border-l-4 border-l-amber-500">
-        <h2 class="text-2xl font-bold text-amber-300"><i class="fa-solid fa-crown mr-2"></i>Owner Job Publishing & Control Console</h2>
-        <p class="text-sm text-slate-300">Logged in as <strong>kattamurali@startechiecs.org</strong>. Publish new roles and toggle any role between <strong>Open</strong>, <strong>Paused</strong>, or <strong>Closed</strong>.</p>
-      </div>
-
-      <!-- PUBLISH NEW JOB -->
-      <div class="glass rounded-2xl p-6">
-        <h3 class="text-lg font-bold mb-3">Publish a New Role to Website</h3>
-        <form onsubmit="ownerAddJob(event)" class="grid md:grid-cols-2 gap-3">
-          <input required id="new-job-title" placeholder="Job Title (e.g., Senior AI Engineer)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required id="new-job-loc" placeholder="Location (e.g., Remote USA / Pan India)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required id="new-job-rate" placeholder="Rate / Salary (e.g., $75/hr C2C / €500/day)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <select id="new-job-type" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm">
-            <option>Contract</option><option>Full-Time</option><option>C2C / C2H</option><option>Full-Time / Contract</option>
-          </select>
-          <select id="new-job-status" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm">
-            <option value="Open">Status: Open</option><option value="Paused">Status: Paused</option><option value="Closed">Status: Closed</option>
-          </select>
-          <button type="submit" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-plus mr-1"></i>Publish Role Live</button>
-        </form>
-      </div>
-
-      <!-- MANAGE EXISTING JOBS -->
-      <div class="glass rounded-2xl p-6">
-        <h3 class="text-lg font-bold mb-3">Manage Published Roles (Open / Pause / Close)</h3>
-        <div id="owner-jobs-list" class="space-y-3"></div>
-      </div>
-
-      <!-- SAVED APPLICATIONS -->
-      <div class="glass rounded-2xl p-6">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-lg font-bold"><i class="fa-solid fa-users text-blue-400 mr-2"></i>Submitted Candidate Applications</h3>
-          <button onclick="clearApps()" class="text-xs text-rose-400 hover:underline">Clear Local Log</button>
-        </div>
-        <div id="saved-apps" class="text-xs text-slate-300 space-y-2"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- NEWS POP-UP MODAL -->
-  <div id="news-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <div class="glass rounded-2xl max-w-lg w-full p-6 space-y-3 border border-blue-500/40">
-      <div class="flex items-center justify-between">
-        <span id="news-modal-cat" class="text-xs font-bold uppercase px-2.5 py-0.5 rounded bg-blue-600/30 text-blue-300"></span>
-        <button onclick="document.getElementById('news-modal').classList.add('hidden')" class="text-slate-400 hover:text-white text-lg">&times;</button>
-      </div>
-      <h3 id="news-modal-title" class="text-xl font-bold text-white"></h3>
-      <p id="news-modal-body" class="text-sm text-slate-300 leading-relaxed"></p>
-      <p id="news-modal-date" class="text-xs text-slate-500"></p>
-      <button onclick="document.getElementById('news-modal').classList.add('hidden')" class="mt-2 px-4 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-semibold">Close</button>
-    </div>
-  </div>
-
-  <!-- AUTH MODAL (CANDIDATE SIGN UP/LOGIN & OWNER LOGIN) -->
-  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <div class="glass rounded-2xl max-w-md w-full p-6 space-y-4 border border-slate-600">
-      <div class="flex items-center justify-between">
-        <h3 id="auth-title" class="text-lg font-bold">Account Login</h3>
-        <button onclick="document.getElementById('auth-modal').classList.add('hidden')" class="text-slate-400 hover:text-white text-lg">&times;</button>
-      </div>
-      <form onsubmit="handleAuth(event)" class="space-y-3">
-        <input id="auth-name" placeholder="Full Name (for Sign Up)" class="hidden w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-        <input required id="auth-email" type="email" placeholder="Email Address" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-        <input required id="auth-pass" type="password" placeholder="Password" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-        <p id="auth-hint" class="text-xs text-slate-400"></p>
-        <p id="auth-err" class="text-xs text-rose-400"></p>
-        <button type="submit" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-sm transition">Continue</button>
-      </form>
-      <div id="auth-switch" class="text-xs text-center text-slate-400"></div>
-    </div>
-  </div>
-
-  <footer class="bg-slate-950 border-t border-slate-800 py-5 text-center text-xs text-slate-400">
-    © 2026 <strong>Star Techie Consulting</strong> • Frisco, TX, USA • Katta Murali Krishna (Talent Acquisition Partner & Global Hiring Head) • Real Estate Partner: Rakesh (Registered Realtor – USA) • <a href="mailto:kattamurali@startechiecs.org" class="text-blue-400 hover:underline">kattamurali@startechiecs.org</a>
-  </footer>
-
-  <script>
-    const TARGET_EMAIL = 'kattamurali@startechiecs.org';
-    const OWNER_PASS = 'StarTCS@2026';
-
-    const MARKET_NEWS = [
-      { cat: 'AI & IT', title: 'Big Tech AI Infrastructure Spend Approaches $750B in 2026', body: 'US tech giants continued heavy AI infrastructure spending in 2026 even as Wall Street scrutinized data-center costs and ROI heading into 2027.', date: 'Dec 2026 Update' },
-      { cat: 'USA Stocks', title: 'S&P 500 & Nasdaq Steady Amid AI Valuation Debate', body: 'Broadcom, AMD, and Intel saw modest gains while investors weighed proposed US chip export curbs to China and tighter Federal Reserve rate expectations.', date: 'Dec 2026 Update' },
-      { cat: 'Commodities', title: 'Brent Crude Near $90/bbl; Gold Pressured by Stronger USD', body: 'Brent futures traded around $90.15/bbl and US crude near $79.89/bbl while spot gold eased on a firmer US dollar and shifting global risk sentiment.', date: 'Dec 2026 Update' },
-      { cat: 'Visa & Hiring', title: 'Global IT & Visa Filing Focus: Skills-First Staffing in 2027', body: 'US and European enterprises continue prioritizing specialized SAP, Cloud, AI/GPU, and VFX contractors with clear work authorization and rapid onboarding.', date: 'Dec 2026 Update' },
-      { cat: 'Trading News', title: 'Biotech & Semiconductors Lead 2026 Large-Cap Movers', body: 'Personalized medicine and memory-chip makers drove major 2026 equity swings alongside active year-end trading across US, European, and Asian desks.', date: 'Dec 2026 Update' }
-    ];
-
-    const DEFAULT_JOBS = [
-      { id: 1, title: 'SAP SuccessFactors Succession & Development Lead', loc: 'Germany / Poland / Romania / Czech / NL / Sweden', rate: '€450–€550/day', type: 'Contract', status: 'Open' },
-      { id: 2, title: 'SAP Vistex Functional Consultant / Lead (LTM)', loc: 'Pan India (Hybrid)', rate: 'Competitive', type: 'Full-Time / Contract', status: 'Open' },
-      { id: 3, title: 'Senior Movie VFX Compositor / 3D Artist', loc: 'Worldwide / Remote & Studio', rate: 'Project Budget', type: 'Contract', status: 'Open' },
-      { id: 4, title: 'On-Set Graphic Designer (Art Department)', loc: 'USA / Canada / UK / Global', rate: 'Project Budget', type: 'Contract', status: 'Open' }
-    ];
-
-    let jobs = JSON.parse(localStorage.getItem('startechie_jobs') || 'null') || DEFAULT_JOBS;
-    let authMode = 'candidate';
-
-    function renderTicker() {
-      const html = [...MARKET_NEWS, ...MARKET_NEWS].map((n, i) => {
-        const idx = i % MARKET_NEWS.length;
-        return `<span class="ticker-item" onclick="openNews(${idx})"><strong class="text-amber-300">[${n.cat}]</strong> ${n.title}</span>`;
-      }).join('');
-      document.getElementById('market-ticker').innerHTML = html;
-    }
-
-    function openNews(idx) {
-      const n = MARKET_NEWS[idx];
-      document.getElementById('news-modal-cat').textContent = n.cat;
-      document.getElementById('news-modal-title').textContent = n.title;
-      document.getElementById('news-modal-body').textContent = n.body;
-      document.getElementById('news-modal-date').textContent = n.date;
-      document.getElementById('news-modal').classList.remove('hidden');
-    }
-
-    function showTab(id) {
-      if (id === 'owner' && sessionStorage.getItem('st_role') !== 'owner') {
-        openAuthModal('owner'); return;
-      }
-      ['staffing', 'jobs', 'rtr', 'realestate', 'owner'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== id);
-        document.getElementById('btn-' + t).classList.toggle('active', t === id);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function saveJobs() { localStorage.setItem('startechie_jobs', JSON.stringify(jobs)); renderJobs(); renderOwnerJobs(); }
-
-    function renderJobs() {
-      const box = document.getElementById('jobs-list');
-      box.innerHTML = jobs.map(j => {
-        const sc = j.status === 'Open' ? 'status-open' : j.status === 'Paused' ? 'status-paused' : 'status-closed';
-        const btn = j.status === 'Open'
-          ? `<button onclick="selectJob('${j.title.replace(/'/g, "\\'")}')" class="w-fit px-4 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-semibold transition">Apply Now</button>`
-          : `<span class="text-xs text-slate-500 italic">Currently ${j.status}</span>`;
-        return `
-          <div class="glass rounded-xl p-5 flex flex-col justify-between gap-3">
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-white/10 flex items-center gap-3 max-w-sm">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
             <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">${j.type}</span>
-                <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${sc}">${j.status}</span>
-              </div>
-              <h4 class="font-bold text-base mt-2">${j.title}</h4>
-              <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot mr-1"></i>${j.loc} • <i class="fa-solid fa-coins ml-2 mr-1"></i>${j.rate}</p>
+                <h4 id="toast-title" class="font-semibold text-xs">Success</h4>
+                <p id="toast-message" class="text-[11px] text-slate-300 mt-0.5"></p>
             </div>
-            ${btn}
-          </div>`;
-      }).join('');
-    }
+        </div>
+    </div>
 
-    function renderOwnerJobs() {
-      const el = document.getElementById('owner-jobs-list');
-      el.innerHTML = jobs.map(j => `
-        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h4 class="font-bold text-sm text-white">${j.title}</h4>
-            <p class="text-xs text-slate-400">${j.loc} • ${j.rate} • ${j.type}</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <select onchange="updateJobStatus(${j.id}, this.value)" class="bg-slate-950 border border-slate-600 rounded-lg px-2.5 py-1 text-xs font-semibold">
-              <option value="Open" ${j.status==='Open'?'selected':''}>Open</option>
-              <option value="Paused" ${j.status==='Paused'?'selected':''}>Paused</option>
-              <option value="Closed" ${j.status==='Closed'?'selected':''}>Closed</option>
-            </select>
-            <button onclick="deleteJob(${j.id})" class="px-2.5 py-1 bg-rose-700/70 hover:bg-rose-600 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
-          </div>
-        </div>`).join('');
-    }
+    <!-- Top Brand Header -->
+    <header class="bg-navy-900 text-white border-b border-white/10 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[72px] gap-3">
+                <button type="button" onclick="switchTab('overview')" class="flex items-center gap-3 text-left shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-brand-600/30">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-base leading-none tracking-tight">Star Techie</div>
+                        <div class="text-[10px] text-blue-300 font-medium tracking-wider uppercase mt-0.5">Consulting Services Inc • LLC (US)</div>
+                    </div>
+                </button>
 
-    function ownerAddJob(e) {
-      e.preventDefault();
-      jobs.unshift({
-        id: Date.now(),
-        title: document.getElementById('new-job-title').value,
-        loc: document.getElementById('new-job-loc').value,
-        rate: document.getElementById('new-job-rate').value,
-        type: document.getElementById('new-job-type').value,
-        status: document.getElementById('new-job-status').value
-      });
-      e.target.reset();
-      saveJobs();
-    }
+                <div class="flex items-center gap-2">
+                    <a href="mailto:kattamurali@startechiecs.org" class="hidden lg:inline-flex px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-blue-100 items-center gap-1.5 transition-colors">
+                        <i data-lucide="mail" class="w-3.5 h-3.5 text-cyan-300"></i> kattamurali@startechiecs.org
+                    </a>
+                    <button type="button" id="header-auth-btn" onclick="openAuthModal()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white inline-flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> <span id="header-auth-label">Sign Up / Login</span>
+                    </button>
+                    <button type="button" id="header-logout-btn" onclick="logoutUser()" class="hidden px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-200 transition-colors">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </div>
 
-    function updateJobStatus(id, status) {
-      const j = jobs.find(x => x.id === id);
-      if (j) { j.status = status; saveJobs(); }
-    }
+        <!-- Clean Horizontal Tab Bar -->
+        <div class="bg-navy-950/85 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
+                <nav class="flex items-center gap-1 py-2 min-w-max" id="main-tabs">
+                    <button data-tab="overview" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-brand-600 text-white inline-flex items-center gap-1.5"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Overview</button>
+                    <button data-tab="roles" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Open Roles (12)</button>
+                    <button data-tab="visa" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-cyan-300 hover:text-white hover:bg-cyan-500/20 border border-cyan-400/30 inline-flex items-center gap-1.5"><i data-lucide="plane" class="w-3.5 h-3.5"></i> Visa &amp; E-Visa Filing</button>
+                    <button data-tab="cv-checker" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="scan-search" class="w-3.5 h-3.5"></i> CV Fit Checker</button>
+                    <button data-tab="internship" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="award" class="w-3.5 h-3.5 text-cyan-300"></i> Internship with StarTCS</button>
+                    <button data-tab="delivery" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="users" class="w-3.5 h-3.5"></i> IT Staffing &amp; Delivery</button>
+                    <button data-tab="payouts" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="calculator" class="w-3.5 h-3.5"></i> Pay &amp; Global Payouts</button>
+                    <button data-tab="realestate" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="building-2" class="w-3.5 h-3.5"></i> Real Estate</button>
+                    <button data-tab="contact" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="send" class="w-3.5 h-3.5"></i> About &amp; Contact</button>
+                    <button id="owner-ats-tab-btn" data-tab="owner-ats" class="hidden tab-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-amber-300 hover:text-white hover:bg-amber-500/20 border border-amber-400/40 inline-flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5"></i> Owner ATS &amp; Roles</button>
+                </nav>
+            </div>
+        </div>
+    </header>
 
-    function deleteJob(id) {
-      jobs = jobs.filter(x => x.id !== id);
-      saveJobs();
-    }
+    <!-- TICKER 1: 2026 Global Visa Rules Updates -->
+    <div class="bg-cyan-950 text-cyan-100 border-b border-cyan-500/30 overflow-hidden text-[11px]">
+        <div class="flex items-center">
+            <button type="button" onclick="switchTab('visa')" class="bg-cyan-600 hover:bg-cyan-500 text-white px-3 py-1.5 font-bold uppercase tracking-wider shrink-0 z-10 inline-flex items-center gap-1.5"><i data-lucide="globe" class="w-3 h-3"></i> Visa Rules '26</button>
+            <div class="ticker-wrap flex-1 overflow-hidden py-1.5 cursor-pointer"><div id="visa-news-track" class="ticker-track-visa"></div></div>
+        </div>
+    </div>
 
-    function selectJob(title) {
-      document.getElementById('selected-role-label').textContent = title;
-      document.getElementById('apply-role-input').value = title;
-      document.getElementById('apply-box').scrollIntoView({ behavior: 'smooth' });
-    }
+    <!-- TICKER 2: Latest AI, GPU & Tech Hiring / Layoffs News -->
+    <div class="bg-slate-900 text-slate-200 border-b border-blue-500/20 overflow-hidden text-[11px]">
+        <div class="flex items-center">
+            <span class="bg-brand-600 text-white px-3 py-1.5 font-bold uppercase tracking-wider shrink-0 z-10 inline-flex items-center gap-1.5"><i data-lucide="cpu" class="w-3 h-3"></i> AI • GPU • Hiring</span>
+            <div class="ticker-wrap flex-1 overflow-hidden py-1.5 cursor-pointer"><div id="tech-news-track" class="ticker-track"></div></div>
+        </div>
+    </div>
 
-    function openAuthModal(mode) {
-      authMode = mode;
-      document.getElementById('auth-err').textContent = '';
-      document.getElementById('auth-modal').classList.remove('hidden');
-      const nameEl = document.getElementById('auth-name');
-      const switchEl = document.getElementById('auth-switch');
-      if (mode === 'owner') {
-        document.getElementById('auth-title').textContent = 'Owner Site Login';
-        nameEl.classList.add('hidden');
-        document.getElementById('auth-email').value = TARGET_EMAIL;
-        document.getElementById('auth-hint').textContent = 'Authorized Owner: ' + TARGET_EMAIL;
-        switchEl.innerHTML = '';
-      } else if (mode === 'signup') {
-        document.getElementById('auth-title').textContent = 'Candidate Sign Up';
-        nameEl.classList.remove('hidden');
-        document.getElementById('auth-email').value = '';
-        document.getElementById('auth-hint').textContent = 'Create a free candidate account.';
-        switchEl.innerHTML = `Already registered? <button onclick="openAuthModal('candidate')" class="text-blue-400 underline">Login</button>`;
-      } else {
-        document.getElementById('auth-title').textContent = 'Candidate Login';
-        nameEl.classList.add('hidden');
-        document.getElementById('auth-email').value = '';
-        document.getElementById('auth-hint').textContent = '';
-        switchEl.innerHTML = `New candidate? <button onclick="openAuthModal('signup')" class="text-blue-400 underline">Sign Up Free</button>`;
-      }
-    }
+    <!-- TICKER 3: Global Stock Market Indices -->
+    <div class="bg-slate-950 text-slate-200 border-b border-emerald-500/20 overflow-hidden text-[11px]">
+        <div class="flex items-center">
+            <span class="bg-emerald-600 text-white px-3 py-1.5 font-bold uppercase tracking-wider shrink-0 z-10 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Global Stocks</span>
+            <div class="ticker-wrap flex-1 overflow-hidden py-1.5 cursor-pointer"><div id="stock-marquee-track" class="ticker-track-fast"></div></div>
+        </div>
+    </div>
 
-    function handleAuth(e) {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim().toLowerCase();
-      const pass = document.getElementById('auth-pass').value;
-      const err = document.getElementById('auth-err');
-      if (authMode === 'owner') {
-        if (email === TARGET_EMAIL && pass === OWNER_PASS) {
-          sessionStorage.setItem('st_role', 'owner');
-          sessionStorage.setItem('st_user', 'Owner (Murali)');
-          updateAuthUI();
-          document.getElementById('auth-modal').classList.add('hidden');
-          showTab('owner');
-        } else { err.textContent = 'Invalid owner credentials.'; }
-      } else {
-        const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
-        sessionStorage.setItem('st_role', 'candidate');
-        sessionStorage.setItem('st_user', name);
-        updateAuthUI();
-        document.getElementById('auth-modal').classList.add('hidden');
-      }
-    }
+    <main class="flex-1">
 
-    function updateAuthUI() {
-      const role = sessionStorage.getItem('st_role');
-      const user = sessionStorage.getItem('st_user');
-      document.getElementById('btn-owner').classList.toggle('hidden', role !== 'owner');
-      document.getElementById('btn-auth').classList.toggle('hidden', !!role);
-      document.getElementById('btn-owner-login').classList.toggle('hidden', !!role);
-      document.getElementById('btn-logout').classList.toggle('hidden', !role);
-      const badge = document.getElementById('user-badge');
-      if (user) { badge.textContent = user; badge.classList.remove('hidden'); } else { badge.classList.add('hidden'); }
-    }
+        <!-- ================= TAB 1: OVERVIEW ================= -->
+        <section id="tab-overview" class="tab-panel active">
+            <div class="hero-bg text-white py-14 sm:py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-cyan-200 text-xs font-medium mb-5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            USA &amp; Canada: Star Techie Consulting LLC &bull; Global: StarTCS
+                        </div>
+                        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-5">
+                            Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400">Star Techie Consulting Services Inc</span> (StarTCS)
+                        </h1>
+                        <p class="text-slate-200 text-base sm:text-lg leading-relaxed mb-6">
+                            A trusted global staffing, project delivery, internship, and compliant visa filing partner connecting elite talent with leading enterprises across <strong>Telecom, Banking, Insurance, GPU Manufacturing, and Automotive / Car Manufacturing</strong>.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="switchTab('roles')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-lg"><i data-lucide="briefcase" class="w-4 h-4"></i> Explore Open Roles (12)</button>
+                            <button onclick="openRTRModal('General US / Canada Role')" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-lg"><i data-lucide="file-signature" class="w-4 h-4"></i> Instant RTR &amp; Rate Confirmation</button>
+                            <button onclick="switchTab('visa')" class="px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-lg"><i data-lucide="plane" class="w-4 h-4"></i> Compliant Visa Filing</button>
+                        </div>
+                    </div>
 
-    function logout() {
-      sessionStorage.clear();
-      updateAuthUI();
-      showTab('staffing');
-    }
+                    <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-cyan-400/30 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4">
+                        <div class="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i> Zero-Fraud • Country-Compliant Processing
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white">Why Clients, Students &amp; Job Seekers Choose StarTCS</h3>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            For <strong>US &amp; Canada placements</strong>, Right-to-Represent (RTR) and Rate Confirmations are issued under our registered US entity, <strong>Star Techie Consulting LLC</strong>. All visa and immigration guidance follows official country rules with transparent, ethical processing.
+                        </p>
+                        <div class="grid grid-cols-2 gap-2 text-xs pt-2">
+                            <div class="bg-white/10 rounded-xl px-3 py-2 font-semibold text-cyan-200">📡 Telecom</div>
+                            <div class="bg-white/10 rounded-xl px-3 py-2 font-semibold text-cyan-200">🏦 Banking &amp; FinTech</div>
+                            <div class="bg-white/10 rounded-xl px-3 py-2 font-semibold text-cyan-200">🛡️ Insurance</div>
+                            <div class="bg-white/10 rounded-xl px-3 py-2 font-semibold text-cyan-200">🖥️ GPU Manufacturing</div>
+                            <div class="bg-white/10 rounded-xl px-3 py-2 font-semibold text-cyan-200 col-span-2">🚗 Car / Automotive Manufacturing</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    function saveAppLocal(entry) {
-      const list = JSON.parse(localStorage.getItem('startechie_apps') || '[]');
-      list.unshift({ ...entry, time: new Date().toLocaleString() });
-      localStorage.setItem('startechie_apps', JSON.stringify(list));
-      renderSavedApps();
-    }
+            <!-- 6-Card Portal Launcher -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="mb-8">
+                    <span class="text-brand-600 text-xs font-bold uppercase tracking-wider">StarTCS Core Ecosystem</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Industries, Jobs, RTR, Internships &amp; Global Visa Desk</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <button onclick="switchTab('roles')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-brand-500/50 hover:shadow-lg transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-brand-600">Open Roles &amp; Instant RTR</h3>
+                        <p class="text-sm text-slate-600 mb-3">All 12 active global roles, USA Submission Format, and signed <strong>Star Techie Consulting LLC</strong> RTR.</p>
+                        <span class="text-xs font-semibold text-brand-600">Open Roles &rarr;</span>
+                    </button>
+                    <button onclick="switchTab('visa')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-cyan-500/60 hover:shadow-lg transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center mb-4"><i data-lucide="plane" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-cyan-700">Zero-Fraud Visa Filing</h3>
+                        <p class="text-sm text-slate-600 mb-3">Study, Tourist, H-1B, EB, Work Permit &amp; ICT filings strictly per official country guidelines.</p>
+                        <span class="text-xs font-semibold text-cyan-700">Explore Visa Hub &rarr;</span>
+                    </button>
+                    <button onclick="switchTab('internship')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-500/50 hover:shadow-lg transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4"><i data-lucide="award" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-emerald-600">Internship with StarTCS</h3>
+                        <p class="text-sm text-slate-600 mb-3">Paid &amp; graduate tracks with completion certificate digitally signed by Katta Murali Krishna.</p>
+                        <span class="text-xs font-semibold text-emerald-600">Apply &amp; Get Certificate &rarr;</span>
+                    </button>
+                    <button onclick="switchTab('cv-checker')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-indigo-500/50 hover:shadow-lg transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4"><i data-lucide="scan-search" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-indigo-600">CV Drop Box &amp; Role Fit</h3>
+                        <p class="text-sm text-slate-600 mb-3">Drag &amp; drop your resume/PDF to check match scores before applying.</p>
+                        <span class="text-xs font-semibold text-indigo-600">Check CV Fit &rarr;</span>
+                    </button>
+                    <button onclick="switchTab('payouts')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-amber-500/50 hover:shadow-lg transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4"><i data-lucide="calculator" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-amber-600">Pay Converter &amp; Payouts</h3>
+                        <p class="text-sm text-slate-600 mb-3">Hourly/Annual FX calculator plus licensed partners Wise, Remitly, Payoneer, and Deel.</p>
+                        <span class="text-xs font-semibold text-amber-600">Open Calculator &rarr;</span>
+                    </button>
+                    <button onclick="switchTab('contact')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-500/50 hover:shadow-lg transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="users" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-brand-600">Leadership &amp; Contact</h3>
+                        <p class="text-sm text-slate-600 mb-3">Meet Katta Murali Krishna (IT Staffing) &amp; Ravela Rakesh Chowdary (Real Estate).</p>
+                        <span class="text-xs font-semibold text-brand-600">View Team &rarr;</span>
+                    </button>
+                </div>
+            </div>
+        </section>
 
-    function renderSavedApps() {
-      const list = JSON.parse(localStorage.getItem('startechie_apps') || '[]');
-      const el = document.getElementById('saved-apps');
-      if (!el) return;
-      if (!list.length) { el.innerHTML = 'No applications submitted in this browser yet.'; return; }
-      el.innerHTML = list.map(a => `
-        <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-3 flex flex-wrap justify-between gap-2">
-          <div><strong class="text-white">${a.Candidate_Name}</strong> → <span class="text-blue-400">${a.Applied_Role}</span> (${a.Candidate_Email} • ${a.Phone_WhatsApp})</div>
-          <span class="text-slate-500">${a.time}</span>
-        </div>`).join('');
-    }
+        <!-- ================= TAB 2: OPEN ROLES (ALL 12 ROLES RESTORED + SEARCH + RTR) ================= -->
+        <section id="tab-roles" class="tab-panel py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-brand-600 text-xs font-bold uppercase tracking-wider">Global Opportunities • Star Techie Consulting LLC (US &amp; Canada)</span>
+                        <h2 class="font-display text-3xl font-bold text-navy-900 mt-1">Open Roles (12), Submissions &amp; Instant RTR</h2>
+                    </div>
+                    <input type="text" id="role-search-input" oninput="renderRoles()" placeholder="Search role, skill, city or country..." class="w-full md:w-80 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none focus:border-brand-600">
+                </div>
 
-    function clearApps() { localStorage.removeItem('startechie_apps'); renderSavedApps(); }
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button data-cat="All" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white">All Categories</button>
+                    <button data-cat="AI/GenAI" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">AI/GenAI</button>
+                    <button data-cat="Cloud/Infra" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">Cloud/Infra</button>
+                    <button data-cat="Software Eng" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">Software Eng</button>
+                </div>
 
-    async function submitFormWithAlert(event, formType, saveToLocal = false) {
-      event.preventDefault();
-      const form = event.target;
-      const statusEl = document.getElementById('status-' + formType);
-      const data = Object.fromEntries(new FormData(form).entries());
-      data._subject = `[Star Techie] New ${formType}`;
-      data._template = 'table';
+                <div class="mb-6 overflow-x-auto pb-2 flex gap-2 min-w-max">
+                    <button data-country="All" class="country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white">All Countries</button>
+                    <button data-country="USA" class="country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border">USA</button>
+                    <button data-country="India" class="country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border">India</button>
+                    <button data-country="Canada" class="country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border">Canada</button>
+                    <button data-country="Americas" class="country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border">Americas</button>
+                    <button data-country="UK" class="country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border">UK</button>
+                    <button data-country="Europe" class="country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border">Europe</button>
+                    <button data-country="Australia" class="country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border">Australia</button>
+                    <button data-country="New Zealand" class="country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border">New Zealand</button>
+                </div>
+                <div id="roles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+        </section>
 
-      if (saveToLocal) saveAppLocal(data);
-      const mailBody = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k,v]) => `${k.replace(/_/g,' ')}: ${v}`).join('\n');
-      const mailtoLink = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(mailBody)}`;
-      statusEl.textContent = 'Sending email alert...';
+        <!-- ================= TAB 3: VISA & E-VISA FILING ================= -->
+        <section id="tab-visa" class="tab-panel py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="bg-navy-900 text-white rounded-3xl p-7 sm:p-10 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-2xl space-y-2">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase">Zero-Fraud • Strict Country Guidelines</span>
+                        <h2 class="font-display text-3xl font-bold">Abroad Visa &amp; E-Visa Filing Desk</h2>
+                        <p class="text-sm text-slate-300">Study, Tourist/E-Visa, Work Permit, H-1B, EB Green Card, Intra-Company Transfer (L-1/ICT), and UAE Golden Visa support — smoothly processed per official government guidelines.</p>
+                    </div>
+                    <button type="button" onclick="document.getElementById('visa-request-form').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-sm shrink-0">Submit Visa Request</button>
+                </div>
+                <input type="text" id="visa-search-input" oninput="renderVisaDestinations()" placeholder="Search country or visa (H1B, Study, AEWV, Golden, UK)..." class="w-full md:w-96 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none">
+                <div id="visa-destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data)
+                <div id="visa-request-form" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <h3 class="font-display text-2xl font-bold text-navy-900 mb-4">Request Visa Filing Through StarTCS</h3>
+                    <form id="visa-form" class="space-y-4 text-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="vf-name" required placeholder="Full Name (As in Passport) *" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                            <input type="tel" id="vf-phone" required placeholder="Phone / WhatsApp *" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                            <input type="email" id="vf-email" required placeholder="Email Address *" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <select id="vf-country" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300"><option>USA</option><option>Canada</option><option>UK</option><option>Europe</option><option>Dubai (UAE)</option><option>Australia</option><option>New Zealand</option></select>
+                            <select id="vf-type" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300"><option>Study / Student Visa</option><option>Tourist / Visitor E-Visa</option><option>Work Permit / Sponsored Work Visa</option><option>USA H-1B Visa Filing</option><option>USA EB Green Card Filing</option><option>Intra-Company Transfer (L-1 / ICT)</option><option>UAE Golden Visa</option></select>
+                            <input type="text" id="vf-current" required placeholder="Current Country *" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="vf-background" placeholder="Education / Job Offer Details" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                            <input type="file" id="vf-file" accept=".pdf,.doc,.docx,.jpg,.png" class="text-xs">
+                        </div>
+                        <textarea id="vf-notes" rows="2" placeholder="Target travel date or notes..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 resize-none"></textarea>
+                        <button type="submit" class="px-7 py-3 rounded-xl bg-navy-900 hover:bg-brand-600 text-white font-semibold text-sm">Submit Visa Request (Auto-Emails StarTCS)</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: FULL CV DROP BOX & ROLE-FIT CHECKER ================= -->
+        <section id="tab-cv-checker" class="tab-panel py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <span class="inline-flex items-center gap-1.5 text-brand-600 text-xs font-bold uppercase tracking-wider"><i data-lucide="scan-search" class="w-4 h-4"></i> AI-Powered Pre-Apply Filter</span>
+                    <h2 class="font-display text-3xl font-bold text-navy-900 mt-1">Instant CV Drop Box &amp; Role-Fit Checker</h2>
+                    <p class="text-sm text-slate-600 mt-1">Drag &amp; drop your PDF/DOC/DOCX resume or paste your skills below to see exact match scores across all 12 roles.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div id="cv-dropzone" class="border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center cursor-pointer hover:border-brand-500 hover:bg-blue-50/40 transition-all">
+                            <input type="file" id="cv-file-input" accept=".pdf,.doc,.docx,.txt" class="hidden">
+                            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-brand-600 flex items-center justify-center mb-3"><i data-lucide="upload-cloud" class="w-6 h-6"></i></div>
+                            <h3 class="font-display font-bold text-navy-900 text-sm mb-1">Drag &amp; Drop your CV / Resume here</h3>
+                            <p class="text-[11px] text-slate-500 mb-3">Supports PDF, DOC, DOCX, or TXT</p>
+                            <button type="button" onclick="document.getElementById('cv-file-input').click()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-brand-600 text-white text-xs font-semibold transition-colors">Browse CV File</button>
+                            <p id="cv-file-name" class="text-xs font-semibold text-emerald-600 mt-3 hidden"></p>
+                        </div>
+
+                        <div>
+                            <label for="cv-paste-text" class="block text-xs font-semibold text-navy-900 mb-1.5">Or Paste Key Skills / Summary</label>
+                            <textarea id="cv-paste-text" rows="4" placeholder="e.g., 7+ yrs Java, Spring Boot, .NET, Salesforce Apex, Python, LangGraph, RAG, AWS, Kubernetes, ITAM..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-brand-600 outline-none text-sm resize-none"></textarea>
+                        </div>
+
+                        <div class="flex gap-2.5">
+                            <button type="button" onclick="analyzeCVFromDropBox()" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold shadow-sm">Analyze Role Fit</button>
+                            <button type="button" onclick="clearCVAnalysis()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs font-semibold">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm min-h-[360px] flex flex-col">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+                            <div>
+                                <h3 class="font-display font-bold text-navy-900 text-lg">Role-Fit Screening Report</h3>
+                                <p id="cv-report-subtitle" class="text-xs text-slate-500">Upload a CV or paste skills to see Strong / Partial / Low Fit matches.</p>
+                            </div>
+                            <button id="send-cv-report-btn" onclick="sendCVFitReportEmail()" class="hidden px-4 py-2 rounded-lg bg-navy-900 hover:bg-brand-600 text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5"></i> Email Report</button>
+                        </div>
+                        <div id="cv-fit-results" class="flex-1 flex flex-col justify-center items-center text-center py-8 text-slate-400">
+                            <i data-lucide="file-search" class="w-12 h-12 mb-3 opacity-40"></i>
+                            <p class="text-sm font-medium text-slate-500">No CV analyzed yet</p>
+                            <p class="text-xs text-slate-400 mt-1 max-w-sm">Match badges will also appear directly on Open Roles cards after screening.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: INTERNSHIP WITH STARTCS ================= -->
+        <section id="tab-internship" class="tab-panel py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <form id="internship-form" class="lg:col-span-5 bg-white p-6 rounded-2xl border shadow-sm space-y-4">
+                    <h2 class="font-display text-2xl font-bold text-navy-900">StarTCS Internship Registration</h2>
+                    <input type="text" id="intern-name" required placeholder="Full Name (Printed on Certificate) *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border text-sm">
+                    <input type="email" id="intern-email" required placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border text-sm">
+                    <select id="intern-track" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border text-sm"><option>AI &amp; GenAI Engineering Internship (Paid Track)</option><option>Cloud &amp; DevOps Engineering Internship (Paid Track)</option><option>Full-Stack Software Development Internship</option><option>ITAM &amp; Telecom Operations Internship</option></select>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold">Generate Digitally Signed Certificate</button>
+                </form>
+                <div class="lg:col-span-7 space-y-3">
+                    <div id="certificate-print-area" class="bg-white rounded-2xl border-4 border-double border-navy-900 p-8 text-center space-y-4">
+                        <div class="text-brand-600 font-bold text-xs tracking-widest uppercase">Star Techie Consulting Services Inc</div>
+                        <h3 class="font-display text-2xl font-extrabold text-navy-900">Certificate of Internship Completion</h3>
+                        <div id="cert-preview-name" class="font-display text-2xl font-bold text-brand-700 border-b-2 border-slate-300 inline-block px-6 pb-1">[Candidate Full Name]</div>
+                        <p class="text-sm text-slate-600">for completing the <strong id="cert-preview-track">AI &amp; GenAI Engineering Internship (Paid Track)</strong> under <strong>StarTCS</strong>.</p>
+                        <div class="grid grid-cols-3 gap-4 pt-5 border-t text-xs items-end">
+                            <div><strong id="cert-preview-id">STCS-INT-0000</strong><div class="text-[10px] text-slate-400">ID</div></div>
+                            <div><strong id="cert-preview-date">Dec 29, 2026</strong><div class="text-[10px] text-slate-400">Date</div></div>
+                            <div><div class="font-sig text-2xl text-blue-700">Katta Murali Krishna</div><div class="text-[10px] text-slate-500 border-t pt-1">Managing Partner</div></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end"><button type="button" onclick="window.print()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">Print / Save as PDF</button></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: IT STAFFING & DELIVERY ================= -->
+        <section id="tab-delivery" class="tab-panel py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl border p-6"><h3 class="font-bold text-xl mb-2">IT &amp; Non-IT Staffing</h3><p class="text-sm text-slate-600 mb-4">Telecom, Banking, Insurance, GPU &amp; Automotive talent on C2C, W2, C2H &amp; Full-Time.</p><button onclick="openApplyModal('IT & Non-IT Staffing Request')" class="w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold">Request Talent</button></div>
+                <div class="bg-white rounded-2xl border p-6"><h3 class="font-bold text-xl mb-2">In-House Delivery</h3><p class="text-sm text-slate-600 mb-4">End-to-end modernization, Agentic AI platforms &amp; cloud builds.</p><button onclick="openApplyModal('In-House Project Delivery')" class="w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold">Discuss Project</button></div>
+                <div class="bg-white rounded-2xl border p-6"><h3 class="font-bold text-xl mb-2">Remote / Offshore Delivery</h3><p class="text-sm text-slate-600 mb-4">Frisco, TX &amp; Visakhapatnam, India dual-shore engineering.</p><button onclick="openApplyModal('Remote / Offshore Delivery')" class="w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold">Start Remote Delivery</button></div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 7: FULL PAY CALCULATOR + GLOBAL PAYOUT GATEWAYS ================= -->
+        <section id="tab-payouts" class="tab-panel py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-brand-600 text-xs font-bold uppercase tracking-wider">Global Compensation Utility</span>
+                        <h2 class="font-display text-3xl font-bold text-navy-900 mt-1">Currency Converter &amp; Hourly Pay Rate Calculator</h2>
+                    </div>
+                    <button type="button" onclick="refreshLiveRates()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-navy-900 inline-flex items-center gap-1.5 shrink-0">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh Reference Rates
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="mode-hourly-btn" onclick="setConverterMode('hourly')" class="py-2 rounded-lg text-xs font-bold bg-navy-900 text-white">Hourly Rate</button>
+                            <button type="button" id="mode-total-btn" onclick="setConverterMode('total')" class="py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">Total Amount</button>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-navy-900 mb-1">Amount</label>
+                            <input type="number" id="conv-amount" value="65" min="0" step="0.5" oninput="calculateConversion()" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-lg font-bold outline-none focus:border-brand-600">
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                <button type="button" onclick="setPresetRate(25)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-600 hover:text-white text-[11px] font-semibold">$25/hr</button>
+                                <button type="button" onclick="setPresetRate(45)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-600 hover:text-white text-[11px] font-semibold">$45/hr</button>
+                                <button type="button" onclick="setPresetRate(65)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-600 hover:text-white text-[11px] font-semibold">$65/hr</button>
+                                <button type="button" onclick="setPresetRate(85)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-600 hover:text-white text-[11px] font-semibold">$85/hr</button>
+                                <button type="button" onclick="setPresetRate(120)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-brand-600 hover:text-white text-[11px] font-semibold">$120/hr</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-11 gap-2 items-end">
+                            <div class="col-span-5">
+                                <label class="block text-xs font-semibold text-navy-900 mb-1">From</label>
+                                <select id="conv-from" onchange="calculateConversion()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold">
+                                    <option value="USD">USD ($)</option><option value="INR">INR (₹)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="CAD">CAD (C$)</option><option value="AUD">AUD (A$)</option><option value="NZD">NZD (NZ$)</option>
+                                </select>
+                            </div>
+                            <div class="col-span-1 flex justify-center">
+                                <button type="button" onclick="swapCurrencies()" class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center"><i data-lucide="arrow-left-right" class="w-4 h-4"></i></button>
+                            </div>
+                            <div class="col-span-5">
+                                <label class="block text-xs font-semibold text-navy-900 mb-1">To</label>
+                                <select id="conv-to" onchange="calculateConversion()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold">
+                                    <option value="INR" selected>INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="CAD">CAD (C$)</option><option value="AUD">AUD (A$)</option><option value="NZD">NZD (NZ$)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p id="conv-rate-note" class="text-[11px] text-slate-500">Reference rate: 1 USD ≈ ₹92.57 INR (approximate).</p>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                            <div>
+                                <span id="conv-result-label" class="text-[11px] font-bold uppercase tracking-wider text-brand-600">Converted Hourly Pay Rate</span>
+                                <div id="conv-primary-output" class="font-display text-3xl font-extrabold text-navy-900 mt-0.5">₹6,017.05 / hr</div>
+                            </div>
+                            <span id="conv-source-echo" class="px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">$65.00 USD / hr</span>
+                        </div>
+                        <div id="conv-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                </div>
+
+                <!-- Licensed Third-Party Global Payment Gateways -->
+                <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+                    <div class="mb-6">
+                        <span class="text-emerald-300 text-xs font-bold uppercase tracking-wider">Licensed Third-Party Platforms</span>
+                        <h3 class="font-display text-2xl font-bold mt-1">Global Payout &amp; Cross-Border Transfer Partners</h3>
+                        <p class="text-xs text-slate-300 mt-1">All bank details, IFSC/SWIFT/routing numbers, and KYC are handled directly on each licensed provider's official website—StarTCS never collects banking credentials here.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <a href="https://wise.com/" target="_blank" rel="noopener noreferrer" class="bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl p-4 flex flex-col justify-between gap-3"><div><span class="font-display font-bold text-base">Wise</span><p class="text-xs text-slate-300 mt-1">Multi-currency transfers via ACH, IFSC, IBAN, and UK Sort Code.</p></div><span class="text-xs font-semibold text-cyan-300">Open Wise &rarr;</span></a>
+                        <a href="https://www.remitly.com/" target="_blank" rel="noopener noreferrer" class="bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl p-4 flex flex-col justify-between gap-3"><div><span class="font-display font-bold text-base">Remitly</span><p class="text-xs text-slate-300 mt-1">Fast international remittances across USA, Canada, UK, Europe &amp; India.</p></div><span class="text-xs font-semibold text-cyan-300">Open Remitly &rarr;</span></a>
+                        <a href="https://www.payoneer.com/" target="_blank" rel="noopener noreferrer" class="bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl p-4 flex flex-col justify-between gap-3"><div><span class="font-display font-bold text-base">Payoneer</span><p class="text-xs text-slate-300 mt-1">B2B receiving accounts and invoice payouts for global IT contractors.</p></div><span class="text-xs font-semibold text-cyan-300">Open Payoneer &rarr;</span></a>
+                        <a href="https://www.deel.com/" target="_blank" rel="noopener noreferrer" class="bg-white/5 hover:bg-white/10 border border-white/15 rounded-xl p-4 flex flex-col justify-between gap-3"><div><span class="font-display font-bold text-base">Deel</span><p class="text-xs text-slate-300 mt-1">Compliant contractor agreements, tax docs, and global payroll.</p></div><span class="text-xs font-semibold text-cyan-300">Open Deel &rarr;</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 8: REAL ESTATE ================= -->
+        <section id="tab-realestate" class="tab-panel py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-display text-3xl font-bold text-navy-900 mb-2">USA &amp; Canada Real Estate</h2>
+                <p class="text-sm text-slate-600 mb-6"><strong>Ravela Rakesh Chowdary (Rakesh)</strong> handles homes, apartments, land &amp; commercial projects.</p>
+                <button onclick="openApplyModal('Real Estate Inquiry — USA & Canada')" class="px-6 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold">Connect with Rakesh</button>
+            </div>
+        </section>
+
+        <!-- ================= TAB 9: ABOUT & CONTACT ================= -->
+        <section id="tab-contact" class="tab-panel py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-6 sm:p-7 space-y-6 shadow-xl">
+                    <h3 class="font-display text-xl font-bold">Leadership &amp; Contacts</h3>
+                    <div class="flex items-start gap-4 pb-5 border-b border-white/10">
+                        <img src="murali.png" alt="Katta Murali Krishna" class="w-16 h-16 rounded-2xl object-cover object-top bg-navy-800 ring-2 ring-cyan-400/60 shrink-0" onerror="this.src='https://placehold.co/200x200/06B6D4/FFFFFF?text=KM'">
+                        <div>
+                            <div class="text-[10px] text-cyan-300 uppercase font-bold tracking-wider">Global IT Staffing • US LLC RTR • Visa Desk</div>
+                            <div class="font-display font-bold text-lg">Katta Murali Krishna</div>
+                            <div class="text-xs text-blue-200 mt-0.5">Managing Partner • Star Techie Consulting LLC</div>
+                            <a href="mailto:kattamurali@startechiecs.org" class="text-xs text-cyan-300 hover:underline mt-1 inline-block">kattamurali@startechiecs.org</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <img src="rakesh.jpg" alt="Ravela Rakesh Chowdary" class="w-16 h-16 rounded-2xl object-cover object-top bg-navy-800 ring-2 ring-brand-500/60 shrink-0" onerror="this.src='https://placehold.co/200x200/2563EB/FFFFFF?text=RC'">
+                        <div>
+                            <div class="text-[10px] text-blue-300 uppercase font-bold tracking-wider">Real Estate (USA &amp; Canada)</div>
+                            <div class="font-display font-bold text-lg">Ravela Rakesh Chowdary (Rakesh)</div>
+                            <div class="text-xs text-slate-300 mt-0.5">Frisco, TX, USA</div>
+                        </div>
+                    </div>
+                </div>
+                <form id="contact-form" class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <h2 class="font-display text-2xl font-bold text-navy-900">Contact StarTCS</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="contact-name" required placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border text-sm">
+                        <input type="email" id="contact-email" required placeholder="Email Address" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border text-sm">
+                    </div>
+                    <textarea id="contact-message" rows="4" required placeholder="Message..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border text-sm"></textarea>
+                    <button type="submit" class="px-7 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= TAB 10: OWNER ATS & ROLE MANAGER ================= -->
+        <section id="tab-owner-ats" class="tab-panel py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="bg-navy-900 text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase">Private Owner Access • kattamurali@startechiecs.org</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Owner ATS &amp; Live Role Manager</h2>
+                        <p id="ats-sync-status" class="text-xs text-slate-300 mt-1">Post, hold, close, or delete roles right here without editing GitHub.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="syncATSFromSheets()" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-semibold">Sync Google Sheets</button>
+                        <button type="button" onclick="exportATSToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Export Excel (.csv)</button>
+                    </div>
+                </div>
+
+                <!-- LIVE ROLE MANAGER -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+                    <h3 class="font-display text-xl font-bold text-navy-900">Post New Job Role (No GitHub Edit Needed)</h3>
+                    <form id="owner-new-role-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                        <input type="text" id="nr-title" required placeholder="Job Title *" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300">
+                        <select id="nr-country" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300"><option>USA</option><option>India</option><option>Canada</option><option>Americas</option><option>UK</option><option>Europe</option><option>Australia</option><option>New Zealand</option></select>
+                        <input type="text" id="nr-location" required placeholder="Location (e.g. Dallas, TX) *" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300">
+                        <input type="text" id="nr-mode" required placeholder="Mode / Exp (e.g. Hybrid, 6+ yrs) *" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300">
+                        <select id="nr-category" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300"><option>AI/GenAI</option><option>Cloud/Infra</option><option>Software Eng</option></select>
+                        <input type="text" id="nr-keywords" placeholder="Skills (comma-separated: java, aws)" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300">
+                        <input type="text" id="nr-summary" required placeholder="Short Role Summary *" class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300">
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs">+ Post Role Live</button>
+                    </form>
+
+                    <div class="pt-4 border-t border-slate-200 overflow-x-auto">
+                        <h4 class="font-bold text-navy-900 text-sm mb-3">Manage Existing Roles (Open / Hold / Closed / Delete)</h4>
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-100 uppercase text-[10px]"><tr><th class="px-3 py-2">Title</th><th class="px-3 py-2">Country</th><th class="px-3 py-2">Status</th><th class="px-3 py-2">Actions</th></tr></thead>
+                            <tbody id="owner-roles-tbody" class="divide-y"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ATS CANDIDATE TABLE -->
+                <div id="ats-skill-counts" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
+                <input type="text" id="ats-search-input" oninput="renderATSTable()" placeholder="Quick search skill (Java, .NET, Salesforce, RTR), name, visa, ID number, or location..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none">
+                <div class="bg-white rounded-2xl border overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-100 uppercase text-[10px] border-b">
+                            <tr><th class="px-4 py-3">Name</th><th class="px-4 py-3">Contact</th><th class="px-4 py-3">Role / Skills</th><th class="px-4 py-3">Visa &amp; Term</th><th class="px-4 py-3">Location</th><th class="px-4 py-3">ID / DL No.</th><th class="px-4 py-3">Documents</th></tr>
+                        </thead>
+                        <tbody id="ats-table-body" class="divide-y"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-navy-950 text-slate-400 border-t border-white/10 py-6 text-center text-xs">
+        &copy; 2026 Star Techie Consulting LLC (USA &amp; Canada) &bull; Star Techie Consulting Services Inc (Global) &bull; <a href="mailto:kattamurali@startechiecs.org" class="text-cyan-400 hover:underline">kattamurali@startechiecs.org</a>
+    </footer>
+
+    <!-- INSTANT RTR & RATE CONFIRMATION MODAL (STAR TECHIE CONSULTING LLC) -->
+    <div id="rtr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="bg-indigo-900 px-6 py-4 flex items-center justify-between text-white shrink-0">
+                <div>
+                    <span class="text-[10px] text-cyan-300 font-bold uppercase tracking-wider">US &amp; Canada Entity • Star Techie Consulting LLC</span>
+                    <h3 class="font-display font-bold text-base sm:text-lg">Right-to-Represent (RTR) &amp; Rate Confirmation</h3>
+                </div>
+                <button type="button" onclick="closeRTRModal()" class="p-1.5 rounded-lg text-slate-200 hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm">
+                <form id="rtr-form" class="space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="rtr-role" required placeholder="Position Title &amp; Location *" class="px-3 py-2 rounded-lg border border-slate-300">
+                        <input type="text" id="rtr-vendor" placeholder="Employer / Vendor Company (if C2C)" class="px-3 py-2 rounded-lg border border-slate-300">
+                        <input type="text" id="rtr-cand-name" required placeholder="Candidate Full Name *" class="px-3 py-2 rounded-lg border border-slate-300">
+                        <input type="email" id="rtr-cand-email" required placeholder="Candidate / Vendor Email *" class="px-3 py-2 rounded-lg border border-slate-300">
+                        <input type="tel" id="rtr-cand-phone" required placeholder="Candidate Phone *" class="px-3 py-2 rounded-lg border border-slate-300">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="rtr-rate" required placeholder="Rate (e.g. $65/hr) *" class="px-3 py-2 rounded-lg border border-slate-300">
+                            <select id="rtr-term" class="px-3 py-2 rounded-lg border border-slate-300 bg-white"><option>C2C</option><option>W2</option><option>C2H</option><option>Full-Time</option></select>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Confirm &amp; Auto-Email RTR to kattamurali@startechiecs.org</button>
+                        <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold">Print / Save RTR as PDF</button>
+                    </div>
+                </form>
+
+                <div id="rtr-print-area" class="bg-slate-50 border-2 border-navy-900 rounded-xl p-6 space-y-3 text-xs text-slate-800">
+                    <div class="flex flex-wrap justify-between items-start border-b border-slate-300 pb-3">
+                        <div>
+                            <div class="font-display font-extrabold text-base text-navy-900">STAR TECHIE CONSULTING LLC</div>
+                            <div class="text-[11px] text-slate-500">Registered US Entity • Frisco, TX, USA • kattamurali@startechiecs.org</div>
+                        </div>
+                        <div class="text-right text-[11px]">
+                            <div><strong>Ref:</strong> <span id="rtr-doc-id">STCL-RTR-2026</span></div>
+                            <div><strong>Date:</strong> <span id="rtr-doc-date">Dec 29, 2026</span></div>
+                        </div>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-center uppercase tracking-wider text-navy-900 py-1">Right-to-Represent (RTR) &amp; Rate Confirmation</h4>
+                    <p class="leading-relaxed">
+                        I, <strong id="rtr-doc-name">[Candidate Full Name]</strong>, confirm that I grant <strong>Star Techie Consulting LLC</strong> the exclusive Right to Represent (RTR) my candidacy for the position of <strong id="rtr-doc-role">[Position Title]</strong> at an all-inclusive confirmed rate of <strong id="rtr-doc-rate">[$XX/hr]</strong> on <strong id="rtr-doc-term">[C2C/W2/C2H]</strong> terms. I confirm I have not been submitted to this client by any other vendor for this requisition.
+                    </p>
+                    <p class="text-[11px] text-slate-600">
+                        <strong>Vendor / Employer (if C2C):</strong> <span id="rtr-doc-vendor">Self / Direct</span> &nbsp;|&nbsp;
+                        <strong>Contact:</strong> <span id="rtr-doc-contact">Email / Phone</span>
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-5 border-t border-slate-300 items-end">
+                        <div>
+                            <div class="font-sig text-2xl text-blue-700 leading-none mb-1">Katta Murali Krishna</div>
+                            <div class="border-t border-slate-400 pt-1 text-[10px] font-bold uppercase text-slate-600">Katta Murali Krishna • Managing Partner<br>Star Techie Consulting LLC</div>
+                        </div>
+                        <div>
+                            <div class="text-slate-400 italic text-[11px] mb-2">Confirmed via portal submission</div>
+                            <div class="border-t border-slate-400 pt-1 text-[10px] font-bold uppercase text-slate-600">Candidate / Authorized Employer Acceptance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal Clickable Ticker Popup Modal -->
+    <div id="ticker-info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden">
+            <div id="ti-header" class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white">
+                <div><span id="ti-badge" class="text-[10px] text-cyan-300 font-bold uppercase"></span><h3 id="ti-title" class="font-display font-bold text-base mt-0.5"></h3></div>
+                <button type="button" onclick="closeTickerModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="ti-body" class="p-6 space-y-4 text-sm text-slate-700"></div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+            <div class="bg-navy-900 px-6 py-4 flex justify-between text-white"><h3 class="font-bold">Sign Up / Login</h3><button onclick="closeAuthModal()"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+            <div class="p-6 space-y-3">
+                <p class="text-xs text-slate-600">Owner (<strong>kattamurali@startechiecs.org</strong>) unlocks the ATS &amp; Live Role Manager.</p>
+                <form id="auth-email-form" class="space-y-2.5">
+                    <input type="text" id="auth-name" required placeholder="Full Name *" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border text-sm">
+                    <input type="email" id="auth-email" required placeholder="Email Address *" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border text-sm">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold">Continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Standard USA Submission Modal -->
+    <div id="apply-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="bg-navy-900 px-6 py-4 flex justify-between text-white shrink-0">
+                <div><span class="text-[10px] text-cyan-300 font-bold uppercase">Standard USA Submission Format • Star Techie Consulting LLC</span><h3 id="modal-role-title" class="font-bold text-base">Apply</h3></div>
+                <button id="close-modal-btn"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="modal-form" class="p-6 space-y-3 overflow-y-auto text-xs sm:text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" id="sub-name" required placeholder="Full Name *" class="px-3 py-2 rounded-lg border">
+                    <input type="tel" id="sub-phone" required placeholder="Phone *" class="px-3 py-2 rounded-lg border">
+                    <input type="email" id="sub-email" required placeholder="Email *" class="px-3 py-2 rounded-lg border">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <select id="sub-visa" class="px-3 py-2 rounded-lg border bg-white"><option>USC</option><option>Green Card / GC EAD</option><option>H1B</option><option>H4 EAD</option><option>STEM OPT</option><option>OPT</option><option>F1</option><option>CPT</option><option>TN Visa</option><option>L1</option><option>L2</option></select>
+                    <input type="text" id="sub-location" required placeholder="Current Location *" class="px-3 py-2 rounded-lg border">
+                    <select id="sub-relocate" class="px-3 py-2 rounded-lg border bg-white"><option>Relocate: Yes</option><option>Relocate: No</option><option>Open to Discuss</option></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <select id="sub-term" class="px-3 py-2 rounded-lg border bg-white"><option>W2</option><option>C2C</option><option>C2H</option></select>
+                    <select id="sub-mode" class="px-3 py-2 rounded-lg border bg-white"><option>Remote</option><option>Hybrid</option><option>Onsite</option></select>
+                    <select id="sub-jobtype" class="px-3 py-2 rounded-lg border bg-white"><option>Contract</option><option>Full-Time</option></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" id="sub-calltime" required placeholder="Available Call Time *" class="px-3 py-2 rounded-lg border">
+                    <input type="text" id="sub-skills" required placeholder="Primary Skills *" class="px-3 py-2 rounded-lg border">
+                </div>
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 space-y-2.5">
+                    <div class="text-[11px] font-bold text-navy-900 uppercase tracking-wider">Identity &amp; Work Authorization Documents</div>
+                    <input type="text" id="sub-idnum" placeholder="Local ID / Driver's License (DL) Number" class="w-full px-3 py-2 rounded-lg border bg-white text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                        <label class="block"><span class="font-semibold text-navy-900">Resume / CV *</span><input type="file" id="sub-resume" accept=".pdf,.doc,.docx,.txt" class="w-full mt-1"></label>
+                        <label class="block"><span class="font-semibold text-navy-900">Visa Copy Document</span><input type="file" id="sub-visacopy" accept=".pdf,.jpg,.jpeg,.png" class="w-full mt-1"></label>
+                        <label class="block"><span class="font-semibold text-navy-900">DL / Local ID Copy</span><input type="file" id="sub-dlcopy" accept=".pdf,.jpg,.jpeg,.png" class="w-full mt-1"></label>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" id="cancel-modal-btn" class="px-4 py-2 rounded-xl border text-xs">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-semibold">Submit (Auto-Emails &amp; Saves to Google Sheets)</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const OWNER_EMAIL = 'kattamurali@startechiecs.org';
+        const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/a/macros/startechiecs.org/s/AKfycbx8xAZzr0aHIlE4OrwuyBXTLaQAZCbcrZ2KRC7roPlYrE4rmplluI5aYxClcKN8cwc_YQ/exec';
+
+        // ================= INSTANT RTR & RATE CONFIRMATION =================
+        window.openRTRModal = function(roleTitle = '') {
+            document.getElementById('rtr-role').value = roleTitle;
+            document.getElementById('rtr-doc-role').textContent = roleTitle || '[Position Title]';
+            document.getElementById('rtr-doc-id').textContent = 'STCL-RTR-' + Math.floor(1000 + Math.random() * 8999);
+            document.getElementById('rtr-doc-date').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            if (currentUser) {
+                document.getElementById('rtr-cand-name').value = currentUser.name;
+                document.getElementById('rtr-cand-email').value = currentUser.email;
+            }
+            document.getElementById('rtr-modal').classList.replace('hidden', 'flex');
+        };
+        window.closeRTRModal = () => document.getElementById('rtr-modal').classList.replace('flex', 'hidden');
+
+        document.getElementById('rtr-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const docId = document.getElementById('rtr-doc-id').textContent;
+            const role = document.getElementById('rtr-role').value.trim();
+            const vendor = document.getElementById('rtr-vendor').value.trim() || 'Self / Direct';
+            const name = document.getElementById('rtr-cand-name').value.trim();
+            const email = document.getElementById('rtr-cand-email').value.trim();
+            const phone = document.getElementById('rtr-cand-phone').value.trim();
+            const rate = document.getElementById('rtr-rate').value.trim();
+            const term = document.getElementById('rtr-term').value;
+
+            document.getElementById('rtr-doc-name').textContent = name;
+            document.getElementById('rtr-doc-role').textContent = role;
+            document.getElementById('rtr-doc-rate').textContent = rate;
+            document.getElementById('rtr-doc-term').textContent = term;
+            document.getElementById('rtr-doc-vendor').textContent = vendor;
+            document.getElementById('rtr-doc-contact').textContent = `${email} | ${phone}`;
+
+            const rec = { id: docId, name, phone, email, role: `[RTR - LLC] ${role}`, skills: `Rate: ${rate} (${term}) | Vendor: ${vendor}`, visa: 'US/Canada RTR', term, location: role, idNum: docId, resume: 'RTR Signed', visaCopy: 'N/A', dlCopy: 'N/A', callTime: 'Confirmed', submittedAt: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) };
+            await saveToGoogleSheets(rec);
+            showToast('RTR Confirmed & Sent!', `Saved (${docId}) to Google Sheets & auto-email triggered.`);
         });
-        if (res.ok) {
-          statusEl.innerHTML = `✅ Alert sent to ${TARGET_EMAIL}! <a class="underline text-blue-300 ml-2" href="${mailtoLink}">Also open in Email App</a>`;
-          form.reset();
-        } else { throw new Error('not ok'); }
-      } catch (err) {
-        statusEl.innerHTML = `⚠️ Saved. <a class="underline text-amber-300" href="${mailtoLink}">Click here to send immediately via your Email App</a>`;
-      }
-    }
 
-    function submitRTR(event) {
-      const form = event.target;
-      if (!form.querySelector('input[name="Authorized_Representative"]')) {
-        const extra = document.createElement('input');
-        extra.type = 'hidden';
-        extra.name = 'Authorized_Representative';
-        extra.value = 'Katta Murali Krishna, Talent Acquisition Partner & Global Hiring Head, Star Techie Consulting, Frisco, TX, USA';
-        form.appendChild(extra);
-      }
-      submitFormWithAlert(event, 'RTR & Rate Confirmation', false);
-    }
+        // ================= ALL 12 ORIGINAL OPEN ROLES RESTORED =================
+        const DEFAULT_ROLES = [
+            { id: 1, title: "Senior AI Developer (Agentic AI & Legacy Modernization)", country: "USA", flag: "🇺🇸", location: "Atlanta, GA (On-site)", mode: "On-site, 6+ Yrs Exp", category: "AI/GenAI", status: "Open", keywords: ["python","java","c#","genai","agentic","rag","lora","peft","cobol","aws"], summary: "Senior AI / GenAI expert building Agentic AI solutions for migration and legacy modernization." },
+            { id: 2, title: "Cloud Integration Engineer (OpenStack / Kubernetes / GPU)", country: "India", flag: "🇮🇳", location: "Visakhapatnam / Remote, India", mode: "Offshore Contract (3 Mo)", category: "Cloud/Infra", status: "Open", keywords: ["openstack","kubernetes","k8s","gpu","nvidia","docker","terraform","linux"], summary: "Design, deploy, and operate GPU-accelerated cloud infrastructure across OpenStack and Kubernetes." },
+            { id: 3, title: "Software Development Engineer II (Java / AI & ML)", country: "USA", flag: "🇺🇸", location: "Bethpage, NY (On-site 4 Days/Wk)", mode: "Hybrid, Night Shift", category: "Software Eng", status: "Open", keywords: ["java","spring","spring boot","microservices","python","aws","sql"], summary: "Build scalable Java backend services and integrate AI/ML capabilities into production platforms." },
+            { id: 4, title: "Technical Project Manager (Telecom / OSS-BSS / Agile)", country: "Canada", flag: "🇨🇦", location: "Toronto / Remote, Canada", mode: "Contract / C2C", category: "Cloud/Infra", status: "Open", keywords: ["telecom","oss","bss","agile","scrum","pmp","jira"], summary: "Lead cross-functional telecom delivery programs across OSS/BSS platforms using Agile." },
+            { id: 5, title: "Senior VoIP / Unified Communications Engineer", country: "USA", flag: "🇺🇸", location: "Remote, USA", mode: "Contract / C2C", category: "Cloud/Infra", status: "Open", keywords: ["voip","cisco","cucm","sip","cube","genesys","telecom"], summary: "Design, maintain, and troubleshoot enterprise VoIP and Unified Communications infrastructure." },
+            { id: 6, title: "Nearshore Python & GenAI Engineer", country: "Americas", flag: "🌎", location: "Remote (LATAM / Americas)", mode: "Contract", category: "AI/GenAI", status: "Open", keywords: ["python","rag","fastapi","llm","genai","aws","langchain"], summary: "Build production Python APIs and RAG workflows for enterprise AI initiatives." },
+            { id: 7, title: "Cloud Platform & Kubernetes Architect", country: "UK", flag: "🇬🇧", location: "London / Hybrid, UK", mode: "Contract / Perm", category: "Cloud/Infra", status: "Open", keywords: ["kubernetes","k8s","aws","terraform","devops","eks"], summary: "Architect secure, multi-region AWS and Kubernetes platforms with Terraform." },
+            { id: 8, title: "AI / MLOps Engineer (Enterprise Platforms)", country: "Europe", flag: "🇪🇺", location: "Germany / Netherlands / Remote", mode: "Contract", category: "AI/GenAI", status: "Open", keywords: ["mlops","python","azure","aws","kubernetes","mlflow","rag"], summary: "Operationalize LLM and ML models into monitored production cloud deployments." },
+            { id: 9, title: "Full-Stack Software Engineer (React / Java)", country: "New Zealand", flag: "🇳🇿", location: "Auckland / Hybrid, NZ", mode: "Permanent / Contract", category: "Software Eng", status: "Open", keywords: ["react","java","spring boot","typescript","aws","sql"], summary: "Deliver responsive React/TypeScript UIs and scalable Java/Spring Boot APIs." },
+            { id: 10, title: "Enterprise DevOps & Cloud SRE Engineer", country: "Australia", flag: "🇦🇺", location: "Sydney / Melbourne, Australia", mode: "Contract / Perm", category: "Cloud/Infra", status: "Open", keywords: ["devops","kubernetes","aws","terraform","python","sre"], summary: "Improve platform reliability, deployment velocity, and cloud automation." },
+            { id: 11, title: "ITAM Analyst (Hardware & Software Asset Management)", country: "USA", flag: "🇺🇸", location: "Plano, TX (Onshore)", mode: "Onshore Contract", category: "Cloud/Infra", status: "Open", keywords: ["itam","asset management","hardware","software","inventory","excel","amdocs"], summary: "Manage the lifecycle of Amdocs IT hardware, software, and contract assets to improve ROI." },
+            { id: 12, title: "ITAM Analyst (Hardware & Software Asset Management)", country: "India", flag: "🇮🇳", location: "Offshore, India", mode: "Offshore Contract", category: "Cloud/Infra", status: "Open", keywords: ["itam","asset management","hardware","software","inventory","excel","amdocs"], summary: "Offshore role managing Amdocs IT hardware, software, and contract asset lifecycle." }
+        ];
+        const COUNTRY_FLAGS = { USA:'🇺🇸', India:'🇮🇳', Canada:'🇨🇦', Americas:'🌎', UK:'🇬🇧', Europe:'🇪🇺', Australia:'🇦🇺', 'New Zealand':'🇳🇿' };
+        function loadRoles() {
+            try {
+                const r = localStorage.getItem('startcs_roles_v2');
+                if (!r) { localStorage.setItem('startcs_roles_v2', JSON.stringify(DEFAULT_ROLES)); return [...DEFAULT_ROLES]; }
+                return JSON.parse(r);
+            } catch { return [...DEFAULT_ROLES]; }
+        }
+        function saveRoles(list) { try { localStorage.setItem('startcs_roles_v2', JSON.stringify(list)); } catch {} renderRoles(); renderOwnerRolesTable(); }
+        let activeCountry = 'All', activeCategory = 'All', currentCVText = '', currentCVFileName = '', cvFitScores = null;
 
-    renderTicker();
-    renderJobs();
-    renderOwnerJobs();
-    renderSavedApps();
-    updateAuthUI();
-  </script>
+        function renderRoles() {
+            const q = (document.getElementById('role-search-input')?.value || '').toLowerCase();
+            const list = loadRoles().filter(r => {
+                const hay = `${r.title} ${r.country} ${r.location} ${r.mode} ${r.category} ${r.summary} ${(r.keywords||[]).join(' ')}`.toLowerCase();
+                return (activeCountry === 'All' || r.country === activeCountry) && (activeCategory === 'All' || r.category === activeCategory) && hay.includes(q);
+            });
+            const statusBadge = st => st === 'Open' ? 'bg-emerald-100 text-emerald-800' : st === 'Hold' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
+            document.getElementById('roles-grid').innerHTML = list.length ? list.map(r => {
+                const fit = cvFitScores ? cvFitScores[r.id] : null;
+                const isOpen = (r.status || 'Open') === 'Open';
+                return `<div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold">${r.flag || COUNTRY_FLAGS[r.country] || '🌍'} ${r.country}</span>
+                            <div class="flex gap-1.5">
+                                ${fit ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${fit.badgeClass}">${fit.status} (${fit.score}%)</span>` : ''}
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${statusBadge(r.status || 'Open')}">${r.status || 'Open'}</span>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-navy-900 mt-1">${r.title}</h3>
+                        <p class="text-xs text-slate-500">${r.location} • ${r.mode}</p>
+                        <p class="text-xs text-slate-600 mt-1">${r.summary}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        ${isOpen
+                            ? `<button onclick="openApplyForRole(${r.id})" class="flex-1 py-2 rounded-xl bg-navy-900 hover:bg-brand-600 text-white text-xs font-semibold">Apply</button>`
+                            : `<button disabled class="flex-1 py-2 rounded-xl bg-slate-200 text-slate-500 text-xs font-semibold cursor-not-allowed">${r.status === 'Hold' ? 'On Hold' : 'Closed'}</button>`
+                        }
+                        <button type="button" onclick="openRTRModal('${r.title.replace(/'/g, '')} (${r.location.replace(/'/g, '')})')" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold shrink-0">RTR / Rate</button>
+                    </div>
+                </div>`;
+            }).join('') : `<div class="md:col-span-2 bg-white border rounded-2xl p-8 text-center text-sm text-slate-500">No roles match your search.</div>`;
+        }
+
+        function renderOwnerRolesTable() {
+            const tb = document.getElementById('owner-roles-tbody'); if (!tb) return;
+            tb.innerHTML = loadRoles().map(r => `<tr class="hover:bg-slate-50"><td class="px-3 py-2.5 font-semibold text-navy-900">${r.title}<div class="text-[10px] text-slate-400 font-normal">${r.location}</div></td><td class="px-3 py-2.5">${r.country}</td><td class="px-3 py-2.5"><select onchange="updateRoleStatus(${r.id}, this.value)" class="px-2 py-1 rounded border text-xs font-semibold bg-white"><option value="Open" ${(r.status||'Open')==='Open'?'selected':''}>Open</option><option value="Hold" ${r.status==='Hold'?'selected':''}>Hold</option><option value="Closed" ${r.status==='Closed'?'selected':''}>Closed</option></select></td><td class="px-3 py-2.5"><button type="button" onclick="deleteRole(${r.id})" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">Delete</button></td></tr>`).join('');
+        }
+        window.updateRoleStatus = (id, status) => { saveRoles(loadRoles().map(r => r.id === id ? { ...r, status } : r)); showToast('Status Updated', `Role marked as ${status}.`); };
+        window.deleteRole = id => { if (!confirm('Permanently delete this role?')) return; saveRoles(loadRoles().filter(r => r.id !== id)); showToast('Role Deleted', 'Removed permanently.'); };
+        document.getElementById('owner-new-role-form').addEventListener('submit', e => {
+            e.preventDefault(); const c = document.getElementById('nr-country').value, list = loadRoles();
+            list.unshift({ id: Date.now(), title: document.getElementById('nr-title').value.trim(), country: c, flag: COUNTRY_FLAGS[c]||'🌍', location: document.getElementById('nr-location').value.trim(), mode: document.getElementById('nr-mode').value.trim(), category: document.getElementById('nr-category').value, status: 'Open', keywords: document.getElementById('nr-keywords').value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean), summary: document.getElementById('nr-summary').value.trim() });
+            saveRoles(list); e.target.reset(); showToast('Role Posted Live!', 'Added without GitHub commit.');
+        });
+        document.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.cat-btn').forEach(x=>x.className='cat-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700'); b.className='cat-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-navy-900 text-white'; activeCategory=b.dataset.cat; renderRoles(); }));
+        document.querySelectorAll('.country-btn').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.country-btn').forEach(x=>x.className='country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border'); b.className='country-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-600 text-white'; activeCountry=b.dataset.country; renderRoles(); }));
+        renderRoles();
+
+        // ================= FULL CV DROP BOX & ROLE-FIT CHECKER =================
+        function evaluateCV(text) {
+            const lower = (text || '').toLowerCase(), map = {};
+            const sorted = loadRoles().map(role => {
+                const kws = role.keywords?.length ? role.keywords : [role.title.toLowerCase()];
+                const matched = kws.filter(kw => lower.includes(kw));
+                const score = Math.min(98, Math.max(matched.length > 0 ? 28 : 10, Math.round((matched.length / Math.min(kws.length, 5)) * 100)));
+                let status = 'Low Fit', badgeClass = 'bg-rose-100 text-rose-700 border-rose-200';
+                if (score >= 65) { status = 'Strong Match'; badgeClass = 'bg-emerald-100 text-emerald-700 border-emerald-200'; }
+                else if (score >= 40) { status = 'Partial Match'; badgeClass = 'bg-amber-100 text-amber-800 border-amber-200'; }
+                const e = { role, score, matched, status, badgeClass }; map[role.id] = e; return e;
+            }).sort((a, b) => b.score - a.score);
+            return { map, sorted };
+        }
+        const dz = document.getElementById('cv-dropzone'), cvIn = document.getElementById('cv-file-input'), cvFn = document.getElementById('cv-file-name');
+        ['dragenter','dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dropzone-active'); }));
+        ['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dropzone-active'); }));
+        const readCV = f => { currentCVFileName = f.name; cvFn.textContent = `Loaded: ${f.name}`; cvFn.classList.remove('hidden'); const r = new FileReader(); r.onload = () => { currentCVText = f.name.replace(/[_\-.]/g,' ') + ' ' + String(r.result||'').replace(/[^\x20-\x7E\n]/g,' '); analyzeCVFromDropBox(); }; r.onerror = () => { currentCVText = f.name.replace(/[_\-.]/g,' '); analyzeCVFromDropBox(); }; r.readAsText(f); };
+        dz.addEventListener('drop', e => { if (e.dataTransfer.files?.[0]) readCV(e.dataTransfer.files[0]); });
+        cvIn.addEventListener('change', e => { if (e.target.files?.[0]) readCV(e.target.files[0]); });
+        window.analyzeCVFromDropBox = () => {
+            const txt = (document.getElementById('cv-paste-text').value.trim() + ' ' + currentCVText).trim();
+            if (!txt) { showToast('Add CV', 'Upload a CV file or paste your skills first.'); return; }
+            const ev = evaluateCV(txt); cvFitScores = ev.map;
+            document.getElementById('cv-report-subtitle').textContent = currentCVFileName ? `Analyzed: ${currentCVFileName}` : 'Analyzed from pasted skills';
+            document.getElementById('send-cv-report-btn').classList.remove('hidden');
+            const c = document.getElementById('cv-fit-results'); c.className = 'space-y-3';
+            c.innerHTML = ev.sorted.slice(0,4).map(i => `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2"><div><div class="font-bold text-navy-900 text-sm">${i.role.flag||'🌍'} ${i.role.title}</div><div class="text-[11px] text-slate-600 mt-0.5">Matched: ${i.matched.length ? i.matched.join(', ') : 'None detected yet'}</div></div><div class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${i.badgeClass}">${i.status} (${i.score}%)</span><button onclick="openApplyForRole(${i.role.id})" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold">Apply</button></div></div>`).join('');
+            renderRoles(); showToast('CV Analyzed!', `Top match: ${ev.sorted[0].role.title} (${ev.sorted[0].score}%).`);
+        };
+        window.clearCVAnalysis = () => { currentCVText=''; currentCVFileName=''; cvFitScores=null; document.getElementById('cv-paste-text').value=''; cvIn.value=''; cvFn.classList.add('hidden'); document.getElementById('send-cv-report-btn').classList.add('hidden'); document.getElementById('cv-fit-results').innerHTML='<p class="text-sm text-slate-500">No CV analyzed yet</p>'; renderRoles(); };
+        window.sendCVFitReportEmail = () => { if (!cvFitScores) return; const s=Object.values(cvFitScores).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>`- ${x.role.title}: ${x.status} (${x.score}%)`).join('\n'); window.location.href=`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('[CV Fit Report]')}&body=${encodeURIComponent(s)}`; };
+
+        // ================= FULL CURRENCY & HOURLY PAY RATE CALCULATOR =================
+        const symbols = { USD:'$', INR:'₹', EUR:'€', GBP:'£', CAD:'C$', AUD:'A$', NZD:'NZ$' };
+        let rates = { USD:1, INR:92.57, EUR:0.92, GBP:0.79, CAD:1.43, AUD:1.60, NZD:1.76 }, convMode = 'hourly';
+        window.setConverterMode = m => { convMode = m; document.getElementById('mode-hourly-btn').className = m==='hourly'?'py-2 rounded-lg text-xs font-bold bg-navy-900 text-white':'py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700'; document.getElementById('mode-total-btn').className = m==='total'?'py-2 rounded-lg text-xs font-bold bg-navy-900 text-white':'py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700'; calculateConversion(); };
+        window.setPresetRate = v => { document.getElementById('conv-amount').value = v; calculateConversion(); };
+        window.swapCurrencies = () => { const f=document.getElementById('conv-from'),t=document.getElementById('conv-to'); [f.value,t.value]=[t.value,f.value]; calculateConversion(); };
+        const fmt = (n,c) => `${symbols[c]}${n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+        window.calculateConversion = () => {
+            const amt=parseFloat(document.getElementById('conv-amount').value)||0, f=document.getElementById('conv-from').value, t=document.getElementById('conv-to').value, out=(amt/rates[f])*rates[t];
+            document.getElementById('conv-rate-note').textContent=`Reference rate: 1 ${f} ≈ ${(rates[t]/rates[f]).toFixed(4)} ${t} (approximate).`;
+            if (convMode==='hourly') {
+                document.getElementById('conv-result-label').textContent='Converted Hourly Pay Rate';
+                document.getElementById('conv-primary-output').textContent=`${fmt(out,t)} / hr`;
+                document.getElementById('conv-source-echo').textContent=`${fmt(amt,f)} ${f} / hr`;
+                document.getElementById('conv-breakdown-grid').innerHTML=[{l:'Daily (8 hrs)',m:8},{l:'Weekly (40 hrs)',m:40},{l:'Monthly (~160 hrs)',m:160},{l:'Annual (2,080 hrs)',m:2080}].map(x=>`<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold uppercase text-slate-500">${x.l}</div><div class="font-display font-bold text-base text-navy-900 mt-0.5">${fmt(out*x.m,t)}</div></div>`).join('');
+            } else {
+                document.getElementById('conv-result-label').textContent='Converted Total Amount';
+                document.getElementById('conv-primary-output').textContent=`${fmt(out,t)} ${t}`;
+                document.getElementById('conv-source-echo').textContent=`${fmt(amt,f)} ${f}`;
+                document.getElementById('conv-breakdown-grid').innerHTML=`<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2 text-xs">≈ <strong>${fmt(out/2080,t)} / hr</strong> based on 2,080 annual hours.</div>`;
+            }
+        };
+        window.refreshLiveRates = async () => { try { const d=await(await fetch('https://open.er-api.com/v6/latest/USD')).json(); if(d?.rates){Object.keys(rates).forEach(k=>{if(d.rates[k])rates[k]=d.rates[k];});calculateConversion();showToast('Rates Updated','Fetched latest reference rates.');} } catch { showToast('Offline Rates','Using built-in approximate rates.'); } };
+        calculateConversion();
+
+        // ================= GOOGLE SHEETS ATS BACKEND (AUTO-EMAILS ON SAVE) =================
+        let atsCache = [{ id:'STC-1042', name:'Kavya Sree Surabhi', phone:'+1 (404) 555-0182', email:'kavyasree1151@gmail.com', role:'Senior AI Developer', skills:'Python, LangGraph, RAG, AWS', visa:'H1B', term:'C2C', location:'Atlanta, GA', idNum:'DL-GA-****8812', resume:'Kavya_AI.pdf', visaCopy:'H1B_I797.pdf', dlCopy:'GA_DL.jpg', callTime:'10 AM - 2 PM EST', submittedAt:'Dec 26, 2026' }];
+        async function saveToGoogleSheets(rec) { atsCache.unshift(rec); renderATSDashboard(); try { await fetch(GOOGLE_SHEET_WEBAPP_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(rec) }); return true; } catch { return false; } }
+        window.syncATSFromSheets = async () => { const s=document.getElementById('ats-sync-status'); try { s.textContent='Syncing from Google Sheets...'; const d=await(await fetch(GOOGLE_SHEET_WEBAPP_URL)).json(); if(Array.isArray(d.records)){ atsCache=d.records; s.textContent=`Synced ${atsCache.length} live records.`; renderATSDashboard(); } } catch { s.textContent='Showing current session records.'; } };
+        window.renderATSDashboard = () => {
+            const b=[{l:'Total',m:()=>true},{l:'Java',m:s=>s.includes('java')},{l:'.NET',m:s=>s.includes('.net')||s.includes('c#')},{l:'SF Admin',m:s=>s.includes('salesforce admin')},{l:'SF Dev',m:s=>s.includes('salesforce dev')||s.includes('apex')},{l:'AI / Py',m:s=>s.includes('ai')||s.includes('python')},{l:'RTR',m:s=>s.includes('rtr')},{l:'Visa',m:s=>s.includes('visa filing')}];
+            document.getElementById('ats-skill-counts').innerHTML=b.map(x=>`<button onclick="document.getElementById('ats-search-input').value='${x.l==='Total'?'':x.l}';renderATSTable()" class="bg-white border rounded-xl p-3 text-left"><div class="text-xl font-extrabold">${atsCache.filter(r=>x.m((r.skills+' '+r.role).toLowerCase())).length}</div><div class="text-[10px] text-slate-500 uppercase">${x.l}</div></button>`).join('');
+            renderATSTable();
+        };
+        window.renderATSTable = () => { const q=(document.getElementById('ats-search-input')?.value||'').toLowerCase(); document.getElementById('ats-table-body').innerHTML=atsCache.filter(r=>`${r.name} ${r.email} ${r.role} ${r.skills} ${r.visa} ${r.location} ${r.idNum||''}`.toLowerCase().includes(q)).map(r=>`<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold">${r.name}</td><td class="px-4 py-3">${r.phone}<br>${r.email}</td><td class="px-4 py-3"><strong>${r.role}</strong><div class="text-[11px] text-slate-500">${r.skills}</div></td><td class="px-4 py-3">${r.visa} • ${r.term}</td><td class="px-4 py-3">${r.location}</td><td class="px-4 py-3">${r.idNum||'N/A'}</td><td class="px-4 py-3 text-[11px]">CV: ${r.resume||'N/A'}<br>Visa: ${r.visaCopy||'N/A'}<br>DL: ${r.dlCopy||'N/A'}</td></tr>`).join(''); };
+        window.exportATSToCSV = () => { const h=['id','name','phone','email','role','skills','visa','term','location','idNum','resume','visaCopy','dlCopy','callTime','submittedAt'], csv=[h.join(','),...atsCache.map(r=>h.map(k=>`"${String(r[k]||'').replace(/"/g,'""')}"`).join(','))].join('\n'), a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='StarTCS_ATS.csv'; a.click(); };
+
+        // ================= TICKERS, VISA, AUTH, TABS & MODALS =================
+        const visaTickerUpdates = [{tag:"USA • H-1B",headline:"Weighted H-1B selection favors higher wages; updated I-129 fees from Sept 9, 2026",summary:"H-1B registration gives more weight to higher wage levels. Zero-fraud, compliant filing per USCIS guidelines.",idea:"StarTCS Idea: Target senior roles, H-4 EAD, GC EAD, USC, and STEM OPT talent.",actionLabel:"Request USA Visa Filing",action:"switchTab('visa')"},{tag:"UK • Skilled Worker",headline:"B2 English & £41,700 salary threshold apply in 2026",summary:"New UK Skilled Worker applicants require sponsor CoS and B2 English level.",idea:"StarTCS Idea: Prepare B2 English proof early for UK sponsorships.",actionLabel:"Request UK Visa Filing",action:"switchTab('visa')"}];
+        const techNewsData = [{tag:"Tech Hiring '26",headline:"165,118 tech layoffs through Dec 2026 while AI, GPU & GCC hiring grows",summary:"Restructuring shifted budgets toward AI, cloud, GPU manufacturing, and cybersecurity.",idea:"StarTCS Idea: Clients can hire displaced senior engineers fast on C2C/W2.",actionLabel:"View Open Roles",action:"switchTab('roles')"}];
+        const globalStocksData = [{tag:"Nikkei 225 (JP)",headline:"Leads global indices: +22.1% YTD",summary:"Strong Asia-Pacific equity momentum aligns with AI-infrastructure capex.",idea:"StarTCS Idea: Track global hiring demand across Telecom, Banking & GPU sectors.",actionLabel:"Open Pay & Payouts",action:"switchTab('payouts')"}];
+        function populateTicker(elId,items,cat,cls){const el=document.getElementById(elId),h=items.map((item,idx)=>`<button type="button" onclick="openTickerModal('${cat}',${idx})" class="px-5 whitespace-nowrap inline-flex items-center gap-1.5 hover:text-white hover:underline"><span class="px-1.5 py-0.5 rounded ${cls} font-bold text-[10px]">${item.tag}</span>${item.headline}</button>`).join('');el.innerHTML=h+h;}
+        populateTicker('visa-news-track',visaTickerUpdates,'visa','bg-cyan-500/20 text-cyan-200');
+        populateTicker('tech-news-track',techNewsData,'tech','bg-blue-500/20 text-blue-200');
+        populateTicker('stock-marquee-track',globalStocksData,'stock','bg-emerald-500/20 text-emerald-200');
+        window.openTickerModal=(cat,idx)=>{const item=(cat==='visa'?visaTickerUpdates:cat==='tech'?techNewsData:globalStocksData)[idx];if(!item)return;document.getElementById('ti-badge').textContent=item.tag;document.getElementById('ti-title').textContent=item.headline;document.getElementById('ti-body').innerHTML=`<p>${item.summary}</p><div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-navy-900"><strong>${item.idea}</strong></div><div class="flex justify-end gap-2"><button onclick="closeTickerModal()" class="px-4 py-2 rounded-xl border text-xs font-semibold">Close</button><button onclick="closeTickerModal();${item.action}" class="px-5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">${item.actionLabel}</button></div>`;document.getElementById('ticker-info-modal').classList.replace('hidden','flex');};
+        window.closeTickerModal=()=>document.getElementById('ticker-info-modal').classList.replace('flex','hidden');
+
+        let currentUser=null,pendingRoleId=null;
+        function updateAuthUI(){const isOwner=currentUser?.email.toLowerCase()===OWNER_EMAIL;document.getElementById('header-auth-label').textContent=currentUser?(isOwner?'Owner (ATS)':currentUser.name.split(' ')[0]):'Sign Up / Login';document.getElementById('header-logout-btn').classList.toggle('hidden',!currentUser);document.getElementById('owner-ats-tab-btn').classList.toggle('hidden',!isOwner);if(isOwner){renderOwnerRolesTable();syncATSFromSheets();}}
+        window.openAuthModal=()=>document.getElementById('auth-modal').classList.replace('hidden','flex');
+        window.closeAuthModal=()=>document.getElementById('auth-modal').classList.replace('flex','hidden');
+        window.logoutUser=()=>{currentUser=null;updateAuthUI();switchTab('overview');};
+        document.getElementById('auth-email-form').addEventListener('submit',e=>{e.preventDefault();currentUser={name:document.getElementById('auth-name').value.trim(),email:document.getElementById('auth-email').value.trim()};updateAuthUI();closeAuthModal();if(currentUser.email.toLowerCase()===OWNER_EMAIL)switchTab('owner-ats');else if(pendingRoleId!==null){const id=pendingRoleId;pendingRoleId=null;openApplyForRole(id);}});
+        window.switchTab=id=>{document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('tab-'+id)?.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});};
+        document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+
+        const visaDestinations = [{country:'USA',headline:'H-1B, EB-1/2/3, L-1 & F-1 Study',img:'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=900&q=80',rules:['Weighted H-1B selection favors higher wages.','Zero-fraud USCIS-compliant filing support.']},{country:'Canada',headline:'Study Permit, Work Permit & ICT',img:'https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=900&q=80',rules:['Express Entry PR prioritized for skilled IT.','24 hrs/wk off-campus work during term.']},{country:'UK',headline:'Skilled Worker & Student Visa',img:'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80',rules:['£41,700 standard minimum salary & B2 English.','Approved sponsor CoS required.']},{country:'Europe',headline:'EU Blue Card & Schengen',img:'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=900&q=80',rules:['Lower thresholds for qualified IT specialists.']},{country:'Dubai (UAE)',headline:'Work Permits & Golden Visa',img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80',rules:['5/10-year self-sponsored Golden Visa options.']},{country:'Australia',headline:'Sponsored Work & Skilled PR',img:'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=80',rules:['Approved sponsor, occupation & English score.']},{country:'New Zealand',headline:'AEWV & Skilled Migrant',img:'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=900&q=80',rules:['Job offer from accredited NZ employer required.']}];
+        window.renderVisaDestinations=()=>{const q=(document.getElementById('visa-search-input')?.value||'').toLowerCase();document.getElementById('visa-destinations-grid').innerHTML=visaDestinations.filter(d=>`${d.country} ${d.headline}`.toLowerCase().includes(q)).map(d=>`<div class="bg-white rounded-2xl border overflow-hidden shadow-sm"><img src="${d.img}" alt="${d.country}" class="h-40 w-full object-cover"><div class="p-4"><h4 class="font-bold text-navy-900">${d.country} — ${d.headline}</h4><ul class="list-disc list-inside text-xs text-slate-600 mt-1">${d.rules.map(r=>`<li>${r}</li>`).join('')}</ul><button onclick="document.getElementById('vf-country').value='${d.country}';document.getElementById('visa-request-form').scrollIntoView({behavior:'smooth'})" class="mt-3 w-full py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">Apply via StarTCS</button></div></div>`).join('');};
+        renderVisaDestinations();
+        document.getElementById('visa-form').addEventListener('submit',async e=>{e.preventDefault();const rec={id:'VISA-'+Math.floor(1000+Math.random()*8999),name:document.getElementById('vf-name').value,phone:document.getElementById('vf-phone').value,email:document.getElementById('vf-email').value,role:`[Visa Filing] ${document.getElementById('vf-country').value} - ${document.getElementById('vf-type').value}`,skills:document.getElementById('vf-background').value||'Visa Request',visa:document.getElementById('vf-type').value,term:'Visa Desk',location:document.getElementById('vf-current').value,idNum:'N/A',resume:document.getElementById('vf-file').files?.[0]?.name||'N/A',visaCopy:'Pending',dlCopy:'Pending',callTime:document.getElementById('vf-notes').value||'Flexible',submittedAt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};await saveToGoogleSheets(rec);showToast('Visa Request Sent!',`Ref ${rec.id} saved & auto-email triggered.`);e.target.reset();});
+
+        window.openApplyModal=t=>{document.getElementById('modal-role-title').textContent=t;if(currentUser){document.getElementById('sub-name').value=currentUser.name;document.getElementById('sub-email').value=currentUser.email;}document.getElementById('apply-modal').classList.replace('hidden','flex');};
+        window.openApplyForRole=id=>{if(!currentUser){pendingRoleId=id;openAuthModal();return;}const r=loadRoles().find(x=>x.id===id);if(r)openApplyModal(`${r.flag||'🌍'} ${r.title}`);};
+        document.getElementById('close-modal-btn').onclick=()=>document.getElementById('apply-modal').classList.replace('flex','hidden');
+        document.getElementById('cancel-modal-btn').onclick=()=>document.getElementById('apply-modal').classList.replace('flex','hidden');
+        document.getElementById('modal-form').addEventListener('submit',async e=>{e.preventDefault();const rec={id:'STC-'+Math.floor(4000+Math.random()*5900),name:document.getElementById('sub-name').value,phone:document.getElementById('sub-phone').value,email:document.getElementById('sub-email').value,role:document.getElementById('modal-role-title').textContent,skills:document.getElementById('sub-skills').value,visa:document.getElementById('sub-visa').value,term:document.getElementById('sub-term').value,location:document.getElementById('sub-location').value,idNum:document.getElementById('sub-idnum').value||'Not Provided',resume:document.getElementById('sub-resume').files?.[0]?.name||currentCVFileName||'Attach in Email',visaCopy:document.getElementById('sub-visacopy').files?.[0]?.name||'Attach in Email',dlCopy:document.getElementById('sub-dlcopy').files?.[0]?.name||'Attach in Email',callTime:document.getElementById('sub-calltime').value,submittedAt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};await saveToGoogleSheets(rec);document.getElementById('apply-modal').classList.replace('flex','hidden');showToast('Submitted!',`Saved (${rec.id}) to Google Sheets & auto-email triggered.`);e.target.reset();});
+
+        document.getElementById('internship-form').addEventListener('submit',async e=>{e.preventDefault();const n=document.getElementById('intern-name').value.trim(),id='STCS-INT-'+Math.floor(1000+Math.random()*8999);document.getElementById('cert-preview-name').textContent=n;document.getElementById('cert-preview-track').textContent=document.getElementById('intern-track').value;document.getElementById('cert-preview-id').textContent=id;await saveToGoogleSheets({id,name:n,phone:'N/A',email:document.getElementById('intern-email').value,role:'StarTCS Internship',skills:document.getElementById('intern-track').value,visa:'Student/Grad',term:'Internship',location:'Remote',idNum:id,resume:'N/A',visaCopy:'N/A',dlCopy:'N/A',callTime:'N/A',submittedAt:new Date().toLocaleDateString()});showToast('Certificate Released!',`${id} digitally signed by Katta Murali Krishna.`);});
+        document.getElementById('contact-form').addEventListener('submit',async e=>{e.preventDefault();await saveToGoogleSheets({id:'MSG-'+Math.floor(1000+Math.random()*8999),name:document.getElementById('contact-name').value,phone:'N/A',email:document.getElementById('contact-email').value,role:'Contact Inquiry',skills:document.getElementById('contact-message').value,visa:'N/A',term:'Inquiry',location:'Online',idNum:'N/A',resume:'N/A',visaCopy:'N/A',dlCopy:'N/A',callTime:'N/A',submittedAt:new Date().toLocaleDateString()});showToast('Message Sent!','Saved & auto-email sent to kattamurali@startechiecs.org.');e.target.reset();});
+
+        let toastTimer;
+        function showToast(title,msg){const t=document.getElementById('toast');document.getElementById('toast-title').textContent=title;document.getElementById('toast-message').textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.remove('translate-y-4','opacity-0'),10);clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.classList.add('translate-y-4','opacity-0');setTimeout(()=>t.classList.add('hidden'),300);},3500);}
+    </script>
 </body>
 </html>
