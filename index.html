@@ -45,14 +45,12 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
         .ticker-track { display: flex; width: max-content; animation: marquee 56s linear infinite; }
-        .ticker-track-fast { display: flex; width: max-content; animation: marquee 42s linear infinite; }
         .ticker-track-visa { display: flex; width: max-content; animation: marquee 62s linear infinite; }
-        .ticker-wrap:hover .ticker-track, .ticker-wrap:hover .ticker-track-fast, .ticker-wrap:hover .ticker-track-visa { animation-play-state: paused; }
+        .ticker-wrap:hover .ticker-track, .ticker-wrap:hover .ticker-track-visa { animation-play-state: paused; }
         @media print {
             body * { visibility: hidden; }
-            #certificate-print-area, #certificate-print-area *,
-            #rtr-print-area, #rtr-print-area * { visibility: visible; }
-            #certificate-print-area, #rtr-print-area { position: fixed; inset: 0; margin: 0; padding: 32px; background: white; border: 4px double #0A1628; }
+            #certificate-print-area, #certificate-print-area * { visibility: visible; }
+            #certificate-print-area { position: fixed; inset: 0; margin: 0; padding: 32px; background: white; border: 6px double #0A1628; }
         }
     </style>
 </head>
@@ -97,7 +95,7 @@
             </div>
         </div>
 
-        <!-- Clean Horizontal Tab Bar -->
+        <!-- Horizontal Tab Bar -->
         <div class="bg-navy-950/85 border-t border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
                 <nav class="flex items-center gap-1 py-2 min-w-max" id="main-tabs">
@@ -110,7 +108,7 @@
                     <button data-tab="payouts" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="calculator" class="w-3.5 h-3.5"></i> Pay &amp; Global Payouts</button>
                     <button data-tab="realestate" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="building-2" class="w-3.5 h-3.5"></i> Real Estate</button>
                     <button data-tab="contact" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="send" class="w-3.5 h-3.5"></i> About &amp; Contact</button>
-                    <button id="owner-ats-tab-btn" data-tab="owner-ats" class="hidden tab-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-amber-300 hover:text-white hover:bg-amber-500/20 border border-amber-400/40 inline-flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5"></i> Owner ATS &amp; Roles</button>
+                    <button id="owner-ats-tab-btn" data-tab="owner-ats" class="hidden tab-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-amber-300 hover:text-white hover:bg-amber-500/20 border border-amber-400/40 inline-flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5"></i> Owner Dashboard</button>
                 </nav>
             </div>
         </div>
@@ -124,19 +122,11 @@
         </div>
     </div>
 
-    <!-- TICKER 2: Latest AI, GPU & Tech Hiring / Layoffs News -->
+    <!-- TICKER 2: IT, AI & GPU Hiring News (Stock Market Ticker Removed) -->
     <div class="bg-slate-900 text-slate-200 border-b border-blue-500/20 overflow-hidden text-[11px]">
         <div class="flex items-center">
-            <span class="bg-brand-600 text-white px-3 py-1.5 font-bold uppercase tracking-wider shrink-0 z-10 inline-flex items-center gap-1.5"><i data-lucide="cpu" class="w-3 h-3"></i> AI • GPU • Hiring</span>
+            <span class="bg-brand-600 text-white px-3 py-1.5 font-bold uppercase tracking-wider shrink-0 z-10 inline-flex items-center gap-1.5"><i data-lucide="cpu" class="w-3 h-3"></i> IT • AI • Hiring</span>
             <div class="ticker-wrap flex-1 overflow-hidden py-1.5 cursor-pointer"><div id="tech-news-track" class="ticker-track"></div></div>
-        </div>
-    </div>
-
-    <!-- TICKER 3: Global Stock Market Indices -->
-    <div class="bg-slate-950 text-slate-200 border-b border-emerald-500/20 overflow-hidden text-[11px]">
-        <div class="flex items-center">
-            <span class="bg-emerald-600 text-white px-3 py-1.5 font-bold uppercase tracking-wider shrink-0 z-10 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Global Stocks</span>
-            <div class="ticker-wrap flex-1 overflow-hidden py-1.5 cursor-pointer"><div id="stock-marquee-track" class="ticker-track-fast"></div></div>
         </div>
     </div>
 
@@ -159,18 +149,18 @@
                         </p>
                         <div class="flex flex-wrap gap-3">
                             <button onclick="switchTab('roles')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-lg"><i data-lucide="briefcase" class="w-4 h-4"></i> Explore Open Roles (12)</button>
-                            <button onclick="openRTRModal('General US / Canada Role')" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-lg"><i data-lucide="file-signature" class="w-4 h-4"></i> Instant RTR &amp; Rate Confirmation</button>
-                            <button onclick="switchTab('visa')" class="px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-lg"><i data-lucide="plane" class="w-4 h-4"></i> Compliant Visa Filing</button>
+                            <button onclick="openRTRModal('General US / Canada Role')" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-lg"><i data-lucide="file-signature" class="w-4 h-4"></i> Request RTR &amp; Rate</button>
+                            <button onclick="toggleChatBox(true, 'Role & Pay Discussion')" class="px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm inline-flex items-center gap-2 shadow-lg"><i data-lucide="message-square" class="w-4 h-4"></i> Quick Chat</button>
                         </div>
                     </div>
 
                     <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-cyan-400/30 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4">
                         <div class="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider">
-                            <i data-lucide="shield-check" class="w-4 h-4"></i> Zero-Fraud • Country-Compliant Processing
+                            <i data-lucide="shield-check" class="w-4 h-4"></i> Zero-Fraud • Owner-Verified Process
                         </div>
                         <h3 class="font-display text-xl font-bold text-white">Why Clients, Students &amp; Job Seekers Choose StarTCS</h3>
                         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                            For <strong>US &amp; Canada placements</strong>, Right-to-Represent (RTR) and Rate Confirmations are issued under our registered US entity, <strong>Star Techie Consulting LLC</strong>. All visa and immigration guidance follows official country rules with transparent, ethical processing.
+                            For <strong>US &amp; Canada placements</strong>, candidates request RTR &amp; Rate Confirmations online; after discussion, <strong>Star Techie Consulting LLC</strong> management issues the official signed form directly. Internship certificates are also verified and released exclusively by management.
                         </p>
                         <div class="grid grid-cols-2 gap-2 text-xs pt-2">
                             <div class="bg-white/10 rounded-xl px-3 py-2 font-semibold text-cyan-200">📡 Telecom</div>
@@ -192,8 +182,8 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <button onclick="switchTab('roles')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-brand-500/50 hover:shadow-lg transition-all group">
                         <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
-                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-brand-600">Open Roles &amp; Instant RTR</h3>
-                        <p class="text-sm text-slate-600 mb-3">All 12 active global roles, USA Submission Format, and signed <strong>Star Techie Consulting LLC</strong> RTR.</p>
+                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-brand-600">Open Roles &amp; Request RTR</h3>
+                        <p class="text-sm text-slate-600 mb-3">All 12 active global roles, USA Submission Format, and RTR requests for management approval.</p>
                         <span class="text-xs font-semibold text-brand-600">Open Roles &rarr;</span>
                     </button>
                     <button onclick="switchTab('visa')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-cyan-500/60 hover:shadow-lg transition-all group">
@@ -205,8 +195,8 @@
                     <button onclick="switchTab('internship')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-emerald-500/50 hover:shadow-lg transition-all group">
                         <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4"><i data-lucide="award" class="w-5 h-5"></i></div>
                         <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-emerald-600">Internship with StarTCS</h3>
-                        <p class="text-sm text-slate-600 mb-3">Paid &amp; graduate tracks with completion certificate digitally signed by Katta Murali Krishna.</p>
-                        <span class="text-xs font-semibold text-emerald-600">Apply &amp; Get Certificate &rarr;</span>
+                        <p class="text-sm text-slate-600 mb-3">Request your completion certificate—verified and released by StarTCS management.</p>
+                        <span class="text-xs font-semibold text-emerald-600">Request Certificate &rarr;</span>
                     </button>
                     <button onclick="switchTab('cv-checker')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-indigo-500/50 hover:shadow-lg transition-all group">
                         <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4"><i data-lucide="scan-search" class="w-5 h-5"></i></div>
@@ -220,23 +210,23 @@
                         <p class="text-sm text-slate-600 mb-3">Hourly/Annual FX calculator plus licensed partners Wise, Remitly, Payoneer, and Deel.</p>
                         <span class="text-xs font-semibold text-amber-600">Open Calculator &rarr;</span>
                     </button>
-                    <button onclick="switchTab('contact')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-500/50 hover:shadow-lg transition-all group">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="users" class="w-5 h-5"></i></div>
-                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-brand-600">Leadership &amp; Contact</h3>
-                        <p class="text-sm text-slate-600 mb-3">Meet Katta Murali Krishna (IT Staffing) &amp; Ravela Rakesh Chowdary (Real Estate).</p>
-                        <span class="text-xs font-semibold text-brand-600">View Team &rarr;</span>
+                    <button onclick="switchTab('realestate')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-500/50 hover:shadow-lg transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+                        <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-brand-600">USA &amp; Canada Real Estate</h3>
+                        <p class="text-sm text-slate-600 mb-3">Homes, commercial spaces, and land advisory with Ravela Rakesh Chowdary (Rakesh).</p>
+                        <span class="text-xs font-semibold text-brand-600">View Properties &rarr;</span>
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- ================= TAB 2: OPEN ROLES (ALL 12 ROLES RESTORED + SEARCH + RTR) ================= -->
+        <!-- ================= TAB 2: OPEN ROLES (ALL 12 ROLES) ================= -->
         <section id="tab-roles" class="tab-panel py-12 sm:py-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
                     <div>
                         <span class="text-brand-600 text-xs font-bold uppercase tracking-wider">Global Opportunities • Star Techie Consulting LLC (US &amp; Canada)</span>
-                        <h2 class="font-display text-3xl font-bold text-navy-900 mt-1">Open Roles (12), Submissions &amp; Instant RTR</h2>
+                        <h2 class="font-display text-3xl font-bold text-navy-900 mt-1">Open Roles (12)</h2>
                     </div>
                     <input type="text" id="role-search-input" oninput="renderRoles()" placeholder="Search role, skill, city or country..." class="w-full md:w-80 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none focus:border-brand-600">
                 </div>
@@ -350,29 +340,30 @@
             </div>
         </section>
 
-        <!-- ================= TAB 5: INTERNSHIP WITH STARTCS ================= -->
+        <!-- ================= TAB 5: INTERNSHIP (REQUEST ONLY; OWNER RELEASES CERTIFICATE) ================= -->
         <section id="tab-internship" class="tab-panel py-12 sm:py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <form id="internship-form" class="lg:col-span-5 bg-white p-6 rounded-2xl border shadow-sm space-y-4">
-                    <h2 class="font-display text-2xl font-bold text-navy-900">StarTCS Internship Registration</h2>
-                    <input type="text" id="intern-name" required placeholder="Full Name (Printed on Certificate) *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border text-sm">
-                    <input type="email" id="intern-email" required placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border text-sm">
-                    <select id="intern-track" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border text-sm"><option>AI &amp; GenAI Engineering Internship (Paid Track)</option><option>Cloud &amp; DevOps Engineering Internship (Paid Track)</option><option>Full-Stack Software Development Internship</option><option>ITAM &amp; Telecom Operations Internship</option></select>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold">Generate Digitally Signed Certificate</button>
-                </form>
-                <div class="lg:col-span-7 space-y-3">
-                    <div id="certificate-print-area" class="bg-white rounded-2xl border-4 border-double border-navy-900 p-8 text-center space-y-4">
-                        <div class="text-brand-600 font-bold text-xs tracking-widest uppercase">Star Techie Consulting Services Inc</div>
-                        <h3 class="font-display text-2xl font-extrabold text-navy-900">Certificate of Internship Completion</h3>
-                        <div id="cert-preview-name" class="font-display text-2xl font-bold text-brand-700 border-b-2 border-slate-300 inline-block px-6 pb-1">[Candidate Full Name]</div>
-                        <p class="text-sm text-slate-600">for completing the <strong id="cert-preview-track">AI &amp; GenAI Engineering Internship (Paid Track)</strong> under <strong>StarTCS</strong>.</p>
-                        <div class="grid grid-cols-3 gap-4 pt-5 border-t text-xs items-end">
-                            <div><strong id="cert-preview-id">STCS-INT-0000</strong><div class="text-[10px] text-slate-400">ID</div></div>
-                            <div><strong id="cert-preview-date">Dec 29, 2026</strong><div class="text-[10px] text-slate-400">Date</div></div>
-                            <div><div class="font-sig text-2xl text-blue-700">Katta Murali Krishna</div><div class="text-[10px] text-slate-500 border-t pt-1">Managing Partner</div></div>
-                        </div>
+            <div class="max-w-3xl mx-auto px-4 sm:px-6">
+                <div class="bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                    <div>
+                        <span class="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-700 text-[10px] font-bold uppercase tracking-wider">Owner-Verified Release</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mt-2">Request Internship Certificate</h2>
+                        <p class="text-sm text-slate-600 mt-1">Certificates are <strong>not</strong> issued automatically to the public. Submit your request below—after verifying completion, StarTCS management will officially release and email your digitally signed certificate.</p>
                     </div>
-                    <div class="flex justify-end"><button type="button" onclick="window.print()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">Print / Save as PDF</button></div>
+                    <form id="internship-form" class="space-y-4 text-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="intern-name" required placeholder="Full Name (As on Certificate) *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                            <input type="tel" id="intern-phone" required placeholder="Phone / WhatsApp *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                        </div>
+                        <input type="email" id="intern-email" required placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                        <select id="intern-track" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                            <option>AI &amp; GenAI Engineering Internship</option>
+                            <option>Cloud &amp; DevOps Engineering Internship</option>
+                            <option>Full-Stack Software Development Internship</option>
+                            <option>ITAM &amp; Telecom Operations Internship</option>
+                        </select>
+                        <textarea id="intern-notes" rows="3" placeholder="Mentor name, project title, or completion dates..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 resize-none"></textarea>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold">Submit Certificate Request (Alerts StarTCS Management)</button>
+                    </form>
                 </div>
             </div>
         </section>
@@ -465,12 +456,44 @@
             </div>
         </section>
 
-        <!-- ================= TAB 8: REAL ESTATE ================= -->
+        <!-- ================= TAB 8: REAL ESTATE (WITH PROPERTY PICTURES) ================= -->
         <section id="tab-realestate" class="tab-panel py-12 sm:py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="font-display text-3xl font-bold text-navy-900 mb-2">USA &amp; Canada Real Estate</h2>
-                <p class="text-sm text-slate-600 mb-6"><strong>Ravela Rakesh Chowdary (Rakesh)</strong> handles homes, apartments, land &amp; commercial projects.</p>
-                <button onclick="openApplyModal('Real Estate Inquiry — USA & Canada')" class="px-6 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold">Connect with Rakesh</button>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-brand-600 text-xs font-bold uppercase tracking-wider">USA &amp; Canada Properties</span>
+                        <h2 class="font-display text-3xl font-bold text-navy-900 mt-1">Real Estate &amp; Land Advisory</h2>
+                        <p class="text-sm text-slate-600 mt-1">Led by <strong>Ravela Rakesh Chowdary (Rakesh)</strong> — residential homes, commercial properties, and land development.</p>
+                    </div>
+                    <button type="button" onclick="toggleChatBox(true, 'Land / Real Estate Negotiation')" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold shrink-0">Discuss Land / Property</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Residential Homes" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <h3 class="font-display font-bold text-navy-900 text-lg">Residential Homes &amp; Villas</h3>
+                            <p class="text-xs text-slate-600 mt-1">Single-family homes, townhomes, and gated communities across Texas, USA &amp; Canada.</p>
+                            <button onclick="toggleChatBox(true, 'Land / Real Estate Negotiation')" class="mt-4 w-full py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">Inquire Now</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Commercial Real Estate" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <h3 class="font-display font-bold text-navy-900 text-lg">Commercial &amp; Office Spaces</h3>
+                            <p class="text-xs text-slate-600 mt-1">Retail centers, corporate offices, and investment properties in growth corridors.</p>
+                            <button onclick="toggleChatBox(true, 'Land / Real Estate Negotiation')" class="mt-4 w-full py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">Inquire Now</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Land Development" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <h3 class="font-display font-bold text-navy-900 text-lg">Land &amp; Development Projects</h3>
+                            <p class="text-xs text-slate-600 mt-1">Acreage, highway-facing parcels, and strategic land negotiation in USA &amp; India.</p>
+                            <button onclick="toggleChatBox(true, 'Land / Real Estate Negotiation')" class="mt-4 w-full py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">Inquire Now</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -509,19 +532,59 @@
             </div>
         </section>
 
-        <!-- ================= TAB 10: OWNER ATS & ROLE MANAGER ================= -->
+        <!-- ================= TAB 10: OWNER DASHBOARD (ISSUE RTR, RELEASE CERTIFICATES, MANAGE ROLES & ATS) ================= -->
         <section id="tab-owner-ats" class="tab-panel py-12 sm:py-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
                 <div class="bg-navy-900 text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase">Private Owner Access • kattamurali@startechiecs.org</span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Owner ATS &amp; Live Role Manager</h2>
-                        <p id="ats-sync-status" class="text-xs text-slate-300 mt-1">Post, hold, close, or delete roles right here without editing GitHub.</p>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Owner Dashboard: RTR, Certificates, Roles &amp; ATS</h2>
+                        <p id="ats-sync-status" class="text-xs text-slate-300 mt-1">Only you can issue official RTRs, release internship certificates, and manage open roles.</p>
                     </div>
                     <div class="flex gap-2">
                         <button type="button" onclick="syncATSFromSheets()" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-semibold">Sync Google Sheets</button>
                         <button type="button" onclick="exportATSToCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Export Excel (.csv)</button>
                     </div>
+                </div>
+
+                <!-- OWNER-ONLY: ISSUE OFFICIAL SIGNED RTR & INTERNSHIP CERTIFICATE -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <form id="owner-issue-rtr-form" class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-sm space-y-3 text-xs sm:text-sm">
+                        <h3 class="font-display font-bold text-navy-900 text-lg">Issue Official Signed RTR (Star Techie Consulting LLC)</h3>
+                        <input type="text" id="or-role" required placeholder="Position Title &amp; Location *" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="or-name" required placeholder="Candidate Name *" class="px-3.5 py-2 rounded-xl bg-slate-50 border">
+                            <input type="email" id="or-email" required placeholder="Candidate / Vendor Email *" class="px-3.5 py-2 rounded-xl bg-slate-50 border">
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="text" id="or-rate" required placeholder="Confirmed Rate *" class="px-3.5 py-2 rounded-xl bg-slate-50 border">
+                            <select id="or-term" class="px-3 py-2 rounded-xl bg-slate-50 border"><option>C2C</option><option>W2</option><option>C2H</option><option>Full-Time</option></select>
+                            <input type="text" id="or-vendor" placeholder="Vendor (if C2C)" class="px-3.5 py-2 rounded-xl bg-slate-50 border">
+                        </div>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">Issue &amp; Auto-Email Signed RTR</button>
+                    </form>
+
+                    <form id="owner-issue-cert-form" class="bg-white rounded-2xl border border-emerald-200 p-6 shadow-sm space-y-3 text-xs sm:text-sm">
+                        <h3 class="font-display font-bold text-navy-900 text-lg">Release Verified Internship Certificate</h3>
+                        <input type="text" id="oc-name" required placeholder="Intern Full Name *" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border">
+                        <input type="email" id="oc-email" required placeholder="Intern Email *" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border">
+                        <input type="text" id="oc-track" required placeholder="Internship Track *" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Release &amp; Preview Signed Certificate</button>
+                    </form>
+                </div>
+
+                <!-- Printable Certificate Preview (Owner Only) -->
+                <div id="certificate-print-area" class="hidden bg-white rounded-2xl border-4 border-double border-navy-900 p-8 text-center space-y-4">
+                    <div class="text-brand-600 font-bold text-xs tracking-widest uppercase">Star Techie Consulting Services Inc</div>
+                    <h3 class="font-display text-2xl font-extrabold text-navy-900">Certificate of Internship Completion</h3>
+                    <div id="cert-preview-name" class="font-display text-2xl font-bold text-brand-700 border-b-2 border-slate-300 inline-block px-6 pb-1">[Candidate Full Name]</div>
+                    <p class="text-sm text-slate-600">for successfully completing the <strong id="cert-preview-track">[Track]</strong> under <strong>StarTCS</strong>.</p>
+                    <div class="grid grid-cols-3 gap-4 pt-5 border-t text-xs items-end">
+                        <div><strong id="cert-preview-id">STCS-INT-0000</strong><div class="text-[10px] text-slate-400">ID</div></div>
+                        <div><strong id="cert-preview-date">Dec 30, 2026</strong><div class="text-[10px] text-slate-400">Date</div></div>
+                        <div><div class="font-sig text-2xl text-blue-700">Katta Murali Krishna</div><div class="text-[10px] text-slate-500 border-t pt-1">Managing Partner</div></div>
+                    </div>
+                    <div class="pt-3 print:hidden"><button type="button" onclick="window.print()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">Print / Save as PDF</button></div>
                 </div>
 
                 <!-- LIVE ROLE MANAGER -->
@@ -549,11 +612,11 @@
 
                 <!-- ATS CANDIDATE TABLE -->
                 <div id="ats-skill-counts" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
-                <input type="text" id="ats-search-input" oninput="renderATSTable()" placeholder="Quick search skill (Java, .NET, Salesforce, RTR), name, visa, ID number, or location..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none">
+                <input type="text" id="ats-search-input" oninput="renderATSTable()" placeholder="Quick search skill, name, visa, RTR, chat, certificate request..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm outline-none">
                 <div class="bg-white rounded-2xl border overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead class="bg-slate-100 uppercase text-[10px] border-b">
-                            <tr><th class="px-4 py-3">Name</th><th class="px-4 py-3">Contact</th><th class="px-4 py-3">Role / Skills</th><th class="px-4 py-3">Visa &amp; Term</th><th class="px-4 py-3">Location</th><th class="px-4 py-3">ID / DL No.</th><th class="px-4 py-3">Documents</th></tr>
+                            <tr><th class="px-4 py-3">Name</th><th class="px-4 py-3">Contact</th><th class="px-4 py-3">Role / Type</th><th class="px-4 py-3">Visa &amp; Term</th><th class="px-4 py-3">Location</th><th class="px-4 py-3">ID / Ref</th><th class="px-4 py-3">Details / Docs</th></tr>
                         </thead>
                         <tbody id="ats-table-body" class="divide-y"></tbody>
                     </table>
@@ -566,66 +629,63 @@
         &copy; 2026 Star Techie Consulting LLC (USA &amp; Canada) &bull; Star Techie Consulting Services Inc (Global) &bull; <a href="mailto:kattamurali@startechiecs.org" class="text-cyan-400 hover:underline">kattamurali@startechiecs.org</a>
     </footer>
 
-    <!-- INSTANT RTR & RATE CONFIRMATION MODAL (STAR TECHIE CONSULTING LLC) -->
+    <!-- FLOATING QUICK CHAT / MESSENGER BOX -->
+    <button type="button" onclick="toggleChatBox(true)" id="chat-launcher-btn" class="fixed bottom-6 right-6 z-40 px-4 py-3 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-2xl flex items-center gap-2 text-xs font-bold">
+        <i data-lucide="message-square" class="w-4 h-4"></i> Chat with StarTCS
+    </button>
+
+    <div id="quick-chat-widget" class="fixed bottom-6 right-6 z-50 hidden w-[340px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+        <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between">
+            <div>
+                <div class="font-display font-bold text-sm">StarTCS Quick Messenger</div>
+                <div class="text-[10px] text-cyan-300">Roles • Pay • Land Negotiations • Projects</div>
+            </div>
+            <button type="button" onclick="toggleChatBox(false)" class="p-1 text-slate-300 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="p-4 space-y-2.5 text-xs">
+            <form id="quick-chat-form" class="space-y-2.5">
+                <select id="qc-topic" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 font-semibold">
+                    <option>Role &amp; Pay Discussion</option>
+                    <option>Land / Real Estate Negotiation</option>
+                    <option>Project Inquiry</option>
+                    <option>RTR &amp; Rate Request</option>
+                    <option>Internship / General Business</option>
+                </select>
+                <input type="text" id="qc-name" required placeholder="Your Name *" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+                <input type="email" id="qc-email" required placeholder="Your Email *" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+                <textarea id="qc-message" rows="3" required placeholder="Type your message, rate expectation, or land negotiation offer..." class="w-full px-3 py-2 rounded-lg border border-slate-300 resize-none"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold">Send Message (Alerts StarTCS Email)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- REQUEST RTR MODAL (GENERAL USERS ONLY REQUEST) -->
     <div id="rtr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-            <div class="bg-indigo-900 px-6 py-4 flex items-center justify-between text-white shrink-0">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="bg-indigo-900 px-6 py-4 flex items-center justify-between text-white">
                 <div>
-                    <span class="text-[10px] text-cyan-300 font-bold uppercase tracking-wider">US &amp; Canada Entity • Star Techie Consulting LLC</span>
-                    <h3 class="font-display font-bold text-base sm:text-lg">Right-to-Represent (RTR) &amp; Rate Confirmation</h3>
+                    <span class="text-[10px] text-cyan-300 font-bold uppercase tracking-wider">US &amp; Canada • Star Techie Consulting LLC</span>
+                    <h3 class="font-display font-bold text-base">Request RTR &amp; Rate Confirmation</h3>
                 </div>
                 <button type="button" onclick="closeRTRModal()" class="p-1.5 rounded-lg text-slate-200 hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm">
-                <form id="rtr-form" class="space-y-3">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <input type="text" id="rtr-role" required placeholder="Position Title &amp; Location *" class="px-3 py-2 rounded-lg border border-slate-300">
-                        <input type="text" id="rtr-vendor" placeholder="Employer / Vendor Company (if C2C)" class="px-3 py-2 rounded-lg border border-slate-300">
-                        <input type="text" id="rtr-cand-name" required placeholder="Candidate Full Name *" class="px-3 py-2 rounded-lg border border-slate-300">
-                        <input type="email" id="rtr-cand-email" required placeholder="Candidate / Vendor Email *" class="px-3 py-2 rounded-lg border border-slate-300">
-                        <input type="tel" id="rtr-cand-phone" required placeholder="Candidate Phone *" class="px-3 py-2 rounded-lg border border-slate-300">
-                        <div class="grid grid-cols-2 gap-2">
-                            <input type="text" id="rtr-rate" required placeholder="Rate (e.g. $65/hr) *" class="px-3 py-2 rounded-lg border border-slate-300">
-                            <select id="rtr-term" class="px-3 py-2 rounded-lg border border-slate-300 bg-white"><option>C2C</option><option>W2</option><option>C2H</option><option>Full-Time</option></select>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Confirm &amp; Auto-Email RTR to kattamurali@startechiecs.org</button>
-                        <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold">Print / Save RTR as PDF</button>
-                    </div>
-                </form>
-
-                <div id="rtr-print-area" class="bg-slate-50 border-2 border-navy-900 rounded-xl p-6 space-y-3 text-xs text-slate-800">
-                    <div class="flex flex-wrap justify-between items-start border-b border-slate-300 pb-3">
-                        <div>
-                            <div class="font-display font-extrabold text-base text-navy-900">STAR TECHIE CONSULTING LLC</div>
-                            <div class="text-[11px] text-slate-500">Registered US Entity • Frisco, TX, USA • kattamurali@startechiecs.org</div>
-                        </div>
-                        <div class="text-right text-[11px]">
-                            <div><strong>Ref:</strong> <span id="rtr-doc-id">STCL-RTR-2026</span></div>
-                            <div><strong>Date:</strong> <span id="rtr-doc-date">Dec 29, 2026</span></div>
-                        </div>
-                    </div>
-                    <h4 class="font-display font-bold text-sm text-center uppercase tracking-wider text-navy-900 py-1">Right-to-Represent (RTR) &amp; Rate Confirmation</h4>
-                    <p class="leading-relaxed">
-                        I, <strong id="rtr-doc-name">[Candidate Full Name]</strong>, confirm that I grant <strong>Star Techie Consulting LLC</strong> the exclusive Right to Represent (RTR) my candidacy for the position of <strong id="rtr-doc-role">[Position Title]</strong> at an all-inclusive confirmed rate of <strong id="rtr-doc-rate">[$XX/hr]</strong> on <strong id="rtr-doc-term">[C2C/W2/C2H]</strong> terms. I confirm I have not been submitted to this client by any other vendor for this requisition.
-                    </p>
-                    <p class="text-[11px] text-slate-600">
-                        <strong>Vendor / Employer (if C2C):</strong> <span id="rtr-doc-vendor">Self / Direct</span> &nbsp;|&nbsp;
-                        <strong>Contact:</strong> <span id="rtr-doc-contact">Email / Phone</span>
-                    </p>
-                    <div class="grid grid-cols-2 gap-6 pt-5 border-t border-slate-300 items-end">
-                        <div>
-                            <div class="font-sig text-2xl text-blue-700 leading-none mb-1">Katta Murali Krishna</div>
-                            <div class="border-t border-slate-400 pt-1 text-[10px] font-bold uppercase text-slate-600">Katta Murali Krishna • Managing Partner<br>Star Techie Consulting LLC</div>
-                        </div>
-                        <div>
-                            <div class="text-slate-400 italic text-[11px] mb-2">Confirmed via portal submission</div>
-                            <div class="border-t border-slate-400 pt-1 text-[10px] font-bold uppercase text-slate-600">Candidate / Authorized Employer Acceptance</div>
-                        </div>
-                    </div>
+            <form id="rtr-form" class="p-6 space-y-3 text-xs sm:text-sm">
+                <p class="text-xs text-slate-600 bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+                    After submitting your request, <strong>Star Techie Consulting LLC</strong> management will review and email you the official signed RTR &amp; Rate Confirmation form.
+                </p>
+                <input type="text" id="rtr-role" required placeholder="Position Title &amp; Location *" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+                <input type="text" id="rtr-vendor" placeholder="Employer / Vendor Company (if C2C)" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" id="rtr-cand-name" required placeholder="Candidate Full Name *" class="px-3 py-2 rounded-lg border border-slate-300">
+                    <input type="tel" id="rtr-cand-phone" required placeholder="Phone *" class="px-3 py-2 rounded-lg border border-slate-300">
                 </div>
-            </div>
+                <input type="email" id="rtr-cand-email" required placeholder="Candidate / Vendor Email *" class="w-full px-3 py-2 rounded-lg border border-slate-300">
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="rtr-rate" required placeholder="Proposed Rate (e.g. $65/hr) *" class="px-3 py-2 rounded-lg border border-slate-300">
+                    <select id="rtr-term" class="px-3 py-2 rounded-lg border border-slate-300 bg-white"><option>C2C</option><option>W2</option><option>C2H</option><option>Full-Time</option></select>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Submit RTR Request (Alerts StarTCS Management)</button>
+            </form>
         </div>
     </div>
 
@@ -645,7 +705,7 @@
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
             <div class="bg-navy-900 px-6 py-4 flex justify-between text-white"><h3 class="font-bold">Sign Up / Login</h3><button onclick="closeAuthModal()"><i data-lucide="x" class="w-5 h-5"></i></button></div>
             <div class="p-6 space-y-3">
-                <p class="text-xs text-slate-600">Owner (<strong>kattamurali@startechiecs.org</strong>) unlocks the ATS &amp; Live Role Manager.</p>
+                <p class="text-xs text-slate-600">Owner (<strong>kattamurali@startechiecs.org</strong>) unlocks the Owner Dashboard (Issue RTR, Release Certificates &amp; Manage Roles).</p>
                 <form id="auth-email-form" class="space-y-2.5">
                     <input type="text" id="auth-name" required placeholder="Full Name *" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border text-sm">
                     <input type="email" id="auth-email" required placeholder="Email Address *" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border text-sm">
@@ -693,7 +753,7 @@
                 </div>
                 <div class="flex justify-end gap-2 pt-1">
                     <button type="button" id="cancel-modal-btn" class="px-4 py-2 rounded-xl border text-xs">Cancel</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-semibold">Submit (Auto-Emails &amp; Saves to Google Sheets)</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-semibold">Submit (Auto-Emails &amp; Saves)</button>
                 </div>
             </form>
         </div>
@@ -704,12 +764,43 @@
         const OWNER_EMAIL = 'kattamurali@startechiecs.org';
         const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/a/macros/startechiecs.org/s/AKfycbx8xAZzr0aHIlE4OrwuyBXTLaQAZCbcrZ2KRC7roPlYrE4rmplluI5aYxClcKN8cwc_YQ/exec';
 
-        // ================= INSTANT RTR & RATE CONFIRMATION =================
+        // ================= QUICK CHAT / MESSENGER BOX =================
+        window.toggleChatBox = (open, topic = '') => {
+            const box = document.getElementById('quick-chat-widget');
+            const btn = document.getElementById('chat-launcher-btn');
+            box.classList.toggle('hidden', !open);
+            btn.classList.toggle('hidden', open);
+            if (topic) document.getElementById('qc-topic').value = topic;
+            if (currentUser && open) {
+                document.getElementById('qc-name').value = currentUser.name;
+                document.getElementById('qc-email').value = currentUser.email;
+            }
+        };
+        document.getElementById('quick-chat-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const rec = {
+                id: 'CHAT-' + Math.floor(1000 + Math.random() * 8999),
+                name: document.getElementById('qc-name').value.trim(),
+                phone: 'N/A',
+                email: document.getElementById('qc-email').value.trim(),
+                role: `[Quick Chat] ${document.getElementById('qc-topic').value}`,
+                skills: document.getElementById('qc-message').value.trim(),
+                visa: 'Chat',
+                term: 'Inquiry',
+                location: 'Website Messenger',
+                idNum: 'N/A', resume: 'N/A', visaCopy: 'N/A', dlCopy: 'N/A',
+                callTime: 'ASAP',
+                submittedAt: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+            };
+            await saveToGoogleSheets(rec);
+            e.target.reset();
+            toggleChatBox(false);
+            showToast('Message Sent!', `Ref ${rec.id} sent to StarTCS team email.`);
+        });
+
+        // ================= REQUEST RTR MODAL (GENERAL USERS ONLY REQUEST) =================
         window.openRTRModal = function(roleTitle = '') {
             document.getElementById('rtr-role').value = roleTitle;
-            document.getElementById('rtr-doc-role').textContent = roleTitle || '[Position Title]';
-            document.getElementById('rtr-doc-id').textContent = 'STCL-RTR-' + Math.floor(1000 + Math.random() * 8999);
-            document.getElementById('rtr-doc-date').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
             if (currentUser) {
                 document.getElementById('rtr-cand-name').value = currentUser.name;
                 document.getElementById('rtr-cand-email').value = currentUser.email;
@@ -720,28 +811,64 @@
 
         document.getElementById('rtr-form').addEventListener('submit', async e => {
             e.preventDefault();
-            const docId = document.getElementById('rtr-doc-id').textContent;
-            const role = document.getElementById('rtr-role').value.trim();
-            const vendor = document.getElementById('rtr-vendor').value.trim() || 'Self / Direct';
-            const name = document.getElementById('rtr-cand-name').value.trim();
-            const email = document.getElementById('rtr-cand-email').value.trim();
-            const phone = document.getElementById('rtr-cand-phone').value.trim();
-            const rate = document.getElementById('rtr-rate').value.trim();
-            const term = document.getElementById('rtr-term').value;
-
-            document.getElementById('rtr-doc-name').textContent = name;
-            document.getElementById('rtr-doc-role').textContent = role;
-            document.getElementById('rtr-doc-rate').textContent = rate;
-            document.getElementById('rtr-doc-term').textContent = term;
-            document.getElementById('rtr-doc-vendor').textContent = vendor;
-            document.getElementById('rtr-doc-contact').textContent = `${email} | ${phone}`;
-
-            const rec = { id: docId, name, phone, email, role: `[RTR - LLC] ${role}`, skills: `Rate: ${rate} (${term}) | Vendor: ${vendor}`, visa: 'US/Canada RTR', term, location: role, idNum: docId, resume: 'RTR Signed', visaCopy: 'N/A', dlCopy: 'N/A', callTime: 'Confirmed', submittedAt: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) };
+            const reqId = 'RTR-REQ-' + Math.floor(1000 + Math.random() * 8999);
+            const rec = {
+                id: reqId,
+                name: document.getElementById('rtr-cand-name').value.trim(),
+                phone: document.getElementById('rtr-cand-phone').value.trim(),
+                email: document.getElementById('rtr-cand-email').value.trim(),
+                role: `[RTR Request] ${document.getElementById('rtr-role').value.trim()}`,
+                skills: `Proposed Rate: ${document.getElementById('rtr-rate').value.trim()} (${document.getElementById('rtr-term').value}) | Vendor: ${document.getElementById('rtr-vendor').value.trim() || 'Self'}`,
+                visa: 'Pending Owner Approval',
+                term: document.getElementById('rtr-term').value,
+                location: document.getElementById('rtr-role').value.trim(),
+                idNum: reqId, resume: 'Request Only', visaCopy: 'N/A', dlCopy: 'N/A',
+                callTime: 'Awaiting Owner RTR',
+                submittedAt: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+            };
             await saveToGoogleSheets(rec);
-            showToast('RTR Confirmed & Sent!', `Saved (${docId}) to Google Sheets & auto-email triggered.`);
+            closeRTRModal();
+            e.target.reset();
+            showToast('RTR Request Sent!', `Ref ${reqId} sent to Star Techie Consulting LLC management.`);
         });
 
-        // ================= ALL 12 ORIGINAL OPEN ROLES RESTORED =================
+        // ================= OWNER-ONLY: ISSUE SIGNED RTR & INTERNSHIP CERTIFICATE =================
+        document.getElementById('owner-issue-rtr-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const docId = 'STCL-RTR-' + Math.floor(1000 + Math.random() * 8999);
+            const rec = {
+                id: docId,
+                name: document.getElementById('or-name').value.trim(),
+                phone: 'Issued by Owner',
+                email: document.getElementById('or-email').value.trim(),
+                role: `[RTR - LLC] ${document.getElementById('or-role').value.trim()}`,
+                skills: `Rate: ${document.getElementById('or-rate').value.trim()} (${document.getElementById('or-term').value}) | Vendor: ${document.getElementById('or-vendor').value.trim() || 'Self'}`,
+                visa: 'US/Canada RTR', term: document.getElementById('or-term').value,
+                location: document.getElementById('or-role').value.trim(),
+                idNum: docId, resume: 'RTR Issued by Owner', visaCopy: 'N/A', dlCopy: 'N/A',
+                callTime: 'Confirmed',
+                submittedAt: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+            };
+            await saveToGoogleSheets(rec);
+            e.target.reset();
+            showToast('Official RTR Issued!', `${docId} emailed to you & candidate.`);
+        });
+
+        document.getElementById('owner-issue-cert-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const name = document.getElementById('oc-name').value.trim();
+            const email = document.getElementById('oc-email').value.trim();
+            const track = document.getElementById('oc-track').value.trim();
+            const id = 'STCS-INT-' + Math.floor(1000 + Math.random() * 8999);
+            document.getElementById('cert-preview-name').textContent = name;
+            document.getElementById('cert-preview-track').textContent = track;
+            document.getElementById('cert-preview-id').textContent = id;
+            document.getElementById('certificate-print-area').classList.remove('hidden');
+            await saveToGoogleSheets({ id, name, phone: 'N/A', email, role: '[Certificate Released] Internship', skills: track, visa: 'Verified', term: 'Completed', location: 'Remote', idNum: id, resume: 'Released by Owner', visaCopy: 'N/A', dlCopy: 'N/A', callTime: 'N/A', submittedAt: new Date().toLocaleDateString() });
+            showToast('Certificate Released!', `${id} ready to print/save as PDF.`);
+        });
+
+        // ================= ALL 12 OPEN ROLES =================
         const DEFAULT_ROLES = [
             { id: 1, title: "Senior AI Developer (Agentic AI & Legacy Modernization)", country: "USA", flag: "🇺🇸", location: "Atlanta, GA (On-site)", mode: "On-site, 6+ Yrs Exp", category: "AI/GenAI", status: "Open", keywords: ["python","java","c#","genai","agentic","rag","lora","peft","cobol","aws"], summary: "Senior AI / GenAI expert building Agentic AI solutions for migration and legacy modernization." },
             { id: 2, title: "Cloud Integration Engineer (OpenStack / Kubernetes / GPU)", country: "India", flag: "🇮🇳", location: "Visakhapatnam / Remote, India", mode: "Offshore Contract (3 Mo)", category: "Cloud/Infra", status: "Open", keywords: ["openstack","kubernetes","k8s","gpu","nvidia","docker","terraform","linux"], summary: "Design, deploy, and operate GPU-accelerated cloud infrastructure across OpenStack and Kubernetes." },
@@ -757,13 +884,7 @@
             { id: 12, title: "ITAM Analyst (Hardware & Software Asset Management)", country: "India", flag: "🇮🇳", location: "Offshore, India", mode: "Offshore Contract", category: "Cloud/Infra", status: "Open", keywords: ["itam","asset management","hardware","software","inventory","excel","amdocs"], summary: "Offshore role managing Amdocs IT hardware, software, and contract asset lifecycle." }
         ];
         const COUNTRY_FLAGS = { USA:'🇺🇸', India:'🇮🇳', Canada:'🇨🇦', Americas:'🌎', UK:'🇬🇧', Europe:'🇪🇺', Australia:'🇦🇺', 'New Zealand':'🇳🇿' };
-        function loadRoles() {
-            try {
-                const r = localStorage.getItem('startcs_roles_v2');
-                if (!r) { localStorage.setItem('startcs_roles_v2', JSON.stringify(DEFAULT_ROLES)); return [...DEFAULT_ROLES]; }
-                return JSON.parse(r);
-            } catch { return [...DEFAULT_ROLES]; }
-        }
+        function loadRoles() { try { const r = localStorage.getItem('startcs_roles_v2'); if (!r) { localStorage.setItem('startcs_roles_v2', JSON.stringify(DEFAULT_ROLES)); return [...DEFAULT_ROLES]; } return JSON.parse(r); } catch { return [...DEFAULT_ROLES]; } }
         function saveRoles(list) { try { localStorage.setItem('startcs_roles_v2', JSON.stringify(list)); } catch {} renderRoles(); renderOwnerRolesTable(); }
         let activeCountry = 'All', activeCategory = 'All', currentCVText = '', currentCVFileName = '', cvFitScores = null;
 
@@ -795,10 +916,12 @@
                             ? `<button onclick="openApplyForRole(${r.id})" class="flex-1 py-2 rounded-xl bg-navy-900 hover:bg-brand-600 text-white text-xs font-semibold">Apply</button>`
                             : `<button disabled class="flex-1 py-2 rounded-xl bg-slate-200 text-slate-500 text-xs font-semibold cursor-not-allowed">${r.status === 'Hold' ? 'On Hold' : 'Closed'}</button>`
                         }
-                        <button type="button" onclick="openRTRModal('${r.title.replace(/'/g, '')} (${r.location.replace(/'/g, '')})')" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold shrink-0">RTR / Rate</button>
+                        <button type="button" onclick="openRTRModal('${r.title.replace(/'/g, '')} (${r.location.replace(/'/g, '')})')" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold shrink-0">Request RTR</button>
+                        <button type="button" onclick="toggleChatBox(true, 'Role & Pay Discussion')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0" title="Discuss Role / Pay"><i data-lucide="message-square" class="w-4 h-4"></i></button>
                     </div>
                 </div>`;
             }).join('') : `<div class="md:col-span-2 bg-white border rounded-2xl p-8 text-center text-sm text-slate-500">No roles match your search.</div>`;
+            lucide.createIcons();
         }
 
         function renderOwnerRolesTable() {
@@ -874,31 +997,29 @@
         window.refreshLiveRates = async () => { try { const d=await(await fetch('https://open.er-api.com/v6/latest/USD')).json(); if(d?.rates){Object.keys(rates).forEach(k=>{if(d.rates[k])rates[k]=d.rates[k];});calculateConversion();showToast('Rates Updated','Fetched latest reference rates.');} } catch { showToast('Offline Rates','Using built-in approximate rates.'); } };
         calculateConversion();
 
-        // ================= GOOGLE SHEETS ATS BACKEND (AUTO-EMAILS ON SAVE) =================
+        // ================= GOOGLE SHEETS ATS BACKEND =================
         let atsCache = [{ id:'STC-1042', name:'Kavya Sree Surabhi', phone:'+1 (404) 555-0182', email:'kavyasree1151@gmail.com', role:'Senior AI Developer', skills:'Python, LangGraph, RAG, AWS', visa:'H1B', term:'C2C', location:'Atlanta, GA', idNum:'DL-GA-****8812', resume:'Kavya_AI.pdf', visaCopy:'H1B_I797.pdf', dlCopy:'GA_DL.jpg', callTime:'10 AM - 2 PM EST', submittedAt:'Dec 26, 2026' }];
         async function saveToGoogleSheets(rec) { atsCache.unshift(rec); renderATSDashboard(); try { await fetch(GOOGLE_SHEET_WEBAPP_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(rec) }); return true; } catch { return false; } }
         window.syncATSFromSheets = async () => { const s=document.getElementById('ats-sync-status'); try { s.textContent='Syncing from Google Sheets...'; const d=await(await fetch(GOOGLE_SHEET_WEBAPP_URL)).json(); if(Array.isArray(d.records)){ atsCache=d.records; s.textContent=`Synced ${atsCache.length} live records.`; renderATSDashboard(); } } catch { s.textContent='Showing current session records.'; } };
         window.renderATSDashboard = () => {
-            const b=[{l:'Total',m:()=>true},{l:'Java',m:s=>s.includes('java')},{l:'.NET',m:s=>s.includes('.net')||s.includes('c#')},{l:'SF Admin',m:s=>s.includes('salesforce admin')},{l:'SF Dev',m:s=>s.includes('salesforce dev')||s.includes('apex')},{l:'AI / Py',m:s=>s.includes('ai')||s.includes('python')},{l:'RTR',m:s=>s.includes('rtr')},{l:'Visa',m:s=>s.includes('visa filing')}];
+            const b=[{l:'Total',m:()=>true},{l:'Java',m:s=>s.includes('java')},{l:'.NET',m:s=>s.includes('.net')||s.includes('c#')},{l:'RTR',m:s=>s.includes('rtr')},{l:'Chat',m:s=>s.includes('chat')},{l:'Cert Req',m:s=>s.includes('certificate')},{l:'Visa',m:s=>s.includes('visa filing')},{l:'AI / Py',m:s=>s.includes('ai')||s.includes('python')}];
             document.getElementById('ats-skill-counts').innerHTML=b.map(x=>`<button onclick="document.getElementById('ats-search-input').value='${x.l==='Total'?'':x.l}';renderATSTable()" class="bg-white border rounded-xl p-3 text-left"><div class="text-xl font-extrabold">${atsCache.filter(r=>x.m((r.skills+' '+r.role).toLowerCase())).length}</div><div class="text-[10px] text-slate-500 uppercase">${x.l}</div></button>`).join('');
             renderATSTable();
         };
-        window.renderATSTable = () => { const q=(document.getElementById('ats-search-input')?.value||'').toLowerCase(); document.getElementById('ats-table-body').innerHTML=atsCache.filter(r=>`${r.name} ${r.email} ${r.role} ${r.skills} ${r.visa} ${r.location} ${r.idNum||''}`.toLowerCase().includes(q)).map(r=>`<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold">${r.name}</td><td class="px-4 py-3">${r.phone}<br>${r.email}</td><td class="px-4 py-3"><strong>${r.role}</strong><div class="text-[11px] text-slate-500">${r.skills}</div></td><td class="px-4 py-3">${r.visa} • ${r.term}</td><td class="px-4 py-3">${r.location}</td><td class="px-4 py-3">${r.idNum||'N/A'}</td><td class="px-4 py-3 text-[11px]">CV: ${r.resume||'N/A'}<br>Visa: ${r.visaCopy||'N/A'}<br>DL: ${r.dlCopy||'N/A'}</td></tr>`).join(''); };
+        window.renderATSTable = () => { const q=(document.getElementById('ats-search-input')?.value||'').toLowerCase(); document.getElementById('ats-table-body').innerHTML=atsCache.filter(r=>`${r.name} ${r.email} ${r.role} ${r.skills} ${r.visa} ${r.location} ${r.idNum||''}`.toLowerCase().includes(q)).map(r=>`<tr class="hover:bg-slate-50"><td class="px-4 py-3 font-bold">${r.name}</td><td class="px-4 py-3">${r.phone}<br>${r.email}</td><td class="px-4 py-3"><strong>${r.role}</strong></td><td class="px-4 py-3">${r.visa} • ${r.term}</td><td class="px-4 py-3">${r.location}</td><td class="px-4 py-3">${r.idNum||'N/A'}</td><td class="px-4 py-3 text-[11px]">${r.skills||''}</td></tr>`).join(''); };
         window.exportATSToCSV = () => { const h=['id','name','phone','email','role','skills','visa','term','location','idNum','resume','visaCopy','dlCopy','callTime','submittedAt'], csv=[h.join(','),...atsCache.map(r=>h.map(k=>`"${String(r[k]||'').replace(/"/g,'""')}"`).join(','))].join('\n'), a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='StarTCS_ATS.csv'; a.click(); };
 
-        // ================= TICKERS, VISA, AUTH, TABS & MODALS =================
+        // ================= TICKERS (VISA & IT/AI ONLY), AUTH, TABS & MODALS =================
         const visaTickerUpdates = [{tag:"USA • H-1B",headline:"Weighted H-1B selection favors higher wages; updated I-129 fees from Sept 9, 2026",summary:"H-1B registration gives more weight to higher wage levels. Zero-fraud, compliant filing per USCIS guidelines.",idea:"StarTCS Idea: Target senior roles, H-4 EAD, GC EAD, USC, and STEM OPT talent.",actionLabel:"Request USA Visa Filing",action:"switchTab('visa')"},{tag:"UK • Skilled Worker",headline:"B2 English & £41,700 salary threshold apply in 2026",summary:"New UK Skilled Worker applicants require sponsor CoS and B2 English level.",idea:"StarTCS Idea: Prepare B2 English proof early for UK sponsorships.",actionLabel:"Request UK Visa Filing",action:"switchTab('visa')"}];
-        const techNewsData = [{tag:"Tech Hiring '26",headline:"165,118 tech layoffs through Dec 2026 while AI, GPU & GCC hiring grows",summary:"Restructuring shifted budgets toward AI, cloud, GPU manufacturing, and cybersecurity.",idea:"StarTCS Idea: Clients can hire displaced senior engineers fast on C2C/W2.",actionLabel:"View Open Roles",action:"switchTab('roles')"}];
-        const globalStocksData = [{tag:"Nikkei 225 (JP)",headline:"Leads global indices: +22.1% YTD",summary:"Strong Asia-Pacific equity momentum aligns with AI-infrastructure capex.",idea:"StarTCS Idea: Track global hiring demand across Telecom, Banking & GPU sectors.",actionLabel:"Open Pay & Payouts",action:"switchTab('payouts')"}];
+        const techNewsData = [{tag:"IT Hiring '26",headline:"165,118 tech layoffs through Dec 2026 while AI, GPU & GCC hiring grows",summary:"Restructuring shifted budgets toward AI, cloud, GPU manufacturing, and cybersecurity.",idea:"StarTCS Idea: Clients can hire displaced senior engineers fast on C2C/W2.",actionLabel:"View Open Roles",action:"switchTab('roles')"},{tag:"AI & GPU",headline:"Intel, Nvidia & Qualcomm boost semiconductor & AI infrastructure hiring",summary:"Demand for Kubernetes, Linux, GPU clusters, and Agentic AI engineers continues rising globally.",idea:"StarTCS Idea: Check your CV fit against our AI and Cloud roles.",actionLabel:"Check CV Fit",action:"switchTab('cv-checker')"}];
         function populateTicker(elId,items,cat,cls){const el=document.getElementById(elId),h=items.map((item,idx)=>`<button type="button" onclick="openTickerModal('${cat}',${idx})" class="px-5 whitespace-nowrap inline-flex items-center gap-1.5 hover:text-white hover:underline"><span class="px-1.5 py-0.5 rounded ${cls} font-bold text-[10px]">${item.tag}</span>${item.headline}</button>`).join('');el.innerHTML=h+h;}
         populateTicker('visa-news-track',visaTickerUpdates,'visa','bg-cyan-500/20 text-cyan-200');
         populateTicker('tech-news-track',techNewsData,'tech','bg-blue-500/20 text-blue-200');
-        populateTicker('stock-marquee-track',globalStocksData,'stock','bg-emerald-500/20 text-emerald-200');
-        window.openTickerModal=(cat,idx)=>{const item=(cat==='visa'?visaTickerUpdates:cat==='tech'?techNewsData:globalStocksData)[idx];if(!item)return;document.getElementById('ti-badge').textContent=item.tag;document.getElementById('ti-title').textContent=item.headline;document.getElementById('ti-body').innerHTML=`<p>${item.summary}</p><div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-navy-900"><strong>${item.idea}</strong></div><div class="flex justify-end gap-2"><button onclick="closeTickerModal()" class="px-4 py-2 rounded-xl border text-xs font-semibold">Close</button><button onclick="closeTickerModal();${item.action}" class="px-5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">${item.actionLabel}</button></div>`;document.getElementById('ticker-info-modal').classList.replace('hidden','flex');};
+        window.openTickerModal=(cat,idx)=>{const item=(cat==='visa'?visaTickerUpdates:techNewsData)[idx];if(!item)return;document.getElementById('ti-badge').textContent=item.tag;document.getElementById('ti-title').textContent=item.headline;document.getElementById('ti-body').innerHTML=`<p>${item.summary}</p><div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-navy-900"><strong>${item.idea}</strong></div><div class="flex justify-end gap-2"><button onclick="closeTickerModal()" class="px-4 py-2 rounded-xl border text-xs font-semibold">Close</button><button onclick="closeTickerModal();${item.action}" class="px-5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">${item.actionLabel}</button></div>`;document.getElementById('ticker-info-modal').classList.replace('hidden','flex');};
         window.closeTickerModal=()=>document.getElementById('ticker-info-modal').classList.replace('flex','hidden');
 
         let currentUser=null,pendingRoleId=null;
-        function updateAuthUI(){const isOwner=currentUser?.email.toLowerCase()===OWNER_EMAIL;document.getElementById('header-auth-label').textContent=currentUser?(isOwner?'Owner (ATS)':currentUser.name.split(' ')[0]):'Sign Up / Login';document.getElementById('header-logout-btn').classList.toggle('hidden',!currentUser);document.getElementById('owner-ats-tab-btn').classList.toggle('hidden',!isOwner);if(isOwner){renderOwnerRolesTable();syncATSFromSheets();}}
+        function updateAuthUI(){const isOwner=currentUser?.email.toLowerCase()===OWNER_EMAIL;document.getElementById('header-auth-label').textContent=currentUser?(isOwner?'Owner Dashboard':currentUser.name.split(' ')[0]):'Sign Up / Login';document.getElementById('header-logout-btn').classList.toggle('hidden',!currentUser);document.getElementById('owner-ats-tab-btn').classList.toggle('hidden',!isOwner);if(isOwner){renderOwnerRolesTable();syncATSFromSheets();}}
         window.openAuthModal=()=>document.getElementById('auth-modal').classList.replace('hidden','flex');
         window.closeAuthModal=()=>document.getElementById('auth-modal').classList.replace('flex','hidden');
         window.logoutUser=()=>{currentUser=null;updateAuthUI();switchTab('overview');};
@@ -917,7 +1038,13 @@
         document.getElementById('cancel-modal-btn').onclick=()=>document.getElementById('apply-modal').classList.replace('flex','hidden');
         document.getElementById('modal-form').addEventListener('submit',async e=>{e.preventDefault();const rec={id:'STC-'+Math.floor(4000+Math.random()*5900),name:document.getElementById('sub-name').value,phone:document.getElementById('sub-phone').value,email:document.getElementById('sub-email').value,role:document.getElementById('modal-role-title').textContent,skills:document.getElementById('sub-skills').value,visa:document.getElementById('sub-visa').value,term:document.getElementById('sub-term').value,location:document.getElementById('sub-location').value,idNum:document.getElementById('sub-idnum').value||'Not Provided',resume:document.getElementById('sub-resume').files?.[0]?.name||currentCVFileName||'Attach in Email',visaCopy:document.getElementById('sub-visacopy').files?.[0]?.name||'Attach in Email',dlCopy:document.getElementById('sub-dlcopy').files?.[0]?.name||'Attach in Email',callTime:document.getElementById('sub-calltime').value,submittedAt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};await saveToGoogleSheets(rec);document.getElementById('apply-modal').classList.replace('flex','hidden');showToast('Submitted!',`Saved (${rec.id}) to Google Sheets & auto-email triggered.`);e.target.reset();});
 
-        document.getElementById('internship-form').addEventListener('submit',async e=>{e.preventDefault();const n=document.getElementById('intern-name').value.trim(),id='STCS-INT-'+Math.floor(1000+Math.random()*8999);document.getElementById('cert-preview-name').textContent=n;document.getElementById('cert-preview-track').textContent=document.getElementById('intern-track').value;document.getElementById('cert-preview-id').textContent=id;await saveToGoogleSheets({id,name:n,phone:'N/A',email:document.getElementById('intern-email').value,role:'StarTCS Internship',skills:document.getElementById('intern-track').value,visa:'Student/Grad',term:'Internship',location:'Remote',idNum:id,resume:'N/A',visaCopy:'N/A',dlCopy:'N/A',callTime:'N/A',submittedAt:new Date().toLocaleDateString()});showToast('Certificate Released!',`${id} digitally signed by Katta Murali Krishna.`);});
+        document.getElementById('internship-form').addEventListener('submit',async e=>{
+            e.preventDefault();
+            const id='CERT-REQ-'+Math.floor(1000+Math.random()*8999);
+            await saveToGoogleSheets({id,name:document.getElementById('intern-name').value.trim(),phone:document.getElementById('intern-phone').value.trim(),email:document.getElementById('intern-email').value.trim(),role:'[Certificate Request] Internship',skills:`Track: ${document.getElementById('intern-track').value} | Notes: ${document.getElementById('intern-notes').value.trim()}`,visa:'Pending Review',term:'Internship',location:'Remote',idNum:id,resume:'N/A',visaCopy:'N/A',dlCopy:'N/A',callTime:'N/A',submittedAt:new Date().toLocaleDateString()});
+            e.target.reset();
+            showToast('Certificate Request Sent!',`Ref ${id} alerted to StarTCS management for verification.`);
+        });
         document.getElementById('contact-form').addEventListener('submit',async e=>{e.preventDefault();await saveToGoogleSheets({id:'MSG-'+Math.floor(1000+Math.random()*8999),name:document.getElementById('contact-name').value,phone:'N/A',email:document.getElementById('contact-email').value,role:'Contact Inquiry',skills:document.getElementById('contact-message').value,visa:'N/A',term:'Inquiry',location:'Online',idNum:'N/A',resume:'N/A',visaCopy:'N/A',dlCopy:'N/A',callTime:'N/A',submittedAt:new Date().toLocaleDateString()});showToast('Message Sent!','Saved & auto-email sent to kattamurali@startechiecs.org.');e.target.reset();});
 
         let toastTimer;
