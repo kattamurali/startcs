@@ -7,44 +7,56 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0b1120; color: #f8fafc; }
     .tab-btn.active { background: #2563eb; color: #fff; border-color: #3b82f6; }
-    .glass { background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(10px); border: 1px solid rgba(148, 163, 184, 0.2); }
+    .glass { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.22); }
     .ticker-wrap { overflow: hidden; white-space: nowrap; }
-    .ticker { display: inline-block; animation: marquee 28s linear infinite; }
+    .ticker { display: inline-block; animation: marquee 42s linear infinite; }
+    .ticker:hover { animation-play-state: paused; }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .ticker-item { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 2px 14px; border-right: 1px solid rgba(148,163,184,0.25); }
+    .ticker-item:hover { color: #93c5fd; text-decoration: underline; }
+    .status-open { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+    .status-paused { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .status-closed { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- TOP HEADER -->
-  <header class="sticky top-0 z-50 bg-slate-950/95 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+  <header class="sticky top-0 z-50 bg-slate-950/95 border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-xl">ST</div>
         <div>
           <h1 class="text-lg font-bold leading-tight">Star Techie Consulting</h1>
-          <p class="text-xs text-slate-400">Frisco, TX, USA & Global Operations • kattamurali@startechiecs.org</p>
+          <p class="text-xs text-slate-400">Frisco, TX, USA • kattamurali@startechiecs.org</p>
         </div>
       </div>
-      <nav class="flex flex-wrap gap-2">
-        <button onclick="showTab('staffing')" id="btn-staffing" class="tab-btn active px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">IT Staffing & VFX</button>
-        <button onclick="showTab('jobs')" id="btn-jobs" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">Open Roles & Apply</button>
-        <button onclick="showTab('rtr')" id="btn-rtr" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">Instant RTR & Rate</button>
-        <button onclick="showTab('realestate')" id="btn-realestate" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">Real Estate & Land</button>
+
+      <nav class="flex flex-wrap items-center gap-1.5">
+        <button onclick="showTab('staffing')" id="btn-staffing" class="tab-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">IT Staffing & VFX</button>
+        <button onclick="showTab('jobs')" id="btn-jobs" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">Open Roles</button>
+        <button onclick="showTab('rtr')" id="btn-rtr" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">Instant RTR & Rate</button>
+        <button onclick="showTab('realestate')" id="btn-realestate" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 hover:bg-slate-800 transition">Real Estate (USA & India)</button>
+        <button onclick="showTab('owner')" id="btn-owner" class="tab-btn hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-amber-500/60 bg-amber-600/20 text-amber-200 hover:bg-amber-600/30 transition"><i class="fa-solid fa-crown mr-1"></i>Owner Console</button>
       </nav>
-    </div>
-    <!-- LIVE TICKER -->
-    <div class="bg-blue-950/60 border-t border-blue-900/50 py-1.5 text-xs text-blue-200 ticker-wrap">
-      <div class="ticker">
-        <span class="mx-6">🚀 Global Hiring: IT, Banking, Manufacturing, Automotive, Medical Support, Architects & Movie VFX Teams</span>
-        <span class="mx-6">🎬 VFX Supply: Art Department On-Set Graphic Designers • Title & Motion Studios • VFX/3D Houses • Key-Art Agencies</span>
-        <span class="mx-6">🏡 Real Estate (USA & Canada): Individual Houses, Villas, Apartments & Farming Yards via Rakesh (Registered Realtor - USA)</span>
-        <span class="mx-6">🏗️ Huge Land & Development Projects (India & USA): Investors & Large Construction Companies Welcome</span>
-        <span class="mx-6">📩 All Alerts & Quotes: kattamurali@startechiecs.org</span>
-        <span class="mx-6">🚀 Global Hiring: IT, Banking, Manufacturing, Automotive, Medical Support, Architects & Movie VFX Teams</span>
-        <span class="mx-6">🎬 VFX Supply: Art Department On-Set Graphic Designers • Title & Motion Studios • VFX/3D Houses • Key-Art Agencies</span>
+
+      <div class="flex items-center gap-2">
+        <span id="user-badge" class="hidden text-xs text-emerald-300 bg-emerald-950/70 border border-emerald-700 px-2.5 py-1 rounded-full"></span>
+        <button onclick="openAuthModal('candidate')" id="btn-auth" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-600 transition">
+          <i class="fa-solid fa-user-plus mr-1"></i>Sign Up / Login
+        </button>
+        <button onclick="openAuthModal('owner')" id="btn-owner-login" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white transition">
+          <i class="fa-solid fa-shield-halved mr-1"></i>Owner Login
+        </button>
+        <button onclick="logout()" id="btn-logout" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-700 hover:bg-rose-600 text-white transition">Logout</button>
       </div>
+    </div>
+
+    <!-- INTERACTIVE GLOBAL MARKET & IT/AI/VISA TICKER (CLICKABLE POP-UPS) -->
+    <div class="bg-blue-950/80 border-t border-blue-900/60 py-1.5 text-xs text-blue-100 ticker-wrap">
+      <div class="ticker" id="market-ticker"></div>
     </div>
   </header>
 
@@ -55,7 +67,7 @@
       <div class="glass rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row gap-8 items-center">
         <div class="flex-1 space-y-4">
           <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
-            Global Workforce & Delivery Partner
+            Global Workforce & Delivery Partner • Frisco, TX, USA
           </span>
           <h2 class="text-3xl md:text-4xl font-bold leading-tight">IT Staffing, Delivery & Global Movie VFX Talent</h2>
           <p class="text-slate-300 leading-relaxed">
@@ -85,7 +97,7 @@
         <h3 class="text-xl font-bold mb-4"><i class="fa-solid fa-layer-group text-blue-400 mr-2"></i>Industries & Delivery Coverage</h3>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="glass rounded-xl p-4"><i class="fa-solid fa-laptop-code text-blue-400 text-xl mb-2"></i><h4 class="font-semibold">IT Firms & Architects</h4><p class="text-xs text-slate-400 mt-1">Cloud, SAP, Oracle, AI/GPU, Full-Stack, Solution & Enterprise Architects.</p></div>
-          <div class="glass rounded-xl p-4"><i class="fa-solid fa-building-columns text-emerald-400 text-xl mb-2"></i><h4 class="font-semibold">Banking & Finance</h4><p class="text-xs text-slate-400 mt-1">Core Banking, Compliance, Risk Analysts, Operations & Gold/Loan Specialists.</p></div>
+          <div class="glass rounded-xl p-4"><i class="fa-solid fa-building-columns text-emerald-400 text-xl mb-2"></i><h4 class="font-semibold">Banking & Finance</h4><p class="text-xs text-slate-400 mt-1">Core Banking, Compliance, Risk Analysts, Operations & Financial Specialists.</p></div>
           <div class="glass rounded-xl p-4"><i class="fa-solid fa-industry text-amber-400 text-xl mb-2"></i><h4 class="font-semibold">Manufacturing & Automotive</h4><p class="text-xs text-slate-400 mt-1">Embedded Engineers, Plant Operations, Supply Chain & Quality Leads.</p></div>
           <div class="glass rounded-xl p-4"><i class="fa-solid fa-notes-medical text-rose-400 text-xl mb-2"></i><h4 class="font-semibold">Medical Support & Non-IT</h4><p class="text-xs text-slate-400 mt-1">Healthcare Coordination, Medical Support Staff, Admin & Project Delivery.</p></div>
         </div>
@@ -101,29 +113,17 @@
           <span class="text-xs bg-purple-500/20 text-purple-200 px-3 py-1 rounded-full border border-purple-500/30 w-fit">Worldwide Coverage</span>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-          <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
-            <h4 class="font-bold text-white mb-1">On-Set Graphic Designers</h4>
-            <p class="text-xs text-slate-400">Art Department specialists delivering screen graphics, signage, props, and live on-set visual assets.</p>
-          </div>
-          <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
-            <h4 class="font-bold text-white mb-1">Main-on-End Title & Motion</h4>
-            <p class="text-xs text-slate-400">Motion studios & designers for opening sequences, title cards, end-crawl graphics, and broadcast design.</p>
-          </div>
-          <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
-            <h4 class="font-bold text-white mb-1">VFX & 3D Houses</h4>
-            <p class="text-xs text-slate-400">Compositors, FX Artists, Houdini/Maya/Nuke leads, Modeling, Lighting, Rigging, Roto & Matchmove teams.</p>
-          </div>
-          <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
-            <h4 class="font-bold text-white mb-1">Key-Art & Marketing Agencies</h4>
-            <p class="text-xs text-slate-400">Theatrical poster artists, retouchers, campaign designers, and global entertainment marketing talent.</p>
-          </div>
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><h4 class="font-bold text-white mb-1">On-Set Graphic Designers</h4><p class="text-xs text-slate-400">Art Department specialists delivering screen graphics, signage, props, and live on-set visual assets.</p></div>
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><h4 class="font-bold text-white mb-1">Main-on-End Title & Motion</h4><p class="text-xs text-slate-400">Motion studios & designers for opening sequences, title cards, end-crawl graphics, and broadcast design.</p></div>
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><h4 class="font-bold text-white mb-1">VFX & 3D Houses</h4><p class="text-xs text-slate-400">Compositors, FX Artists, Houdini/Maya/Nuke leads, Modeling, Lighting, Rigging, Roto & Matchmove teams.</p></div>
+          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800"><h4 class="font-bold text-white mb-1">Key-Art & Marketing Agencies</h4><p class="text-xs text-slate-400">Theatrical poster artists, retouchers, campaign designers, and global entertainment marketing talent.</p></div>
         </div>
       </div>
 
       <!-- CLIENT REQUIREMENT & BUDGET QUOTE FORM -->
       <div id="quote-box" class="glass rounded-2xl p-6">
         <h3 class="text-xl font-bold mb-1">Request Talent / Quote Your Budget</h3>
-        <p class="text-sm text-slate-400 mb-5">Anyone worldwide can submit their hiring requirement & budget. An instant email alert goes straight to <strong>kattamurali@startechiecs.org</strong>.</p>
+        <p class="text-sm text-slate-400 mb-5">Anyone worldwide can submit their hiring requirement & budget. Instant email alert to <strong>kattamurali@startechiecs.org</strong>.</p>
         <form onsubmit="submitFormWithAlert(event, 'Client Requirement & Budget Quote')" class="grid md:grid-cols-2 gap-4">
           <input required name="Company_Or_Studio" placeholder="Company / Studio / Producer Name" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
           <input required name="Contact_Email" type="email" placeholder="Your Work Email" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
@@ -144,10 +144,8 @@
           <input required name="Quoted_Budget" placeholder="Your Budget / Rate (e.g., $65/hr, €500/day, ₹18 LPA)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
           <textarea name="Requirement_Details" rows="3" placeholder="Share headcount, timeline, and key requirements..." class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm"></textarea>
           <div class="md:col-span-2 flex flex-wrap items-center gap-4">
-            <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-sm transition">
-              <i class="fa-solid fa-paper-plane mr-2"></i>Submit Quote to kattamurali@startechiecs.org
-            </button>
-            <span class="text-xs text-slate-400" id="status-Client Requirement & Budget Quote"></span>
+            <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-paper-plane mr-2"></i>Submit Quote to kattamurali@startechiecs.org</button>
+            <span class="text-xs text-slate-300" id="status-Client Requirement & Budget Quote"></span>
           </div>
         </form>
       </div>
@@ -155,10 +153,10 @@
 
     <!-- ==================== TAB 2: OPEN ROLES & APPLY ==================== -->
     <section id="tab-jobs" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="text-2xl font-bold">Open Roles & Instant Application</h2>
-          <p class="text-sm text-slate-400">Every application saves to this portal AND sends an immediate email alert to <strong>kattamurali@startechiecs.org</strong>.</p>
+          <p class="text-sm text-slate-400">Live status controlled by Star Techie Owner Console. Every application sends an email alert to <strong>kattamurali@startechiecs.org</strong>.</p>
         </div>
       </div>
 
@@ -167,7 +165,7 @@
       <!-- APPLICATION FORM -->
       <div id="apply-box" class="glass rounded-2xl p-6">
         <h3 class="text-xl font-bold mb-1">Apply for a Role</h3>
-        <p class="text-sm text-slate-400 mb-4">Selected Role: <span id="selected-role-label" class="text-blue-400 font-semibold">General / Select a job above</span></p>
+        <p class="text-sm text-slate-400 mb-4">Selected Role: <span id="selected-role-label" class="text-blue-400 font-semibold">General / Select an Open role above</span></p>
         <form onsubmit="submitFormWithAlert(event, 'Job Application Alert', true)" class="grid md:grid-cols-2 gap-4">
           <input required id="apply-role-input" name="Applied_Role" placeholder="Job Title Applying For" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
           <input required name="Candidate_Name" placeholder="Full Name" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
@@ -175,24 +173,13 @@
           <input required name="Phone_WhatsApp" placeholder="Phone / WhatsApp Number" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
           <input required name="Current_Location" placeholder="Current City & Country" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
           <input required name="Expected_Rate" placeholder="Expected Rate / CTC" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input name="Resume_Link" placeholder="Resume / Portfolio / LinkedIn URL (or paste summary below)" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+          <input name="Resume_Link" placeholder="Resume / Portfolio / LinkedIn URL" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
           <textarea name="Skills_Summary" rows="3" placeholder="Brief summary of experience, notice period, and key skills..." class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm"></textarea>
           <div class="md:col-span-2 flex flex-wrap items-center gap-4">
-            <button type="submit" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 rounded-lg font-semibold text-sm transition">
-              <i class="fa-solid fa-envelope-circle-check mr-2"></i>Submit Application & Send Email Alert
-            </button>
-            <span class="text-xs text-slate-400" id="status-Job Application Alert"></span>
+            <button type="submit" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-envelope-circle-check mr-2"></i>Submit Application & Send Email Alert</button>
+            <span class="text-xs text-slate-300" id="status-Job Application Alert"></span>
           </div>
         </form>
-      </div>
-
-      <!-- SAVED APPLICATIONS PREVIEW -->
-      <div class="glass rounded-2xl p-5">
-        <div class="flex items-center justify-between mb-3">
-          <h4 class="font-bold text-sm text-slate-200"><i class="fa-solid fa-database text-blue-400 mr-2"></i>Recent Portal Submissions (Local Log)</h4>
-          <button onclick="clearApps()" class="text-xs text-rose-400 hover:underline">Clear Local Log</button>
-        </div>
-        <div id="saved-apps" class="text-xs text-slate-400 space-y-2">No applications submitted in this browser yet.</div>
       </div>
     </section>
 
@@ -210,96 +197,110 @@
           <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs border border-emerald-500/30">Exclusive Representation</span>
         </div>
 
-        <form onsubmit="submitRTR(event)" class="grid md:grid-cols-2 gap-4">
-          <input required id="rtr-name" name="Candidate_Name" placeholder="Candidate Full Name" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required id="rtr-email" name="Candidate_Email" type="email" placeholder="Candidate Email" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required id="rtr-role" name="Position_Title" placeholder="Position / Role Title" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required id="rtr-client" name="Client_Location" placeholder="Client / Project Location" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required id="rtr-rate" name="Agreed_Rate" placeholder="Agreed Rate (e.g., $60/hr C2C / €500/day)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-          <input required id="rtr-auth" name="Work_Authorization" placeholder="Work Authorization / Visa Status" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
-
-          <div class="md:col-span-2 bg-slate-900/90 border border-slate-700 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
-            <strong>Right to Represent (RTR) Declaration:</strong><br />
-            I hereby grant <strong>Star Techie Consulting (Frisco, TX, USA)</strong>, represented by 
-            <strong>Katta Murali Krishna, Talent Acquisition Partner & Global Hiring Head</strong>, exclusive Right to Represent me for the above-mentioned position at the agreed rate. 
-            I confirm that I have not been submitted for this requisition by any other vendor or agency.
+        <form onsubmit="submitRTR(event)" class="space-y-5">
+          <div>
+            <h4 class="text-sm font-bold text-blue-300 mb-2"><i class="fa-solid fa-user mr-1"></i>Candidate & Role Details</h4>
+            <div class="grid md:grid-cols-2 gap-3">
+              <input required name="Candidate_Name" placeholder="Candidate Full Name" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+              <input required name="Candidate_Email" type="email" placeholder="Candidate Email" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+              <input required name="Position_Title" placeholder="Position / Role Title" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+              <input required name="Client_Location" placeholder="Client / Project Location" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+              <input required name="Agreed_Rate" placeholder="Agreed Rate (e.g., $60/hr C2C / €500/day)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+              <input required name="Work_Authorization" placeholder="Work Authorization / Visa Status" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+            </div>
           </div>
 
-          <div class="md:col-span-2 flex flex-wrap items-center gap-4">
-            <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-sm transition">
-              <i class="fa-solid fa-file-signature mr-2"></i>Confirm & Email RTR to kattamurali@startechiecs.org
-            </button>
-            <span class="text-xs text-slate-400" id="status-RTR & Rate Confirmation"></span>
+          <!-- EMPLOYER / VENDOR DETAILS SECTION -->
+          <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/80">
+            <h4 class="text-sm font-bold text-amber-300 mb-2"><i class="fa-solid fa-building mr-1"></i>Candidate Employer / Vendor Details (C2C / Direct)</h4>
+            <div class="grid md:grid-cols-2 gap-3">
+              <input required name="Employer_Company_Name" placeholder="Employer / Vendor Company Name (or Self/W2)" class="bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+              <input required name="Employer_Contact_Name" placeholder="Employer Contact Person / Signatory Name" class="bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+              <input required name="Employer_Email" type="email" placeholder="Employer / Vendor Official Email" class="bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+              <input required name="Employer_Phone" placeholder="Employer Phone Number" class="bg-slate-950 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+            <strong>Right to Represent (RTR) & Rate Confirmation Declaration:</strong><br />
+            I (and my authorized employer listed above) hereby grant <strong>Star Techie Consulting (Frisco, TX, USA)</strong>, represented by 
+            <strong>Katta Murali Krishna, Talent Acquisition Partner & Global Hiring Head</strong>, exclusive Right to Represent me for the above-mentioned position at the agreed rate. 
+            I confirm that my profile has not been submitted for this requisition by any other vendor or agency.
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-file-signature mr-2"></i>Confirm & Email RTR to kattamurali@startechiecs.org</button>
+            <span class="text-xs text-slate-300" id="status-RTR & Rate Confirmation"></span>
           </div>
         </form>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: REAL ESTATE & LAND ==================== -->
+    <!-- ==================== TAB 4: REAL ESTATE (USA & INDIA) ==================== -->
     <section id="tab-realestate" class="hidden space-y-8">
-      <!-- HERO BANNER -->
-      <div class="relative rounded-2xl overflow-hidden border border-slate-700">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Luxury Villa Real Estate" class="w-full h-64 object-cover brightness-50" />
-        <div class="absolute inset-0 flex flex-col justify-center p-6 md:p-10 bg-gradient-to-r from-slate-950/90 via-slate-950/60 to-transparent">
-          <span class="w-fit px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold mb-2">
-            USA • Canada • India Real Estate & Land Advisory
+      <!-- HIGH-VISIBILITY HERO -->
+      <div class="relative rounded-2xl overflow-hidden border-2 border-amber-500/40 shadow-2xl">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85" alt="Luxury Real Estate USA & India" class="w-full h-72 object-cover" />
+        <div class="absolute inset-0 flex flex-col justify-center p-6 md:p-10 bg-gradient-to-r from-slate-950/95 via-slate-950/70 to-transparent">
+          <span class="w-fit px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wide mb-2">
+            USA • Canada • India Real Estate & Bulk Land
           </span>
-          <h2 class="text-3xl md:text-4xl font-bold">Luxury Homes, Villas, Farming Yards & Large-Scale Land</h2>
-          <p class="text-slate-200 text-sm md:text-base mt-2 max-w-2xl">
-            Represented by <strong>Rakesh (Registered Realtor – USA)</strong>. Available houses & plots open to <strong>USA & Canada buyers</strong>, plus high-value <strong>Development Projects in India & USA</strong>.
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white">Luxury Homes, Villas, Farming Yards & Development Projects</h2>
+          <p class="text-slate-100 text-sm md:text-base mt-2 max-w-2xl">
+            Represented by <strong>Rakesh (Registered Realtor – USA)</strong>. Available houses & plots visible to <strong>USA & Canada buyers</strong>, plus high-value <strong>Development Projects & Huge Land in India & USA</strong>.
           </p>
         </div>
       </div>
 
-      <!-- RAKESH REALTOR CARD -->
-      <div class="glass rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 border-l-4 border-l-amber-500">
+      <!-- RAKESH REALTOR SPOTLIGHT -->
+      <div class="bg-gradient-to-r from-amber-950/80 to-slate-900 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 border border-amber-500/50">
         <div class="flex items-center gap-4">
-          <div class="w-16 h-16 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center text-2xl font-bold text-amber-300">R</div>
+          <div class="w-16 h-16 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-2xl font-extrabold">R</div>
           <div>
-            <h3 class="text-xl font-bold">Rakesh — Registered Realtor (USA)</h3>
-            <p class="text-sm text-slate-300">Specializing in <strong>Individual Houses, Villas, Apartments & Farming Yards</strong> for USA & Canada Clients.</p>
-            <p class="text-xs text-slate-400 mt-1">Direct Inquiries & Listings: <strong>kattamurali@startechiecs.org</strong></p>
+            <h3 class="text-xl font-bold text-amber-300">Rakesh — Registered Realtor (USA)</h3>
+            <p class="text-sm text-slate-100">Individual Houses • Luxury Villas • Apartments • Farming Yards</p>
+            <p class="text-xs text-amber-200/80 mt-1">Open to USA & Canada Buyers • Direct Contact: <strong>kattamurali@startechiecs.org</strong></p>
           </div>
         </div>
-        <button onclick="document.getElementById('re-inquiry').scrollIntoView({behavior:'smooth'})" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 rounded-lg font-semibold text-sm transition whitespace-nowrap">
+        <button onclick="document.getElementById('re-inquiry').scrollIntoView({behavior:'smooth'})" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg font-bold text-sm transition whitespace-nowrap">
           Inquire / Book Site Visit
         </button>
       </div>
 
-      <!-- AVAILABLE HOUSES & PLOTS (USA & CANADA BUYERS) -->
+      <!-- USA & CANADA PROPERTIES -->
       <div>
-        <h3 class="text-xl font-bold mb-4"><i class="fa-solid fa-house-chimney text-amber-400 mr-2"></i>Featured Properties (Open to USA & Canada Buyers)</h3>
+        <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-house-chimney text-amber-400 mr-2"></i>Featured USA & Canada Properties (Via Rakesh)</h3>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="glass rounded-2xl overflow-hidden flex flex-col">
-            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=700&q=80" alt="Individual House USA" class="h-44 w-full object-cover" />
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex flex-col shadow-lg">
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=85" alt="Individual House" class="h-48 w-full object-cover" />
             <div class="p-4 flex-1 flex flex-col">
-              <span class="text-[11px] font-semibold text-amber-300 uppercase">USA • Individual House</span>
-              <h4 class="font-bold text-base mt-1">Modern Single-Family Homes</h4>
-              <p class="text-xs text-slate-400 mt-1 flex-1">Spacious 3–5 BHK individual houses in prime residential neighborhoods ready for USA & Canada buyers.</p>
+              <span class="text-[11px] font-bold text-amber-400 uppercase">USA • Individual House</span>
+              <h4 class="font-bold text-base text-white mt-1">Single-Family Homes</h4>
+              <p class="text-xs text-slate-300 mt-1 flex-1">3–5 BHK modern independent homes in prime family neighborhoods ready for USA & Canada buyers.</p>
             </div>
           </div>
-          <div class="glass rounded-2xl overflow-hidden flex flex-col">
-            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=700&q=80" alt="Luxury Villa" class="h-44 w-full object-cover" />
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex flex-col shadow-lg">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=85" alt="Luxury Villa" class="h-48 w-full object-cover" />
             <div class="p-4 flex-1 flex flex-col">
-              <span class="text-[11px] font-semibold text-amber-300 uppercase">USA • Luxury Villa</span>
-              <h4 class="font-bold text-base mt-1">Gated Community Villas</h4>
-              <p class="text-xs text-slate-400 mt-1 flex-1">Architectural villas with private yards, pools, and high long-term appreciation potential.</p>
+              <span class="text-[11px] font-bold text-amber-400 uppercase">USA • Luxury Villa</span>
+              <h4 class="font-bold text-base text-white mt-1">Gated Community Villas</h4>
+              <p class="text-xs text-slate-300 mt-1 flex-1">Signature villas with private yards, pools, and strong long-term appreciation potential.</p>
             </div>
           </div>
-          <div class="glass rounded-2xl overflow-hidden flex flex-col">
-            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80" alt="Apartments" class="h-44 w-full object-cover" />
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex flex-col shadow-lg">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=85" alt="Apartments" class="h-48 w-full object-cover" />
             <div class="p-4 flex-1 flex flex-col">
-              <span class="text-[11px] font-semibold text-amber-300 uppercase">USA & Canada • Apartments</span>
-              <h4 class="font-bold text-base mt-1">Premium Apartments & Condos</h4>
-              <p class="text-xs text-slate-400 mt-1 flex-1">Turnkey investment condos and family apartments close to tech corridors and transit hubs.</p>
+              <span class="text-[11px] font-bold text-amber-400 uppercase">USA & Canada • Apartments</span>
+              <h4 class="font-bold text-base text-white mt-1">Premium Condos & Flats</h4>
+              <p class="text-xs text-slate-300 mt-1 flex-1">Turnkey investment apartments near tech hubs, universities, and transit corridors.</p>
             </div>
           </div>
-          <div class="glass rounded-2xl overflow-hidden flex flex-col">
-            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80" alt="Farming Yards" class="h-44 w-full object-cover" />
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden flex flex-col shadow-lg">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=85" alt="Farming Yards" class="h-48 w-full object-cover" />
             <div class="p-4 flex-1 flex flex-col">
-              <span class="text-[11px] font-semibold text-emerald-300 uppercase">USA • Farming Yards & Acreage</span>
-              <h4 class="font-bold text-base mt-1">Farming Yards & Land Plots</h4>
-              <p class="text-xs text-slate-400 mt-1 flex-1">Fertile farming yards, ranch tracts, and buildable plots available for personal or commercial use.</p>
+              <span class="text-[11px] font-bold text-emerald-400 uppercase">USA • Farming Yards</span>
+              <h4 class="font-bold text-base text-white mt-1">Farming Yards & Plots</h4>
+              <p class="text-xs text-slate-300 mt-1 flex-1">Expansive agricultural land, ranch tracts, and buildable plots for personal or commercial use.</p>
             </div>
           </div>
         </div>
@@ -307,33 +308,33 @@
 
       <!-- DEVELOPMENT PROJECTS: INDIA & USA -->
       <div>
-        <h3 class="text-xl font-bold mb-4"><i class="fa-solid fa-city text-blue-400 mr-2"></i>Development Projects & Bulk Land (India & USA)</h3>
+        <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-city text-blue-400 mr-2"></i>Development Projects & Huge Land (India & USA)</h3>
         <div class="grid md:grid-cols-2 gap-5">
-          <div class="glass rounded-2xl overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="Commercial Development" class="h-48 w-full object-cover" />
+          <div class="bg-slate-900 border border-blue-500/40 rounded-2xl overflow-hidden shadow-lg">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="India & USA Development" class="h-52 w-full object-cover" />
             <div class="p-5">
-              <h4 class="font-bold text-lg">India & USA Joint Development Projects</h4>
-              <p class="text-sm text-slate-300 mt-2">
-                Open for investors seeking structured returns across residential, commercial, and industrial development corridors in <strong>India & USA</strong>.
+              <h4 class="font-bold text-lg text-blue-300">India & USA Investment Projects</h4>
+              <p class="text-sm text-slate-200 mt-2">
+                Open for investors looking to participate in residential, commercial, and industrial development corridors across <strong>India & USA</strong>.
               </p>
             </div>
           </div>
-          <div class="glass rounded-2xl overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80" alt="Bulk Land Acquisition" class="h-48 w-full object-cover" />
+          <div class="bg-slate-900 border border-amber-500/40 rounded-2xl overflow-hidden shadow-lg">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=85" alt="Bulk Land Acquisition" class="h-52 w-full object-cover" />
             <div class="p-5">
-              <h4 class="font-bold text-lg">Huge Land for Construction & Business Expansion</h4>
-              <p class="text-sm text-slate-300 mt-2">
-                Big construction companies and enterprises looking for <strong>huge land parcels</strong> for future business expansion—reach out directly with your <strong>plan, preferred location, and budget</strong> for an open discussion.
+              <h4 class="font-bold text-lg text-amber-300">Huge Land for Big Construction Companies</h4>
+              <p class="text-sm text-slate-200 mt-2">
+                Construction companies & enterprises seeking <strong>huge land parcels</strong> for future business expansion—reach out immediately with your <strong>plan, preferred location, and budget</strong>.
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- INVESTOR / CONSTRUCTION COMPANY / BUYER INQUIRY FORM -->
+      <!-- INQUIRY FORM -->
       <div id="re-inquiry" class="glass rounded-2xl p-6">
         <h3 class="text-xl font-bold mb-1">Investor, Buyer & Bulk Land Acquisition Inquiry</h3>
-        <p class="text-sm text-slate-400 mb-5">Interested in USA/Canada homes via Rakesh, investing in our India/USA projects, or acquiring huge land? Share your plan, location & budget below.</p>
+        <p class="text-sm text-slate-400 mb-5">Share your plan, location & budget—instant email alert goes to <strong>kattamurali@startechiecs.org</strong>.</p>
         <form onsubmit="submitFormWithAlert(event, 'Real Estate & Land Inquiry')" class="grid md:grid-cols-2 gap-4">
           <input required name="Name_Or_Company" placeholder="Full Name / Construction Company / Investor Group" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
           <input required name="Email" type="email" placeholder="Your Email Address" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
@@ -349,16 +350,87 @@
           <input name="Phone_WhatsApp" placeholder="Phone / WhatsApp Number" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
           <textarea required name="Project_Plan" rows="3" placeholder="Share your project plan, land size required, or property preferences..." class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm"></textarea>
           <div class="md:col-span-2 flex flex-wrap items-center gap-4">
-            <button type="submit" class="px-6 py-2.5 bg-amber-600 hover:bg-amber-500 rounded-lg font-semibold text-sm transition">
-              <i class="fa-solid fa-paper-plane mr-2"></i>Send Plan & Budget to kattamurali@startechiecs.org
-            </button>
-            <span class="text-xs text-slate-400" id="status-Real Estate & Land Inquiry"></span>
+            <button type="submit" class="px-6 py-2.5 bg-amber-600 hover:bg-amber-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-paper-plane mr-2"></i>Send Plan & Budget to kattamurali@startechiecs.org</button>
+            <span class="text-xs text-slate-300" id="status-Real Estate & Land Inquiry"></span>
           </div>
         </form>
       </div>
     </section>
 
+    <!-- ==================== TAB 5: OWNER CONSOLE (PROTECTED) ==================== -->
+    <section id="tab-owner" class="hidden space-y-6">
+      <div class="glass rounded-2xl p-6 border-l-4 border-l-amber-500">
+        <h2 class="text-2xl font-bold text-amber-300"><i class="fa-solid fa-crown mr-2"></i>Owner Job Publishing & Control Console</h2>
+        <p class="text-sm text-slate-300">Logged in as <strong>kattamurali@startechiecs.org</strong>. Publish new roles and toggle any role between <strong>Open</strong>, <strong>Paused</strong>, or <strong>Closed</strong>.</p>
+      </div>
+
+      <!-- PUBLISH NEW JOB -->
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-bold mb-3">Publish a New Role to Website</h3>
+        <form onsubmit="ownerAddJob(event)" class="grid md:grid-cols-2 gap-3">
+          <input required id="new-job-title" placeholder="Job Title (e.g., Senior AI Engineer)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+          <input required id="new-job-loc" placeholder="Location (e.g., Remote USA / Pan India)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+          <input required id="new-job-rate" placeholder="Rate / Salary (e.g., $75/hr C2C / €500/day)" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+          <select id="new-job-type" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm">
+            <option>Contract</option><option>Full-Time</option><option>C2C / C2H</option><option>Full-Time / Contract</option>
+          </select>
+          <select id="new-job-status" class="bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm">
+            <option value="Open">Status: Open</option><option value="Paused">Status: Paused</option><option value="Closed">Status: Closed</option>
+          </select>
+          <button type="submit" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 rounded-lg font-semibold text-sm transition"><i class="fa-solid fa-plus mr-1"></i>Publish Role Live</button>
+        </form>
+      </div>
+
+      <!-- MANAGE EXISTING JOBS -->
+      <div class="glass rounded-2xl p-6">
+        <h3 class="text-lg font-bold mb-3">Manage Published Roles (Open / Pause / Close)</h3>
+        <div id="owner-jobs-list" class="space-y-3"></div>
+      </div>
+
+      <!-- SAVED APPLICATIONS -->
+      <div class="glass rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold"><i class="fa-solid fa-users text-blue-400 mr-2"></i>Submitted Candidate Applications</h3>
+          <button onclick="clearApps()" class="text-xs text-rose-400 hover:underline">Clear Local Log</button>
+        </div>
+        <div id="saved-apps" class="text-xs text-slate-300 space-y-2"></div>
+      </div>
+    </section>
+
   </main>
+
+  <!-- NEWS POP-UP MODAL -->
+  <div id="news-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-lg w-full p-6 space-y-3 border border-blue-500/40">
+      <div class="flex items-center justify-between">
+        <span id="news-modal-cat" class="text-xs font-bold uppercase px-2.5 py-0.5 rounded bg-blue-600/30 text-blue-300"></span>
+        <button onclick="document.getElementById('news-modal').classList.add('hidden')" class="text-slate-400 hover:text-white text-lg">&times;</button>
+      </div>
+      <h3 id="news-modal-title" class="text-xl font-bold text-white"></h3>
+      <p id="news-modal-body" class="text-sm text-slate-300 leading-relaxed"></p>
+      <p id="news-modal-date" class="text-xs text-slate-500"></p>
+      <button onclick="document.getElementById('news-modal').classList.add('hidden')" class="mt-2 px-4 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-semibold">Close</button>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (CANDIDATE SIGN UP/LOGIN & OWNER LOGIN) -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-md w-full p-6 space-y-4 border border-slate-600">
+      <div class="flex items-center justify-between">
+        <h3 id="auth-title" class="text-lg font-bold">Account Login</h3>
+        <button onclick="document.getElementById('auth-modal').classList.add('hidden')" class="text-slate-400 hover:text-white text-lg">&times;</button>
+      </div>
+      <form onsubmit="handleAuth(event)" class="space-y-3">
+        <input id="auth-name" placeholder="Full Name (for Sign Up)" class="hidden w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+        <input required id="auth-email" type="email" placeholder="Email Address" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+        <input required id="auth-pass" type="password" placeholder="Password" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm" />
+        <p id="auth-hint" class="text-xs text-slate-400"></p>
+        <p id="auth-err" class="text-xs text-rose-400"></p>
+        <button type="submit" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold text-sm transition">Continue</button>
+      </form>
+      <div id="auth-switch" class="text-xs text-center text-slate-400"></div>
+    </div>
+  </div>
 
   <footer class="bg-slate-950 border-t border-slate-800 py-5 text-center text-xs text-slate-400">
     © 2026 <strong>Star Techie Consulting</strong> • Frisco, TX, USA • Katta Murali Krishna (Talent Acquisition Partner & Global Hiring Head) • Real Estate Partner: Rakesh (Registered Realtor – USA) • <a href="mailto:kattamurali@startechiecs.org" class="text-blue-400 hover:underline">kattamurali@startechiecs.org</a>
@@ -366,42 +438,191 @@
 
   <script>
     const TARGET_EMAIL = 'kattamurali@startechiecs.org';
+    const OWNER_PASS = 'StarTCS@2026';
 
-    const OPEN_JOBS = [
-      { title: 'SAP SuccessFactors Succession & Development Lead', loc: 'Germany / Poland / Romania / Czech / NL / Sweden', rate: '€450–€550/day', type: 'Contract' },
-      { title: 'SAP Vistex Functional Consultant / Lead (LTM)', loc: 'Pan India (Hybrid)', rate: 'Competitive', type: 'Full-Time / Contract' },
-      { title: 'Senior Movie VFX Compositor / 3D Artist', loc: 'Worldwide / Remote & Studio', rate: 'Project Budget', type: 'Contract' },
-      { title: 'On-Set Graphic Designer (Art Department)', loc: 'USA / Canada / UK / Global', rate: 'Project Budget', type: 'Contract' }
+    const MARKET_NEWS = [
+      { cat: 'AI & IT', title: 'Big Tech AI Infrastructure Spend Approaches $750B in 2026', body: 'US tech giants continued heavy AI infrastructure spending in 2026 even as Wall Street scrutinized data-center costs and ROI heading into 2027.', date: 'Dec 2026 Update' },
+      { cat: 'USA Stocks', title: 'S&P 500 & Nasdaq Steady Amid AI Valuation Debate', body: 'Broadcom, AMD, and Intel saw modest gains while investors weighed proposed US chip export curbs to China and tighter Federal Reserve rate expectations.', date: 'Dec 2026 Update' },
+      { cat: 'Commodities', title: 'Brent Crude Near $90/bbl; Gold Pressured by Stronger USD', body: 'Brent futures traded around $90.15/bbl and US crude near $79.89/bbl while spot gold eased on a firmer US dollar and shifting global risk sentiment.', date: 'Dec 2026 Update' },
+      { cat: 'Visa & Hiring', title: 'Global IT & Visa Filing Focus: Skills-First Staffing in 2027', body: 'US and European enterprises continue prioritizing specialized SAP, Cloud, AI/GPU, and VFX contractors with clear work authorization and rapid onboarding.', date: 'Dec 2026 Update' },
+      { cat: 'Trading News', title: 'Biotech & Semiconductors Lead 2026 Large-Cap Movers', body: 'Personalized medicine and memory-chip makers drove major 2026 equity swings alongside active year-end trading across US, European, and Asian desks.', date: 'Dec 2026 Update' }
     ];
 
+    const DEFAULT_JOBS = [
+      { id: 1, title: 'SAP SuccessFactors Succession & Development Lead', loc: 'Germany / Poland / Romania / Czech / NL / Sweden', rate: '€450–€550/day', type: 'Contract', status: 'Open' },
+      { id: 2, title: 'SAP Vistex Functional Consultant / Lead (LTM)', loc: 'Pan India (Hybrid)', rate: 'Competitive', type: 'Full-Time / Contract', status: 'Open' },
+      { id: 3, title: 'Senior Movie VFX Compositor / 3D Artist', loc: 'Worldwide / Remote & Studio', rate: 'Project Budget', type: 'Contract', status: 'Open' },
+      { id: 4, title: 'On-Set Graphic Designer (Art Department)', loc: 'USA / Canada / UK / Global', rate: 'Project Budget', type: 'Contract', status: 'Open' }
+    ];
+
+    let jobs = JSON.parse(localStorage.getItem('startechie_jobs') || 'null') || DEFAULT_JOBS;
+    let authMode = 'candidate';
+
+    function renderTicker() {
+      const html = [...MARKET_NEWS, ...MARKET_NEWS].map((n, i) => {
+        const idx = i % MARKET_NEWS.length;
+        return `<span class="ticker-item" onclick="openNews(${idx})"><strong class="text-amber-300">[${n.cat}]</strong> ${n.title}</span>`;
+      }).join('');
+      document.getElementById('market-ticker').innerHTML = html;
+    }
+
+    function openNews(idx) {
+      const n = MARKET_NEWS[idx];
+      document.getElementById('news-modal-cat').textContent = n.cat;
+      document.getElementById('news-modal-title').textContent = n.title;
+      document.getElementById('news-modal-body').textContent = n.body;
+      document.getElementById('news-modal-date').textContent = n.date;
+      document.getElementById('news-modal').classList.remove('hidden');
+    }
+
     function showTab(id) {
-      ['staffing', 'jobs', 'rtr', 'realestate'].forEach(t => {
+      if (id === 'owner' && sessionStorage.getItem('st_role') !== 'owner') {
+        openAuthModal('owner'); return;
+      }
+      ['staffing', 'jobs', 'rtr', 'realestate', 'owner'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== id);
         document.getElementById('btn-' + t).classList.toggle('active', t === id);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function saveJobs() { localStorage.setItem('startechie_jobs', JSON.stringify(jobs)); renderJobs(); renderOwnerJobs(); }
+
     function renderJobs() {
       const box = document.getElementById('jobs-list');
-      box.innerHTML = OPEN_JOBS.map(j => `
-        <div class="glass rounded-xl p-5 flex flex-col justify-between gap-3">
+      box.innerHTML = jobs.map(j => {
+        const sc = j.status === 'Open' ? 'status-open' : j.status === 'Paused' ? 'status-paused' : 'status-closed';
+        const btn = j.status === 'Open'
+          ? `<button onclick="selectJob('${j.title.replace(/'/g, "\\'")}')" class="w-fit px-4 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-semibold transition">Apply Now</button>`
+          : `<span class="text-xs text-slate-500 italic">Currently ${j.status}</span>`;
+        return `
+          <div class="glass rounded-xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">${j.type}</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${sc}">${j.status}</span>
+              </div>
+              <h4 class="font-bold text-base mt-2">${j.title}</h4>
+              <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot mr-1"></i>${j.loc} • <i class="fa-solid fa-coins ml-2 mr-1"></i>${j.rate}</p>
+            </div>
+            ${btn}
+          </div>`;
+      }).join('');
+    }
+
+    function renderOwnerJobs() {
+      const el = document.getElementById('owner-jobs-list');
+      el.innerHTML = jobs.map(j => `
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">${j.type}</span>
-            <h4 class="font-bold text-base mt-2">${j.title}</h4>
-            <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-location-dot mr-1"></i>${j.loc} • <i class="fa-solid fa-coins ml-2 mr-1"></i>${j.rate}</p>
+            <h4 class="font-bold text-sm text-white">${j.title}</h4>
+            <p class="text-xs text-slate-400">${j.loc} • ${j.rate} • ${j.type}</p>
           </div>
-          <button onclick="selectJob('${j.title.replace(/'/g, "\\'")}')" class="w-fit px-4 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs font-semibold transition">
-            Apply Now
-          </button>
-        </div>
-      `).join('');
+          <div class="flex items-center gap-2">
+            <select onchange="updateJobStatus(${j.id}, this.value)" class="bg-slate-950 border border-slate-600 rounded-lg px-2.5 py-1 text-xs font-semibold">
+              <option value="Open" ${j.status==='Open'?'selected':''}>Open</option>
+              <option value="Paused" ${j.status==='Paused'?'selected':''}>Paused</option>
+              <option value="Closed" ${j.status==='Closed'?'selected':''}>Closed</option>
+            </select>
+            <button onclick="deleteJob(${j.id})" class="px-2.5 py-1 bg-rose-700/70 hover:bg-rose-600 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>`).join('');
+    }
+
+    function ownerAddJob(e) {
+      e.preventDefault();
+      jobs.unshift({
+        id: Date.now(),
+        title: document.getElementById('new-job-title').value,
+        loc: document.getElementById('new-job-loc').value,
+        rate: document.getElementById('new-job-rate').value,
+        type: document.getElementById('new-job-type').value,
+        status: document.getElementById('new-job-status').value
+      });
+      e.target.reset();
+      saveJobs();
+    }
+
+    function updateJobStatus(id, status) {
+      const j = jobs.find(x => x.id === id);
+      if (j) { j.status = status; saveJobs(); }
+    }
+
+    function deleteJob(id) {
+      jobs = jobs.filter(x => x.id !== id);
+      saveJobs();
     }
 
     function selectJob(title) {
       document.getElementById('selected-role-label').textContent = title;
       document.getElementById('apply-role-input').value = title;
       document.getElementById('apply-box').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openAuthModal(mode) {
+      authMode = mode;
+      document.getElementById('auth-err').textContent = '';
+      document.getElementById('auth-modal').classList.remove('hidden');
+      const nameEl = document.getElementById('auth-name');
+      const switchEl = document.getElementById('auth-switch');
+      if (mode === 'owner') {
+        document.getElementById('auth-title').textContent = 'Owner Site Login';
+        nameEl.classList.add('hidden');
+        document.getElementById('auth-email').value = TARGET_EMAIL;
+        document.getElementById('auth-hint').textContent = 'Authorized Owner: ' + TARGET_EMAIL;
+        switchEl.innerHTML = '';
+      } else if (mode === 'signup') {
+        document.getElementById('auth-title').textContent = 'Candidate Sign Up';
+        nameEl.classList.remove('hidden');
+        document.getElementById('auth-email').value = '';
+        document.getElementById('auth-hint').textContent = 'Create a free candidate account.';
+        switchEl.innerHTML = `Already registered? <button onclick="openAuthModal('candidate')" class="text-blue-400 underline">Login</button>`;
+      } else {
+        document.getElementById('auth-title').textContent = 'Candidate Login';
+        nameEl.classList.add('hidden');
+        document.getElementById('auth-email').value = '';
+        document.getElementById('auth-hint').textContent = '';
+        switchEl.innerHTML = `New candidate? <button onclick="openAuthModal('signup')" class="text-blue-400 underline">Sign Up Free</button>`;
+      }
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const pass = document.getElementById('auth-pass').value;
+      const err = document.getElementById('auth-err');
+      if (authMode === 'owner') {
+        if (email === TARGET_EMAIL && pass === OWNER_PASS) {
+          sessionStorage.setItem('st_role', 'owner');
+          sessionStorage.setItem('st_user', 'Owner (Murali)');
+          updateAuthUI();
+          document.getElementById('auth-modal').classList.add('hidden');
+          showTab('owner');
+        } else { err.textContent = 'Invalid owner credentials.'; }
+      } else {
+        const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
+        sessionStorage.setItem('st_role', 'candidate');
+        sessionStorage.setItem('st_user', name);
+        updateAuthUI();
+        document.getElementById('auth-modal').classList.add('hidden');
+      }
+    }
+
+    function updateAuthUI() {
+      const role = sessionStorage.getItem('st_role');
+      const user = sessionStorage.getItem('st_user');
+      document.getElementById('btn-owner').classList.toggle('hidden', role !== 'owner');
+      document.getElementById('btn-auth').classList.toggle('hidden', !!role);
+      document.getElementById('btn-owner-login').classList.toggle('hidden', !!role);
+      document.getElementById('btn-logout').classList.toggle('hidden', !role);
+      const badge = document.getElementById('user-badge');
+      if (user) { badge.textContent = user; badge.classList.remove('hidden'); } else { badge.classList.add('hidden'); }
+    }
+
+    function logout() {
+      sessionStorage.clear();
+      updateAuthUI();
+      showTab('staffing');
     }
 
     function saveAppLocal(entry) {
@@ -414,19 +635,16 @@
     function renderSavedApps() {
       const list = JSON.parse(localStorage.getItem('startechie_apps') || '[]');
       const el = document.getElementById('saved-apps');
+      if (!el) return;
       if (!list.length) { el.innerHTML = 'No applications submitted in this browser yet.'; return; }
       el.innerHTML = list.map(a => `
         <div class="bg-slate-900/80 border border-slate-800 rounded-lg p-3 flex flex-wrap justify-between gap-2">
-          <div><strong class="text-white">${a.Candidate_Name}</strong> applied for <span class="text-blue-400">${a.Applied_Role}</span> (${a.Candidate_Email} • ${a.Phone_WhatsApp})</div>
+          <div><strong class="text-white">${a.Candidate_Name}</strong> → <span class="text-blue-400">${a.Applied_Role}</span> (${a.Candidate_Email} • ${a.Phone_WhatsApp})</div>
           <span class="text-slate-500">${a.time}</span>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
-    function clearApps() {
-      localStorage.removeItem('startechie_apps');
-      renderSavedApps();
-    }
+    function clearApps() { localStorage.removeItem('startechie_apps'); renderSavedApps(); }
 
     async function submitFormWithAlert(event, formType, saveToLocal = false) {
       event.preventDefault();
@@ -437,6 +655,8 @@
       data._template = 'table';
 
       if (saveToLocal) saveAppLocal(data);
+      const mailBody = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k,v]) => `${k.replace(/_/g,' ')}: ${v}`).join('\n');
+      const mailtoLink = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(mailBody)}`;
       statusEl.textContent = 'Sending email alert...';
 
       try {
@@ -446,29 +666,31 @@
           body: JSON.stringify(data)
         });
         if (res.ok) {
-          statusEl.textContent = '✅ Sent! Email alert delivered to ' + TARGET_EMAIL;
-          statusEl.className = 'text-xs text-emerald-400';
+          statusEl.innerHTML = `✅ Alert sent to ${TARGET_EMAIL}! <a class="underline text-blue-300 ml-2" href="${mailtoLink}">Also open in Email App</a>`;
           form.reset();
-        } else {
-          throw new Error('FormSubmit response not ok');
-        }
+        } else { throw new Error('not ok'); }
       } catch (err) {
-        statusEl.innerHTML = `⚠️ Saved locally. <a class="underline text-blue-400" href="mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(JSON.stringify(data, null, 2))}">Click here to send via Email App</a>`;
+        statusEl.innerHTML = `⚠️ Saved. <a class="underline text-amber-300" href="${mailtoLink}">Click here to send immediately via your Email App</a>`;
       }
     }
 
     function submitRTR(event) {
       const form = event.target;
-      const extra = document.createElement('input');
-      extra.type = 'hidden';
-      extra.name = 'Authorized_Representative';
-      extra.value = 'Katta Murali Krishna, Talent Acquisition Partner & Global Hiring Head, Star Techie Consulting, Frisco, TX, USA';
-      form.appendChild(extra);
+      if (!form.querySelector('input[name="Authorized_Representative"]')) {
+        const extra = document.createElement('input');
+        extra.type = 'hidden';
+        extra.name = 'Authorized_Representative';
+        extra.value = 'Katta Murali Krishna, Talent Acquisition Partner & Global Hiring Head, Star Techie Consulting, Frisco, TX, USA';
+        form.appendChild(extra);
+      }
       submitFormWithAlert(event, 'RTR & Rate Confirmation', false);
     }
 
+    renderTicker();
     renderJobs();
+    renderOwnerJobs();
     renderSavedApps();
+    updateAuthUI();
   </script>
 </body>
 </html>
