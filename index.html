@@ -39,7 +39,6 @@
                 linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
         }
-        .dropzone-active { border-color: #2563EB !important; background-color: rgba(37, 99, 235, 0.06) !important; }
         .tab-panel { display: none; animation: fadeIn 0.25s ease; }
         .tab-panel.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -101,7 +100,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-auto">
                 <nav class="flex items-center gap-1 py-2 min-w-max" id="main-tabs">
                     <button data-tab="overview" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-brand-600 text-white inline-flex items-center gap-1.5"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Overview</button>
-                    <button data-tab="roles" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Open Roles (12)</button>
+                    <button data-tab="roles" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Open Roles</button>
                     <button data-tab="visa" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-cyan-300 hover:text-white hover:bg-cyan-500/20 border border-cyan-400/30 inline-flex items-center gap-1.5"><i data-lucide="plane" class="w-3.5 h-3.5"></i> Visa &amp; E-Visa Filing</button>
                     <button data-tab="cv-checker" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="scan-search" class="w-3.5 h-3.5"></i> CV Fit Checker</button>
                     <button data-tab="internship" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center gap-1.5"><i data-lucide="award" class="w-3.5 h-3.5 text-cyan-300"></i> Internship with StarTCS</button>
@@ -193,7 +192,7 @@
                     <button onclick="switchTab('roles')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-brand-500/50 hover:shadow-lg transition-all group">
                         <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-600 flex items-center justify-center mb-4"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
                         <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-brand-600">Open Roles &amp; Full JDs</h3>
-                        <p class="text-sm text-slate-600 mb-3">12 active positions with complete USA submission (Visa Copy, DL/ID Copy, W2/C2C/C2H).</p>
+                        <p class="text-sm text-slate-600 mb-3">Active positions with complete USA submission (Visa Copy, DL/ID Copy, W2/C2C/C2H).</p>
                         <span class="text-xs font-semibold text-brand-600">Open Roles &rarr;</span>
                     </button>
                     <button onclick="switchTab('visa')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-cyan-500/60 hover:shadow-lg transition-all group">
@@ -211,7 +210,7 @@
                     <button onclick="switchTab('cv-checker')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-indigo-500/50 hover:shadow-lg transition-all group">
                         <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4"><i data-lucide="scan-search" class="w-5 h-5"></i></div>
                         <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-indigo-600">CV Drop Box &amp; Role Fit</h3>
-                        <p class="text-sm text-slate-600 mb-3">Upload your resume to check keyword match scores before submitting.</p>
+                        <p class="text-sm text-slate-600 mb-3">Paste or check your skills to see matching roles before submitting.</p>
                         <span class="text-xs font-semibold text-indigo-600">Check CV Fit &rarr;</span>
                     </button>
                     <button onclick="switchTab('delivery')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-500/50 hover:shadow-lg transition-all group">
@@ -223,7 +222,7 @@
                     <button onclick="switchTab('payouts')" class="text-left bg-white p-6 rounded-2xl border border-slate-200 hover:border-amber-500/50 hover:shadow-lg transition-all group">
                         <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4"><i data-lucide="calculator" class="w-5 h-5"></i></div>
                         <h3 class="font-display font-bold text-navy-900 text-lg mb-1 group-hover:text-amber-600">Pay Converter &amp; Payouts</h3>
-                        <p class="text-sm text-slate-600 mb-3">Hourly/annual FX converter plus Wise, Remitly, Payoneer, and Deel links.</p>
+                        <p class="text-sm text-slate-600 mb-3">Global payout partner links: Wise, Remitly, Payoneer, and Deel.</p>
                         <span class="text-xs font-semibold text-amber-600">Open Calculator &rarr;</span>
                     </button>
                 </div>
@@ -348,7 +347,7 @@
         <!-- ================= TAB 7: PAY CONVERTER & PAYOUTS ================= -->
         <section id="tab-payouts" class="tab-panel py-12 sm:py-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                <h2 class="font-display text-3xl font-bold text-navy-900">Currency Converter &amp; Global Payout Partners</h2>
+                <h2 class="font-display text-3xl font-bold text-navy-900">Global Payout Partners</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <a href="https://wise.com/" target="_blank" rel="noopener noreferrer" class="bg-white border rounded-xl p-4 font-bold">Wise &rarr;</a>
                     <a href="https://www.remitly.com/" target="_blank" rel="noopener noreferrer" class="bg-white border rounded-xl p-4 font-bold">Remitly &rarr;</a>
@@ -385,9 +384,9 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
                 <div class="bg-navy-900 text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase">Private Owner Access • Google Sheets Synced</span>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase">Private Owner Access • Google Sheets Live</span>
                         <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">StarTCS ATS &amp; Visa Desk Database</h2>
-                        <p id="ats-sync-status" class="text-xs text-slate-300 mt-1">Connect your GOOGLE_SHEET_WEBAPP_URL to sync across all devices.</p>
+                        <p id="ats-sync-status" class="text-xs text-slate-300 mt-1">Connected to your Google Sheets Web App URL.</p>
                     </div>
                     <div class="flex gap-2">
                         <button type="button" onclick="syncATSFromSheets()" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-semibold">Sync from Google Sheets</button>
@@ -465,7 +464,6 @@
                     <input type="text" id="sub-calltime" required placeholder="Available Call Time *" class="px-3 py-2 rounded-lg border">
                     <input type="text" id="sub-skills" required placeholder="Primary Skills *" class="px-3 py-2 rounded-lg border">
                 </div>
-                <!-- NEW: Local Identity Verification Fields -->
                 <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 space-y-2.5">
                     <div class="text-[11px] font-bold text-navy-900 uppercase tracking-wider">Identity &amp; Work Authorization Documents</div>
                     <input type="text" id="sub-idnum" placeholder="Local ID / Driver's License (DL) Number" class="w-full px-3 py-2 rounded-lg border bg-white text-xs">
@@ -486,8 +484,7 @@
     <script>
         lucide.createIcons();
         const OWNER_EMAIL = 'kattamurali@startechiecs.org';
-        // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW (Step 2)
-        const GOOGLE_SHEET_WEBAPP_URL = '';
+        const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/a/macros/startechiecs.org/s/AKfycbx8xAZzr0aHIlE4OrwuyBXTLaQAZCbcrZ2KRC7roPlYrE4rmplluI5aYxClcKN8cwc_YQ/exec';
 
         let atsCache = [
             { id: 'STC-1042', name: 'Kavya Sree Surabhi', phone: '+1 (404) 555-0182', email: 'kavyasree1151@gmail.com', role: 'Senior AI Developer', skills: 'Python, LangGraph, RAG, AWS', visa: 'H1B', term: 'C2C', location: 'Atlanta, GA', idNum: 'DL-GA-****8812', resume: 'Kavya_AI.pdf', visaCopy: 'H1B_I797.pdf', dlCopy: 'GA_DL.jpg', callTime: '10 AM - 2 PM EST', submittedAt: 'Dec 26, 2026' }
@@ -514,7 +511,7 @@
         window.syncATSFromSheets = async function() {
             const statusEl = document.getElementById('ats-sync-status');
             if (!GOOGLE_SHEET_WEBAPP_URL) {
-                statusEl.textContent = 'Demo mode: Paste your Google Apps Script Web App URL into GOOGLE_SHEET_WEBAPP_URL to sync live.';
+                statusEl.textContent = 'Google Sheet URL not set.';
                 renderATSDashboard();
                 return;
             }
